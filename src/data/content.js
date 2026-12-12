@@ -114,7 +114,7 @@ export const PROJECTS = [
       { value: "~180",  label: "of 300+ tickets in the first month of go-live" },
       { value: "≤1 day", label: "turnaround on dependent enrollment" },
     ],
-    tags: ["SIT", "UAT", "Power testing", "Ticket management", "Production support"],
+    tags: ["SIT", "UAT", "Power testing", "Ticket management", "Production support", "Datadog"],
     myPart: "Production support and power testing: raised and validated issues, coordinated fixes with technical teams and verified them for multiple departments. Recently leading production support for MAP.",
     link: "",
   },
@@ -242,15 +242,15 @@ export const SKILL_GROUPS = [
   { title: "Quality assurance",    note: "Testing at iCare",
     items: ["System integration testing (SIT)", "UAT", "Functional testing", "Regression testing", "Power testing", "Defect reporting", "Fix verification"] },
   { title: "Production support",   note: "Live systems",
-    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Multi-department support", "Client-facing issue resolution"] },
+    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Multi-department support", "Client-facing issue resolution", "Application monitoring", "Incident investigation"] },
   { title: "Business analysis",    note: "Requirements and workflows",
     items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication"] },
   { title: "Tools",                note: "Daily workflow",
-    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "VS Code", "Eclipse", "Oracle SQL Developer", "AI-assisted development (Claude Code)"] },
+    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "VS Code", "Eclipse", "Oracle SQL Developer", "Datadog (dashboards, RUM, Bits AI)", "AI-assisted development (Claude Code)"] },
   { title: "Data",                 note: "From my data roles",      items: ["Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
   { title: "Learning now", exploring: true,
     note: "Where I'm heading. Learning, not yet professional experience",
-    items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation", "React"] },
+    items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation", "Continuous testing", "React"] },
 ];
 
 
@@ -311,6 +311,7 @@ export const EXPERIENCE = [
     highlights: [
       { title: "Production support", text: "Support four applications in production: the internal core system and three client-facing companion apps, HR Portal, Member Portal Association (MAP) and the iCare Mobile App." },
       { title: "Issue management", text: "Own production issues end to end: ticket creation, initial validation, investigation and coordination with technical teams." },
+      { title: "Monitoring with Datadog", text: "Use Datadog to monitor applications and track performance: check dashboards, analyze user behavior with RUM and use Bits AI to support incident investigation." },
       { title: "Dependent enrollment", text: "Support dependent enrollment operations with a turnaround of one business day or less." },
       { title: "SIT to post-launch", text: "Took part in SIT, go-live and post-launch support across all four applications, so I can quickly identify and validate reported issues." },
       { title: "Power testing", text: "Validate the systems end to end, find defects, check enhancements and verify fixes." },
