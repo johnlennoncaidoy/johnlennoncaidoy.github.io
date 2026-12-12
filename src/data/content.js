@@ -90,7 +90,7 @@ export const WELCOME = {
 export const QUICK_FACTS = [
   { label: "Current role",     value: "Support & QA Analyst, iCare" },
   { label: "Java development", value: "3 years at Fujitsu", countTo: 3 },
-  { label: "Tickets raised",   value: "800+", countTo: 800 },
+  { label: "Open to",          value: "SWE, QA and BA roles" },
   { label: "Heading toward",   value: "AI engineering" },
 ];
 
