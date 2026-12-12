@@ -1,0 +1,38 @@
+/* =====================================================================
+   Contact.jsx  —  THE CLOSING SECTION, IN FULL ACCENT COLOUR
+   =====================================================================
+   Content: CONTACT in src/data/content.js. Each link has a type:
+     "link"  opens a website      "email"  opens the mail app
+     "file"  downloads a file (put it in the public folder)
+   An empty value shows a dashed "Add ..." box instead.
+   ===================================================================== */
+import { CONTACT } from "../../data/content";
+import { publicFile } from "../../lib/browser";
+import { Section } from "../layout/Section";
+import { Placeholder } from "../ui/Placeholder";
+import { Reveal } from "../ui/Reveal";
+
+const LINK_STYLE = "inline-flex min-h-11 items-center underline decoration-line underline-offset-[5px] hover:decoration-current";
+
+function ContactValue({ link }) {
+  if (!link.value) return <Placeholder>{link.hint}</Placeholder>;
+  if (link.type === "email") return <a className={LINK_STYLE} href={`mailto:${link.value}`}>{link.value}</a>;
+  if (link.type === "file") return <a className={LINK_STYLE} href={publicFile(link.value)} download>{link.text || "Download"}</a>;
+  return <a className={LINK_STYLE} href={link.value} target="_blank" rel="noopener">{link.text || link.value}</a>;
+}
+
+export function Contact({ number }) {
+  return (
+    <Section id="contact" number={number} title={CONTACT.heading} tone="accent">
+      <p className="max-w-[30em] font-display text-[clamp(22px,2.3vw,28px)] leading-[1.4]">{CONTACT.text}</p>
+      <Reveal as="ul" className="mt-8 mb-0 list-none border-t border-line p-0">
+        {CONTACT.links.map((link) => (
+          <li key={link.label} className="grid min-h-15 items-center border-b border-line py-2.5 sm:grid-cols-[8em_minmax(0,1fr)] sm:gap-4 sm:py-0">
+            <span className="text-sm text-dim">{link.label}</span>
+            <b className="font-medium [overflow-wrap:anywhere]"><ContactValue link={link} /></b>
+          </li>
+        ))}
+      </Reveal>
+    </Section>
+  );
+}
