@@ -28,12 +28,6 @@ function Portrait() {
           className="block aspect-[720/825] h-auto w-full rounded-[2px] object-cover shadow-[10px_10px_0_var(--accent)] [filter:saturate(0.88)_contrast(1.04)] transition duration-300 md:shadow-[16px_16px_0_var(--accent)] md:group-hover:-translate-x-1 md:group-hover:-translate-y-1 md:group-hover:shadow-[20px_20px_0_var(--accent)]"
         />
       </picture>
-      {PROFILE.availability && (
-        <figcaption className="mt-3 flex items-center gap-2 text-sm text-dim">
-          <span className="size-2 flex-none animate-status rounded-full bg-pass" />
-          {PROFILE.availability}
-        </figcaption>
-      )}
     </figure>
   );
 }
@@ -78,6 +72,13 @@ export function Hero({ welcomeOpen }) {
         <div className="grid items-end gap-x-[clamp(40px,7vw,96px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(220px,340px)]">
           <div className="[&>*]:animate-enter">
             <MiniPortrait />
+            {/* "Open to new roles" badge: the first thing under the header, on every screen size */}
+            {PROFILE.availability && (
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-panel/60 px-3 py-1 text-sm text-soft">
+                <span className="size-2 flex-none animate-status rounded-full bg-pass" />
+                {PROFILE.availability}
+              </p>
+            )}
             <p className="relative z-20 mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
               <span className="font-medium text-ink">{PROFILE.fullName}</span>
               <span aria-hidden="true" className="text-line max-sm:hidden">/</span>
@@ -99,13 +100,6 @@ export function Hero({ welcomeOpen }) {
                 <TextLink href={publicFile(PROFILE.cvFile)} download arrow="↓">Download CV</TextLink>
               )}
             </div>
-            {/* Phones: the "open to new roles" line (on desktop it sits under the big photo) */}
-            {PROFILE.availability && (
-              <p className="mt-6 mb-0 flex items-center gap-2 text-sm text-dim md:hidden">
-                <span className="size-2 flex-none animate-status rounded-full bg-pass" />
-                {PROFILE.availability}
-              </p>
-            )}
           </div>
           <Portrait />
         </div>
