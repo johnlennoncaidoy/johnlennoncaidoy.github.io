@@ -59,7 +59,7 @@ function Focus({ job }) {
 export function Stats({ stats, className = "" }) {
   if (!stats?.length) return null;
   return (
-    <dl className={`m-0 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 ${className}`}>
+    <dl className={`m-0 grid gap-px overflow-hidden rounded-lg border border-line bg-line ${stats.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"} ${className}`}>
       {stats.map((stat) => (
         <div key={stat.label} className="flex items-baseline gap-3 bg-panel px-3 py-2.5 sm:block sm:py-3">
           <dt className="sr-only">{stat.label}</dt>

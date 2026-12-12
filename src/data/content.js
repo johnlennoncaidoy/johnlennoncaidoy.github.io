@@ -103,19 +103,19 @@ export const QUICK_FACTS = [
    --------------------------------------------------------------------- */
 export const PROJECTS = [
   {
-    title: "New system go-live: testing, support and stabilisation",
+    title: "Go-live and production support for three client-facing apps",
     owner: "Work project · iCare · 2026",
     description:
-      "A new core system at a health care company, from system integration testing (SIT) through go-live and the " +
-      "first months in production. Screens aren't shown because the system is internal.",
+      "SIT, go-live and post-launch production support for iCare's HR Portal, Member Portal Association (MAP) and " +
+      "iCare Mobile App. Screens aren't shown because the systems are internal.",
     // stats: big numbers shown above the description. Keep them true and approximate where needed.
     stats: [
       { value: "800+",  label: "tickets raised across testing and implementation" },
       { value: "~180",  label: "of 300+ tickets in the first month of go-live" },
-      { value: "~2 mo", label: "of SIT before go-live" },
+      { value: "≤1 day", label: "turnaround on dependent enrollment" },
     ],
     tags: ["SIT", "UAT", "Power testing", "Ticket management", "Production support"],
-    myPart: "Power tester and first-line support: found and documented defects, validated reported issues and verified fixes for multiple departments.",
+    myPart: "Production support lead and power tester: raised and validated issues, coordinated fixes with technical teams and verified them for multiple departments.",
     link: "",
   },
   {
@@ -174,8 +174,8 @@ export const ABOUT = {
     "I spent three years at Fujitsu as an Application Systems Engineer, developing and enhancing a Java and Spring Boot " +
       "enterprise system for a client in the bakery industry, with PL/SQL, GitLab CI/CD and technical documentation.",
     "Since March 2026 I've been a Production Support and Quality Analyst at Insular Health Care (iCare). I joined for about " +
-      "two months of system integration testing before a new system went live, and now handle production issues, test " +
-      "enhancements and fixes, and work with departments on requirements and better workflows.",
+      "two months of system integration testing before go-live, and now lead production support for three client-facing " +
+      "apps, test enhancements and fixes, and work with departments on requirements and better workflows.",
     "Before Fujitsu I worked in data, as a Data Encoder at PT&T and a Data Production Associate at Kantar.",
     "Long term, I want to specialise in AI engineering. I'm learning machine learning and generative AI and already use " +
       "AI-assisted development to prototype, but it's a direction I'm growing into, not professional experience yet.",
@@ -300,21 +300,23 @@ export const EXPERIENCE = [
     duration: "",
     period: "March 2026 – Present",
     current: true,
-    note: "Joined for system integration testing, then supported the new system through go-live.",
+    note: "Production support lead for three client-facing apps, from SIT through go-live and beyond.",
     // stats: big numbers at the top of this job. highlights: what you do, short and true.
     stats: [
+      { value: "3",     label: "client-facing apps I lead production support for" },
       { value: "800+",  label: "tickets raised in testing and implementation" },
       { value: "~180",  label: "of 300+ tickets in the first go-live month" },
-      { value: "~2 mo", label: "of SIT before go-live" },
+      { value: "≤1 day", label: "turnaround on dependent enrollment" },
     ],
     highlights: [
-      { title: "Production support", text: "Handle production issues through the ticketing system: investigate reports, raise and document defects, and do first-line validation." },
-      { title: "System testing", text: "About two months of SIT before go-live means I know how the system behaves and can spot and confirm issues quickly." },
-      { title: "Power testing", text: "Validate the system end to end, find defects, check enhancements and verify fixes." },
+      { title: "Production support lead", text: "Lead production support for three client-facing companion apps: HR Portal, Member Portal Association (MAP) and the iCare Mobile App." },
+      { title: "Issue management", text: "Own production issues end to end: ticket creation, initial validation, investigation and coordination with technical teams." },
+      { title: "Dependent enrollment", text: "Support dependent enrollment operations with a turnaround of one business day or less." },
+      { title: "SIT to post-launch", text: "Took part in SIT, go-live and post-launch support across all three apps, so I can quickly identify and validate reported issues." },
+      { title: "Power testing", text: "Validate the systems end to end, find defects, check enhancements and verify fixes." },
       { title: "Business analysis", text: "Take enhancement requests, review existing workflows and recommend changes that are easier to use and less prone to human error." },
       { title: "Workflow design", text: "Design wireframes, streamline manual processes and turn operational needs into practical system changes." },
-      { title: "Users and departments", text: "Work directly with users across departments to understand issues, clarify requirements and keep them updated." },
-      { title: "Client-facing support", text: "Coordinate and resolve client-reported concerns for companion applications." },
+      { title: "Cross-functional coordination", text: "Work with users, departments and technical teams to clarify issues and requirements and keep everyone updated." },
     ],
     focus: [],
     todo: "",
