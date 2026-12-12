@@ -53,6 +53,11 @@ export function SideNav({ onOpenSettings }) {
   const goTo = (event, id) => { event.preventDefault(); scrollToId(id); };
   const index = ids.indexOf(active); // -1 while at the top of the page
   const current = NAV_ITEMS[index];
+  const atTop = index < 0; // still on the first screen
+  // Back to top: scroll to the very top. With no "behavior" given, the
+  // browser uses the smooth scrolling set in index.css (and respects
+  // reduced-motion settings).
+  const toTop = () => { setMenuOpen(false); window.scrollTo({ top: 0 }); };
 
   // Phone menu panel: open / close, closes on Escape or a tap outside
   const [menuOpen, setMenuOpen] = useState(false);
@@ -123,6 +128,9 @@ export function SideNav({ onOpenSettings }) {
           })}
         </ul>
         <div className="mx-3 my-2 h-px bg-ink/25" />
+        <button type="button" onClick={toTop} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
+          <NavIcons.top className="size-[19px]" /> Back to top
+        </button>
         <button type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
           <NavIcons.themes className="size-[19px]" /> Themes
         </button>
@@ -130,6 +138,33 @@ export function SideNav({ onOpenSettings }) {
 
       {/* ---------- The rail (vertical on desktop, a bar on phones) ---------- */}
       <div className="group/rail flex items-center gap-1 rounded-[26px] border border-line bg-panel/90 p-1 shadow-[0_8px_30px_rgb(0_0_0/0.18)] backdrop-blur-md transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:w-[54px] md:flex-col md:items-stretch md:hover:w-[188px] md:has-[:focus-visible]:w-[188px]">
+        {/* Desktop: "Back to top" arrow at the top of the rail.
+            It folds open once you've scrolled past the first screen and folds
+            away at the top. "inert" stops it being clicked or tabbed to while
+            hidden. (Phones get a "Back to top" row in the menu panel instead,
+            because the bottom bar has no room for another icon.) */}
+        <div
+          inert={atTop}
+          className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:hidden ${
+            atTop ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <button
+              type="button"
+              aria-label="Back to top"
+              onClick={toTop}
+              className="group flex h-11 w-full cursor-pointer items-center justify-end rounded-full border-0 bg-transparent p-0 text-dim transition-colors hover:bg-line/60 hover:text-ink"
+            >
+              <RailLabel delay={60}>Back to top</RailLabel>
+              <span className="grid size-11 shrink-0 place-items-center">
+                <NavIcons.top className="size-[18px] transition-transform duration-300 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
+            <span aria-hidden="true" className="mx-2.5 my-1.5 block h-px bg-ink/25" />
+          </div>
+        </div>
+
         <ul className="relative m-0 flex list-none gap-1 p-0 md:flex-col">
           {/* Sliding marker behind the active item: 48px per item
               (44px item + 4px gap), down on desktop and sideways on phones.
