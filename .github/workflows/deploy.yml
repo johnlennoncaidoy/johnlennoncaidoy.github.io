@@ -25,12 +25,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The live chat settings come from the .env.production file in the repo.
       - run: npm run build
-        env:
-          # Live chat settings: GitHub repo > Settings > Secrets and variables >
-          # Actions > Variables. Both are public values (never the service_role key).
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

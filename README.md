@@ -149,9 +149,8 @@ browser notifications while the page is open.
 4. **SQL Editor > New query**: paste all of `supabase/schema.sql` and press **Run**.
    Then run the last step at the bottom of that file with your email, to make yourself the owner.
 5. **Project Settings > API**: copy the **Project URL** and the **anon / publishable** key.
-   - For your computer: copy `.env.example` to `.env.local` and paste them in, then restart `npm run dev`.
-   - For the live site: GitHub repo > **Settings > Secrets and variables > Actions > Variables**,
-     add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then re-run the deploy in the **Actions** tab.
+   - Both go in `.env.production` (already filled in). It is used by `npm run dev` too, unless a
+     `.env.local` overrides it. Pushing a change to that file redeploys the live site.
    Never use the **service_role** key in the website.
 
 **How it's kept safe** (`supabase/schema.sql`): each visitor can only read and write their own
