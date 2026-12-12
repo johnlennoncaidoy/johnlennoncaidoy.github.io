@@ -1,5 +1,5 @@
 /* =====================================================================
-   Experience.jsx  —  CAREER TIMELINE (oldest first)
+   Experience.jsx  —  CAREER TIMELINE (newest first)
    =====================================================================
    Wide screens (1024px and up):
      Left: the timeline. A line fills with the accent colour as you
@@ -186,11 +186,13 @@ export function Experience({ number }) {
   // markers all stay in step with the page (no jumping back on scroll).
   const goToJob = (i) => {
     setSelected(i);
-    itemRefs.current[i]?.scrollIntoView({ block: "center" });
+    // The first role starts the grid, so bring it to the top of the screen:
+    // that way its (long) panel fits fully. Others go to the middle.
+    itemRefs.current[i]?.scrollIntoView({ block: i === 0 ? "start" : "center" });
   };
 
   return (
-    <Section id="experience" number={number} title="Experience" note="Oldest first, from my first job to where I am now.">
+    <Section id="experience" number={number} title="Experience" note="Most recent first, from where I am now back to my first job.">
       {/* Phones / tablets: a row of numbered chips, so visitors see straight
           away how many roles there are. Tapping one scrolls to that card. */}
       <nav aria-label="Jump to a role" className="mb-8 flex flex-wrap items-center gap-2 lg:hidden">
@@ -221,7 +223,7 @@ export function Experience({ number }) {
               key={item.role}
               ref={(el) => (itemRefs.current[i] = el)}
               data-index={i}
-              className="relative pb-10 last:pb-0 lg:min-h-[34vh] lg:pb-0 lg:last:min-h-0"
+              className={`relative scroll-mt-[72px] pb-10 last:pb-0 lg:pb-0 ${i === 0 ? "lg:min-h-[50vh]" : "lg:min-h-[34vh]"}`}
             >
               <Marker index={i} lit={i <= reached} current={item.current} />
 
@@ -255,7 +257,7 @@ export function Experience({ number }) {
             <article
               key={selected}
               aria-live="polite"
-              className={`animate-panel-in max-h-[calc(100vh-11rem)] overflow-y-auto overscroll-contain rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
+              className={`animate-panel-in max-h-[calc(80vh-10rem)] overflow-y-auto overscroll-contain rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
             >
               <p className="mb-4 font-mono text-[11px] tracking-[0.08em] text-dim uppercase">
                 Role {pad(selected + 1)} of {pad(total)}
@@ -269,7 +271,7 @@ export function Experience({ number }) {
               <Dots count={total} selected={selected} onPick={goToJob} />
               <div className="flex items-center gap-2">
                 <span className="mr-1 font-mono text-xs text-dim">
-                  {selected < total - 1 ? "Scroll or use the arrows" : "Latest role"}
+                  {selected === 0 ? "Current role" : selected < total - 1 ? "Scroll or use the arrows" : "First role"}
                 </span>
                 <StepButton label="Previous role" disabled={selected === 0} onClick={() => goToJob(selected - 1)}>←</StepButton>
                 <StepButton label="Next role" disabled={selected === total - 1} onClick={() => goToJob(selected + 1)}>→</StepButton>

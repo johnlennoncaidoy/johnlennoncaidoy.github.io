@@ -255,45 +255,17 @@ export const SKILL_GROUPS = [
 
 
 /* ---------------------------------------------------------------------
-   7. EXPERIENCE  —  your career timeline, OLDEST FIRST
+   7. EXPERIENCE  —  your career timeline, NEWEST FIRST (current job at the top)
    company:   leave "" to show a dashed "Add company" box
    role:      job title
    duration:  how long you were there, e.g. "7 months"
    period:    optional dates, e.g. "March 2026 – Present"
-   current:   true for the job you have now (highlighted, shown last)
+   current:   true for the job you have now (highlighted, shown first)
    note:      optional one-line context
    focus:     key responsibilities, short phrases (only real ones)
    todo:      optional dashed placeholder for missing details
    --------------------------------------------------------------------- */
 export const EXPERIENCE = [
-  {
-    company: "PT&T (Philippine Telegraph and Telephone Corporation)",
-    role: "Data Encoder",
-    duration: "2 months",
-    period: "Dec 2019 – Jan 2020",
-    note: "First professional job.",
-    focus: ["Data encoding", "Database maintenance", "Checking data against source documents"],
-    todo: "",
-  },
-  {
-    company: "Kantar Group Media Company",
-    role: "Data Production Associate",
-    duration: "7 months",
-    period: "Feb 2021 – Oct 2021",
-    note: "",
-    focus: ["Data processing", "Production operations", "Data analysis", "Statistical reports", "Cross-functional teamwork"],
-    todo: "",
-  },
-  {
-    company: "Fujitsu",
-    role: "Application Systems Engineer",
-    duration: "3 years",
-    period: "Mar 2022 – Oct 2025",
-    note: "Enterprise system enhancement for a client in the bakery industry.",
-    focus: ["Java development", "Spring Boot", "PL/SQL", "Application maintenance", "System enhancements",
-            "GitLab", "Manual deployment", "Technical documentation"],
-    todo: "",
-  },
   {
     company: "iCare (Insular Health Care, Inc.)",
     role: "Production Support & Quality Analyst",
@@ -321,6 +293,34 @@ export const EXPERIENCE = [
       { title: "MAP production support lead", text: "Recently took the lead on production support for the Member Portal Association (MAP) app." },
     ],
     focus: [],
+    todo: "",
+  },
+  {
+    company: "Fujitsu",
+    role: "Application Systems Engineer",
+    duration: "3 years",
+    period: "Mar 2022 – Oct 2025",
+    note: "Enterprise system enhancement for a client in the bakery industry.",
+    focus: ["Java development", "Spring Boot", "PL/SQL", "Application maintenance", "System enhancements",
+            "GitLab", "Manual deployment", "Technical documentation"],
+    todo: "",
+  },
+  {
+    company: "Kantar Group Media Company",
+    role: "Data Production Associate",
+    duration: "7 months",
+    period: "Feb 2021 – Oct 2021",
+    note: "",
+    focus: ["Data processing", "Production operations", "Data analysis", "Statistical reports", "Cross-functional teamwork"],
+    todo: "",
+  },
+  {
+    company: "PT&T (Philippine Telegraph and Telephone Corporation)",
+    role: "Data Encoder",
+    duration: "2 months",
+    period: "Dec 2019 – Jan 2020",
+    note: "First professional job.",
+    focus: ["Data encoding", "Database maintenance", "Checking data against source documents"],
     todo: "",
   },
 ];
