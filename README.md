@@ -49,6 +49,8 @@ Stop the dev server with **Ctrl + C** in the terminal.
 ```
 portfolio-react/
 ├── index.html                 The page shell (title, fonts). React fills <div id="root">.
+├── inbox.html                 Your private chat inbox page (see section 7)
+├── supabase/schema.sql        Chat database, security rules, live updates
 ├── public/                    Files used as-is: your photo, favicon, résumé PDF
 ├── src/
 │   ├── data/
@@ -132,7 +134,42 @@ Hover any class with the Tailwind IntelliSense extension to see its exact CSS.
 GitHub may suggest newer versions of the actions in `deploy.yml` over time.
 Accepting them is safe.
 
-## 7. Mobile and accessibility
+## 7. Live chat (Supabase)
+
+Visitors chat with you from the round button in the bottom-right corner. You answer
+from your private inbox at `<your site>/inbox.html`. Messages are saved in Supabase
+and appear live on both sides, with times, unread counts, "Seen" receipts and
+browser notifications while the page is open.
+
+**One-time setup**
+
+1. Create a free project at https://supabase.com.
+2. **Authentication > Sign In / Providers**: turn on **Anonymous sign-ins** (visitors chat without an account).
+3. **Authentication > Users > Add user**: create your owner login (email + password).
+4. **SQL Editor > New query**: paste all of `supabase/schema.sql` and press **Run**.
+   Then run the last step at the bottom of that file with your email, to make yourself the owner.
+5. **Project Settings > API**: copy the **Project URL** and the **anon / publishable** key.
+   - For your computer: copy `.env.example` to `.env.local` and paste them in, then restart `npm run dev`.
+   - For the live site: GitHub repo > **Settings > Secrets and variables > Actions > Variables**,
+     add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then re-run the deploy in the **Actions** tab.
+   Never use the **service_role** key in the website.
+
+**How it's kept safe** (`supabase/schema.sql`): each visitor can only read and write their own
+conversation; only the owner sees all of them; the database decides who sent each message, so
+nobody can pose as you; there's a limit of 20 messages per minute per person.
+
+| File | What it does |
+|------|--------------|
+| `src/lib/supabase.js` | Connects to Supabase, time formatting, notifications |
+| `src/components/chat/useVisitorChat.js` | Visitor logic: sign-in, load, live updates, send, unread |
+| `src/components/chat/ChatWidget.jsx` | The floating chat window visitors see |
+| `src/inbox/Inbox.jsx` | Your inbox page (sign in, conversations, replies) |
+| `supabase/schema.sql` | Tables, security rules and live updates |
+
+Notifications reach you while the inbox is open in a browser tab. For email alerts when it's
+closed, a Supabase Database Webhook can call an email service; ask if you want that added.
+
+## 8. Mobile and accessibility
 
 - Floating side navigation (bottom bar on phones), bottom-sheet Settings, sticky "Get started", 44px tap targets
 - Hover effects only on devices with a mouse

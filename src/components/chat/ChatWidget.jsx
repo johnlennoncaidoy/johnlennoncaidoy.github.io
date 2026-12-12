@@ -98,7 +98,7 @@ export function ChatWidget({ hidden }) {
         role="dialog"
         aria-label={`Chat with ${PROFILE.name}`}
         aria-hidden={!open}
-        className={`absolute right-0 bottom-full mb-3 flex h-[min(520px,calc(100svh-140px))] w-[min(360px,calc(100vw-32px))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-line bg-bg shadow-[0_20px_60px_rgb(0_0_0/0.35)] transition duration-300 ease-out ${
+        className={`absolute right-0 bottom-full mb-3 flex ${chat.status === "ready" ? "h-[min(520px,calc(100svh-140px))]" : "h-auto"} w-[min(360px,calc(100vw-32px))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-line bg-bg shadow-[0_20px_60px_rgb(0_0_0/0.35)] transition duration-300 ease-out ${
           open ? "visible translate-y-0 scale-100 opacity-100" : "invisible translate-y-2 scale-95 opacity-0"
         }`}
       >

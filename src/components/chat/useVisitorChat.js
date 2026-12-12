@@ -66,7 +66,7 @@ export function useVisitorChat(open) {
 
   // First open: connect
   useEffect(() => {
-    if (open && status === "idle") start();
+    if (open && status === "idle") start(); // eslint-disable-line react-hooks/set-state-in-effect
   }, [open, status, start]);
 
   // 2. Live updates for this conversation: new messages and read receipts
