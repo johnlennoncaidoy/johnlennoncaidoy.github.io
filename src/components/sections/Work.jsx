@@ -6,6 +6,8 @@
    "View project ↗" instead of "Ask me about it →".
    ===================================================================== */
 import { PROJECTS } from "../../data/content";
+import { publicFile } from "../../lib/browser";
+import { Stats } from "./Experience";
 import { Section } from "../layout/Section";
 import { Reveal } from "../ui/Reveal";
 import { TextLink } from "../ui/TextLink";
@@ -26,7 +28,19 @@ function ProjectEntry({ project, index }) {
         <h3 className={`mb-3 transition-colors group-hover:text-accent ${featured ? "text-[clamp(32px,3.6vw,44px)]" : "text-[26px] leading-[1.2]"}`}>
           {project.title}
         </h3>
+        {/* Optional big numbers (stats) and screenshot (image) from content.js */}
+        <Stats stats={project.stats} className="mb-5 max-w-[40em]" />
         <p className={`mb-4 max-w-[40em] text-soft ${featured ? "text-lg" : ""}`}>{project.description}</p>
+        {project.image && (
+          <img
+            src={publicFile(project.image)}
+            alt={project.imageAlt || ""}
+            loading="lazy"
+            width="1280"
+            height="800"
+            className="mb-5 block h-auto w-full max-w-[40em] rounded-lg border border-line"
+          />
+        )}
         <p className="mb-4 max-w-[40em] text-[15px] text-soft">
           <span className="mr-1.5 font-semibold text-ink">My part</span>
           {project.myPart}
@@ -52,7 +66,7 @@ export function Work({ number }) {
       id="work"
       number={number}
       title="Selected work"
-      note="Enterprise work is anonymized and company-owned. Each entry says what my part was. No internal screens, member data or business logic."
+      note="Company work is anonymized: no internal screens, member data or business logic. Each entry says what my part was. Numbers are approximate."
     >
       <ol className="m-0 list-none p-0">
         {PROJECTS.map((project, i) => <ProjectEntry key={project.title} project={project} index={i} />)}

@@ -36,8 +36,8 @@ export const PROFILE = {
     "Data Encoder",
   ],
   headline:
-    "Production Support and Quality Analyst with about three years of Java development behind me. " +
-    "I connect business needs to working, well-tested enterprise systems, from requirements through code, testing and support.",
+    "Production Support and Quality Analyst at iCare, with three years of Java development at Fujitsu behind me. " +
+    "I test, support and improve enterprise systems, working between users, business needs and code. Next, I'm building toward AI engineering.",
   // A short, bold one-liner shown under your name
   pitch: "I find the *bug* before your users do.", // words between *stars* get a marker highlight
   // Your photo (put files in the public folder). webp is smaller; jpg is the backup for old browsers.
@@ -60,10 +60,10 @@ export const PROFILE = {
    --------------------------------------------------------------------- */
 export const TERMINAL_LINES = [
   { text: "$ whoami" },
-  { tag: "INFO", type: "info", text: "Lennon: Java developer turned Production Support & QA" },
-  { tag: "INFO", type: "info", text: "Experience: Fujitsu, iCare" },
+  { tag: "INFO", type: "info", text: "Lennon: Production Support & QA at iCare, ex-Java developer at Fujitsu" },
+  { tag: "INFO", type: "info", text: "Tickets raised in SIT and go-live: 800+" },
   { tag: "WARN", type: "warn", text: "Bugs don't last long around here" },
-  { tag: " OK ", type: "ok",   text: "Ready for the next role" },
+  { tag: " OK ", type: "ok",   text: "Next up: learning AI engineering" },
 ];
 
 
@@ -88,10 +88,10 @@ export const WELCOME = {
    countTo: optional. If set, that number animates (counts up) on load.
    --------------------------------------------------------------------- */
 export const QUICK_FACTS = [
-  { label: "Role",             value: "Support and QA Analyst" },
-  { label: "Java development", value: "About 3 years", countTo: 3 },
-  { label: "Current",          value: "iCare" },
-  { label: "Interested in",    value: "AI engineering, SWE, BA, QA" },
+  { label: "Current role",     value: "Support & QA Analyst, iCare" },
+  { label: "Java development", value: "3 years at Fujitsu", countTo: 3 },
+  { label: "Tickets raised",   value: "800+", countTo: 800 },
+  { label: "Heading toward",   value: "AI engineering" },
 ];
 
 
@@ -103,44 +103,53 @@ export const QUICK_FACTS = [
    --------------------------------------------------------------------- */
 export const PROJECTS = [
   {
+    title: "New system go-live: testing, support and stabilisation",
+    owner: "Company-owned · iCare · 2026",
+    description:
+      "A new core system at a health care company, from system integration testing (SIT) through go-live and the " +
+      "first months in production. Screens aren't shown because the system is internal.",
+    // stats: big numbers shown above the description. Keep them true and approximate where needed.
+    stats: [
+      { value: "800+",  label: "tickets raised across testing and implementation" },
+      { value: "~180",  label: "of 300+ tickets in the first month of go-live" },
+      { value: "~2 mo", label: "of SIT before go-live" },
+    ],
+    tags: ["SIT", "UAT", "Power testing", "Ticket management", "Production support"],
+    myPart: "Power tester and first-line support: found and documented defects, validated reported issues and verified fixes for multiple departments.",
+    link: "",
+  },
+  {
+    title: "Workflow improvements and wireframes",
+    owner: "Company-owned · iCare · 2026 – present",
+    description:
+      "Turning enhancement requests and day-to-day pain points into clearer workflows: reviewing how a process runs today, " +
+      "sketching the improved screens and steps, and cutting manual work that invites human error.",
+    tags: ["Business analysis", "Wireframing", "Workflow design", "Process improvement"],
+    myPart: "Analyst: workflow review, wireframes and improvement proposals, worked through with users and departments.",
+    link: "",
+  },
+  {
     title: "Enterprise system enhancement for the bakery industry",
     owner: "Company-owned · Fujitsu · Mar 2022 – Aug 2025",
     description:
       "Enhancement and maintenance of a Java enterprise system for a client in the bakery industry, " +
       "following the client's requirements and quality standards.",
-    tags: ["Java", "Spring Boot", "PL/SQL", "GitLab"],
+    tags: ["Java", "Spring Boot", "PL/SQL", "GitLab CI/CD"],
     myPart: "Application Systems Engineer: development, maintenance and technical documentation.",
     link: "",
   },
   {
-    title: "Healthcare release validation",
-    owner: "Company-owned",
+    title: "This portfolio",
+    owner: "Personal · 2026",
     description:
-      "Testing and validating releases across internal enterprise systems, an HR portal and a mobile app, " +
-      "from functional testing and UAT to production checks.",
-    tags: ["Functional testing", "UAT", "Regression testing"],
-    myPart: "Quality analyst: test execution, defect documentation and release validation.",
-    link: "",
-  },
-  {
-    title: "Production issue investigation",
-    owner: "Company-owned",
-    description:
-      "Investigating issues reported in production, reproducing them, documenting findings and coordinating " +
-      "with developers and stakeholders until they are resolved.",
-    tags: ["Issue analysis", "Documentation", "Coordination"],
-    myPart: "Production support: investigation, reproduction and follow-through.",
-    link: "",
-  },
-  {
-    title: "Requirements and workflow improvements",
-    owner: "Company-owned",
-    description:
-      "Reviewing business requirements and existing workflows, and proposing clearer steps and system " +
-      "enhancements focused on the people who use them.",
-    tags: ["Requirements analysis", "Process improvement"],
-    myPart: "Analyst: requirement review and improvement proposals.",
-    link: "",
+      "A React site with 8 themes, a scroll-aware sidebar and a real-time chat backed by Supabase, where row-level " +
+      "security keeps each visitor's conversation private. Deployed automatically with GitHub Actions.",
+    // image: a screenshot in the public folder. imageAlt describes it for screen readers.
+    image: "projects/portfolio.webp",
+    imageAlt: "Screenshot of this portfolio's first screen in the Charcoal theme",
+    tags: ["React", "Vite", "Tailwind CSS", "Supabase", "AI-assisted development"],
+    myPart: "Planned, designed and shipped it, building with Claude Code as an AI pair programmer.",
+    link: "https://github.com/jolensss/portfolio",
   },
   // TO ADD A PERSONAL PROJECT: copy this block, remove the two slashes, fill it in.
   // {
@@ -162,20 +171,24 @@ export const ABOUT = {
     "I like understanding a system end to end: why the business needs it, how the code works, " +
     "and how to prove it works before people rely on it.",
   paragraphs: [
-    "I started in data production and data encoding, then spent about three years as an Application Systems " +
-      "Engineer and Java developer, developing and enhancing an enterprise system for a client in the bakery industry.",
-    "Since March 2026 I've been a Production Support and Quality Analyst at Insular Health Care (iCare), " +
-      "investigating production issues, testing releases and working with stakeholders on requirements and workflow improvements.",
-    "Long term, I'm working toward AI engineering: building AI into real systems, on top of the software, analysis and testing experience I already have.",
+    "I spent three years at Fujitsu as an Application Systems Engineer, developing and enhancing a Java and Spring Boot " +
+      "enterprise system for a client in the bakery industry, with PL/SQL, GitLab CI/CD and technical documentation.",
+    "Since March 2026 I've been a Production Support and Quality Analyst at Insular Health Care (iCare). I joined for about " +
+      "two months of system integration testing before a new system went live, and now handle production issues, test " +
+      "enhancements and fixes, and work with departments on requirements and better workflows.",
+    "Before Fujitsu I worked in data, as a Data Encoder at PT&T and a Data Production Associate at Kantar.",
+    "Long term, I want to specialise in AI engineering. I'm learning machine learning and generative AI and already use " +
+      "AI-assisted development to prototype, but it's a direction I'm growing into, not professional experience yet.",
   ],
   // The list on the right. Leave value "" to show a placeholder.
   facts: [
     { label: "Based in",  value: "Manila, Philippines" },
     { label: "Education", value: "BS Computer Science, Access Computer and Technical Colleges (2015 – 2019)" },
-    { label: "Focus",     value: "Enterprise apps, QA, analysis" },
+    { label: "Training",  value: "OJT, Bureau of Internal Revenue (2019)" },
+    { label: "Focus",     value: "Production support, QA, business analysis" },
     { label: "Currently", value: "iCare" },
     { label: "Strengths", value: "Analysis and problem solving" },
-  ],
+  ]
 };
 
 
@@ -190,19 +203,19 @@ export const FOCUS = {
   goal: {
     tag: "Long-term goal",
     title: "AI Engineering",
-    text: "Where I'm heading: putting AI to work inside real business systems, not just demos. I'm learning it now and already prototype with AI-assisted tools (this site is one).",
+    text: "The specialisation I'm working toward: putting AI to work inside real business systems. I'm learning it now, not yet working as an AI engineer, and already prototype with AI-assisted tools (this site is one).",
     items: [
       "Artificial intelligence & AI engineering",
       "Machine learning & generative AI",
       "Workflow automation",
-      "Technical prototyping & AI-assisted development",
+      "Technical prototyping",
     ],
   },
   now: {
     title: "Doing now",
     items: [
-      { name: "Workflow optimization & process improvement", text: "Mapping how work really flows and cutting the steps that slow people down." },
-      { name: "UI/UX design & wireframing", text: "Sketching screens and user flows before anything gets built." },
+      { name: "Workflow optimization & process improvement", text: "At iCare: reviewing how work flows, streamlining manual steps and leaving less room for human error." },
+      { name: "UI/UX design & wireframing", text: "Wireframing improved screens and workflows for enhancement requests." },
     ],
   },
   base: {
@@ -221,16 +234,22 @@ export const FOCUS = {
    exploring: true  = shown with dashed chips, meaning "learning, not yet professional".
    --------------------------------------------------------------------- */
 export const SKILL_GROUPS = [
-  { title: "Languages",            note: "Programming languages", items: ["Java", "JavaScript", "TypeScript", "PL/SQL", "C++", "PHP"] },
-  { title: "Frontend",             note: "Frameworks and styling", items: ["ReactJS", "AngularJS", "HTML", "CSS", "Tailwind CSS", "Laravel"] },
-  { title: "Backend and build",    note: "Java ecosystem",         items: ["Spring Boot", "Spring MVC", "Maven"] },
-  { title: "Concepts",             note: "How I structure code",   items: ["OOP", "MVC", "Reusable components", "Application architecture"] },
-  { title: "Tools",                note: "Daily workflow",         items: ["Git", "GitHub", "GitLab", "VS Code", "Eclipse", "Visual Studio", "Oracle SQL Developer"] },
-  { title: "Quality and analysis", note: "Testing and business work",
-    items: ["Functional testing", "UAT", "Regression testing", "Requirements analysis", "Technical documentation", "Business process improvement",
-      "Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
-  { title: "Exploring next", exploring: true,
-    note: "Career interests I'm learning toward, not yet professional experience",
+  { title: "Languages",            note: "Programming languages",  items: ["Java", "PL/SQL", "JavaScript", "TypeScript", "C++", "PHP"] },
+  { title: "Backend and build",    note: "Java ecosystem",          items: ["Spring Boot", "Spring MVC", "Maven"] },
+  { title: "Frontend",             note: "Frameworks and styling",  items: ["ReactJS", "AngularJS", "HTML", "CSS", "Tailwind CSS", "Laravel"] },
+  { title: "Software engineering", note: "How I build and maintain",
+    items: ["OOP", "MVC", "Reusable components", "Application maintenance", "System enhancements", "Technical documentation"] },
+  { title: "Quality assurance",    note: "Testing at iCare",
+    items: ["System integration testing (SIT)", "UAT", "Functional testing", "Regression testing", "Power testing", "Defect reporting", "Fix verification"] },
+  { title: "Production support",   note: "Live systems",
+    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Multi-department support", "Client-facing issue resolution"] },
+  { title: "Business analysis",    note: "Requirements and workflows",
+    items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication"] },
+  { title: "Tools",                note: "Daily workflow",
+    items: ["Git", "GitHub", "GitLab CI/CD", "Ticketing systems", "VS Code", "Eclipse", "Oracle SQL Developer", "AI-assisted development (Claude Code)"] },
+  { title: "Data",                 note: "From my data roles",      items: ["Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
+  { title: "Learning now", exploring: true,
+    note: "Where I'm heading. Learning, not yet professional experience",
     items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation"] },
 ];
 
@@ -247,15 +266,6 @@ export const SKILL_GROUPS = [
    todo:      optional dashed placeholder for missing details
    --------------------------------------------------------------------- */
 export const EXPERIENCE = [
-  {
-    company: "Bureau of Internal Revenue",
-    role: "OJT Encoder",
-    duration: "3 months",
-    period: "Jan 2019 – Mar 2019",
-    note: "On-the-job training during college.",
-    focus: ["Database management support", "Records digitization"],
-    todo: "",
-  },
   {
     company: "PT&T (Philippine Telegraph and Telephone Corporation)",
     role: "Data Encoder",
@@ -279,9 +289,9 @@ export const EXPERIENCE = [
     role: "Application Systems Engineer",
     duration: "3 years",
     period: "Mar 2022 – Oct 2025",
-    note: "",
-    focus: ["Java development", "Legacy systems", "Application maintenance", "Enterprise systems",
-            "Spring Boot", "PL/SQL", "GitLab and CI/CD", "Technical documentation"],
+    note: "Enterprise system enhancement for a client in the bakery industry.",
+    focus: ["Java development", "Spring Boot", "PL/SQL", "Application maintenance", "System enhancements",
+            "GitLab and CI/CD", "Technical documentation"],
     todo: "",
   },
   {
@@ -290,8 +300,23 @@ export const EXPERIENCE = [
     duration: "",
     period: "March 2026 – Present",
     current: true,
-    note: "",
-    focus: ["Production support", "Quality assurance", "UAT", "Business analysis", "Issue investigation", "System enhancements"],
+    note: "Joined for system integration testing, then supported the new system through go-live.",
+    // stats: big numbers at the top of this job. highlights: what you do, short and true.
+    stats: [
+      { value: "800+",  label: "tickets raised in testing and implementation" },
+      { value: "~180",  label: "of 300+ tickets in the first go-live month" },
+      { value: "~2 mo", label: "of SIT before go-live" },
+    ],
+    highlights: [
+      { title: "Production support", text: "Handle production issues through the ticketing system: investigate reports, raise and document defects, and do first-line validation." },
+      { title: "System testing", text: "About two months of SIT before go-live means I know how the system behaves and can spot and confirm issues quickly." },
+      { title: "Power testing", text: "Validate the system end to end, find defects, check enhancements and verify fixes." },
+      { title: "Business analysis", text: "Take enhancement requests, review existing workflows and recommend changes that are easier to use and less prone to human error." },
+      { title: "Workflow design", text: "Design wireframes, streamline manual processes and turn operational needs into practical system changes." },
+      { title: "Users and departments", text: "Work directly with users across departments to understand issues, clarify requirements and keep them updated." },
+      { title: "Client-facing support", text: "Coordinate and resolve client-reported concerns for companion applications." },
+    ],
+    focus: [],
     todo: "",
   },
 ];
@@ -307,7 +332,7 @@ export const EXPERIENCE = [
 export const CONTACT = {
   heading: "Let's talk.",
   text:
-    "Open to roles in software engineering, QA, systems and business analysis. " +
+    "Open to roles in software engineering, QA, business analysis and production support, as I grow toward AI engineering. " +
     "The quickest way to reach me is by email.",
   links: [
     { label: "GitHub",   type: "link",  value: "https://github.com/jolensss", text: "github.com/jolensss" },

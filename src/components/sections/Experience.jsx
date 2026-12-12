@@ -55,6 +55,37 @@ function Focus({ job }) {
   );
 }
 
+/* Big numbers for a job (stats in content.js). Shown at the top. */
+export function Stats({ stats, className = "" }) {
+  if (!stats?.length) return null;
+  return (
+    <dl className={`m-0 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 ${className}`}>
+      {stats.map((stat) => (
+        <div key={stat.label} className="flex items-baseline gap-3 bg-panel px-3 py-2.5 sm:block sm:py-3">
+          <dt className="sr-only">{stat.label}</dt>
+          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent">{stat.value}</dd>
+          <dd className="m-0 text-xs leading-snug text-dim sm:mt-1.5" aria-hidden="true">{stat.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/* What you do in a job: short bold lead + one line each */
+function Highlights({ job }) {
+  if (!job.highlights?.length) return null;
+  return (
+    <ul aria-label="What I do" className="m-0 mt-5 grid list-none gap-3 p-0">
+      {job.highlights.map((item) => (
+        <li key={item.title} className="grid grid-cols-[10px_minmax(0,1fr)] gap-x-3 text-[15px]">
+          <span aria-hidden="true" className="mt-[9px] size-1.5 rounded-full bg-accent" />
+          <p className="m-0 text-soft"><b className="font-semibold text-ink">{item.title}.</b> {item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* The full details of one job (used in the sticky panel and the phone cards) */
 function JobDetails({ job, big = false }) {
   return (
@@ -63,6 +94,8 @@ function JobDetails({ job, big = false }) {
       <h3 className={big || job.current ? "text-[clamp(26px,3vw,32px)]" : "text-[26px]"}>{job.role}</h3>
       <p className="mt-1 mb-0 font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
       {job.note && <p className="mt-1 mb-0 text-sm text-dim italic">{job.note}</p>}
+      <Stats stats={job.stats} className="mt-5" />
+      <Highlights job={job} />
       <Focus job={job} />
     </>
   );
@@ -222,7 +255,7 @@ export function Experience({ number }) {
             <article
               key={selected}
               aria-live="polite"
-              className={`animate-panel-in rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
+              className={`animate-panel-in max-h-[calc(100vh-11rem)] overflow-y-auto overscroll-contain rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
             >
               <p className="mb-4 font-mono text-[11px] tracking-[0.08em] text-dim uppercase">
                 Role {pad(selected + 1)} of {pad(total)}

@@ -78,7 +78,7 @@ export function Hero({ welcomeOpen }) {
         <div className="grid items-end gap-x-[clamp(40px,7vw,96px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(220px,340px)]">
           <div className="[&>*]:animate-enter">
             <MiniPortrait />
-            <p className="mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
+            <p className="relative z-20 mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
               <span className="font-medium text-ink">{PROFILE.fullName}</span>
               <span aria-hidden="true" className="text-line max-sm:hidden">/</span>
               <RoleCycler roles={PROFILE.roles} className="text-dim max-sm:basis-full" />
