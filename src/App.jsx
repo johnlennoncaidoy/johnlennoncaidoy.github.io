@@ -12,7 +12,7 @@
    ===================================================================== */
 import { useCallback, useEffect, useState } from "react";
 import { PROFILE } from "./data/content";
-import { findTheme, useTheme } from "./hooks/useTheme";
+import { useTheme } from "./hooks/useTheme";
 import { storage } from "./lib/browser";
 import { Header } from "./components/layout/Header";
 import { SideNav } from "./components/layout/SideNav";
@@ -31,7 +31,7 @@ import { ChatWidget } from "./components/chat/ChatWidget";
 const WELCOME_STORAGE_KEY = "portfolio.welcomed";
 
 export default function App() {
-  const [themeId, setThemeId, toggleMode] = useTheme();
+  const [themeId, setThemeId] = useTheme();
   const [welcomeOpen, setWelcomeOpen] = useState(() => !storage.get(WELCOME_STORAGE_KEY));
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -58,8 +58,6 @@ export default function App() {
       <Header />
       <SideNav
         onOpenSettings={() => setSettingsOpen(true)}
-        mode={findTheme(themeId).mode}
-        onToggleMode={toggleMode}
       />
 
       <main>

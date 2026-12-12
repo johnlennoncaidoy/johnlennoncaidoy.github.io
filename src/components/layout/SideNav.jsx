@@ -7,13 +7,11 @@
 
    Phones: a bar floating at the bottom with the five section icons and
    a menu button. Tapping the menu button opens a labelled panel above
-   the bar, with the light/dark switch and Themes.
+   the bar, with the Themes button.
 
    Also:
    - The section you're reading gets an accent marker that slides to it,
      and its icon spins in. The small label above the rail changes too.
-   - The sun/moon button switches light and dark mode, with a tooltip
-     saying which way it will switch.
    - Clicking any item scrolls smoothly to its section.
 
    To add, remove or rename items, edit NAV_ITEMS below. Each id must
@@ -48,15 +46,13 @@ function RailLabel({ children, delay }) {
   );
 }
 
-export function SideNav({ onOpenSettings, mode, onToggleMode }) {
+export function SideNav({ onOpenSettings }) {
   const ids = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
   const { active, scrollToId } = useActiveSection(ids);
   // Clicking an item: stop the browser's own jump, then scroll smoothly
   const goTo = (event, id) => { event.preventDefault(); scrollToId(id); };
   const index = ids.indexOf(active); // -1 while at the top of the page
   const current = NAV_ITEMS[index];
-  const switchLabel = mode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
-  const ModeIcon = mode === "dark" ? NavIcons.sun : NavIcons.moon;
 
   // Phone menu panel: open / close, closes on Escape or a tap outside
   const [menuOpen, setMenuOpen] = useState(false);
@@ -127,9 +123,6 @@ export function SideNav({ onOpenSettings, mode, onToggleMode }) {
           })}
         </ul>
         <div className="my-2 h-px bg-line" />
-        <button type="button" onClick={onToggleMode} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
-          <ModeIcon className="size-[19px]" /> {switchLabel}
-        </button>
         <button type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
           <NavIcons.themes className="size-[19px]" /> Themes
         </button>
@@ -190,29 +183,6 @@ export function SideNav({ onOpenSettings, mode, onToggleMode }) {
           {menuOpen ? <NavIcons.close className="size-[20px]" /> : <NavIcons.menu className="size-[20px]" />}
         </button>
 
-        {/* Desktop: light / dark switch, with a tooltip */}
-        <div className="relative max-md:hidden">
-          <button
-            type="button"
-            aria-label={switchLabel}
-            aria-describedby="mode-tip"
-            onClick={onToggleMode}
-            className="peer flex h-11 w-full cursor-pointer items-center justify-end rounded-full border-0 bg-transparent p-0 text-dim transition-colors hover:bg-line/60 hover:text-ink"
-          >
-            <RailLabel delay={60 + NAV_ITEMS.length * 40}>{mode === "dark" ? "Light mode" : "Dark mode"}</RailLabel>
-            <span className="grid size-11 shrink-0 place-items-center">
-              <span key={mode} className="animate-spin-in"><ModeIcon className="size-[18px]" /></span>
-            </span>
-          </button>
-          <span
-            id="mode-tip"
-            role="tooltip"
-            className="pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2 translate-x-1 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-bg opacity-0 shadow-lg transition duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100"
-          >
-            {switchLabel}
-          </span>
-        </div>
-
         {/* Desktop: Themes (opens the theme picker) */}
         <button
           type="button"
@@ -221,7 +191,7 @@ export function SideNav({ onOpenSettings, mode, onToggleMode }) {
           onClick={onOpenSettings}
           className="group flex h-11 w-full cursor-pointer items-center justify-end rounded-full border-0 bg-transparent p-0 text-dim transition-colors hover:bg-line/60 hover:text-ink max-md:hidden"
         >
-          <RailLabel delay={60 + (NAV_ITEMS.length + 1) * 40}>Themes</RailLabel>
+          <RailLabel delay={60 + NAV_ITEMS.length * 40}>Themes</RailLabel>
           <span className="grid size-11 shrink-0 place-items-center">
             <NavIcons.themes className="size-[18px] transition-transform duration-500 group-hover:-rotate-12" />
           </span>
