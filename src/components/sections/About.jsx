@@ -1,9 +1,11 @@
-/* About: a big opening line, a few paragraphs, and a small facts list.
+/* About: a big opening line, a few paragraphs, a small facts list,
+   then "Where I'm focused" (Focus.jsx).
    Content: ABOUT in src/data/content.js. */
 import { ABOUT } from "../../data/content";
 import { Section } from "../layout/Section";
 import { ValueOr } from "../ui/Placeholder";
 import { Reveal } from "../ui/Reveal";
+import { Focus } from "./Focus";
 
 export function About({ number }) {
   return (
@@ -24,6 +26,7 @@ export function About({ number }) {
           ))}
         </Reveal>
       </div>
+      <Focus />
     </Section>
   );
 }

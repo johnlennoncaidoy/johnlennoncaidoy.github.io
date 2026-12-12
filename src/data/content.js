@@ -91,7 +91,7 @@ export const QUICK_FACTS = [
   { label: "Role",             value: "Support and QA Analyst" },
   { label: "Java development", value: "About 3 years", countTo: 3 },
   { label: "Current",          value: "iCare" },
-  { label: "Interested in",    value: "SWE, DevOps, BA, AI" },
+  { label: "Interested in",    value: "AI engineering, SWE, BA, QA" },
 ];
 
 
@@ -166,7 +166,7 @@ export const ABOUT = {
       "Engineer and Java developer, developing and enhancing an enterprise system for a client in the bakery industry.",
     "Since March 2026 I've been a Production Support and Quality Analyst at Insular Health Care (iCare), " +
       "investigating production issues, testing releases and working with stakeholders on requirements and workflow improvements.",
-    "Next, I want to grow toward software engineering, DevOps, systems and business analysis, and practical uses of AI.",
+    "Long term, I'm working toward AI engineering: building AI into real systems, on top of the software, analysis and testing experience I already have.",
   ],
   // The list on the right. Leave value "" to show a placeholder.
   facts: [
@@ -176,6 +176,43 @@ export const ABOUT = {
     { label: "Currently", value: "iCare" },
     { label: "Strengths", value: "Analysis and problem solving" },
   ],
+};
+
+
+/* ---------------------------------------------------------------------
+   5b. FOCUS  —  "Where I'm focused", shown at the bottom of About
+   goal:  the main long-term interest (the big highlighted card)
+   now:   things you're doing in your work today
+   base:  areas backed by your work experience
+   Keep each line short and true. Leave a list empty [] to hide it.
+   --------------------------------------------------------------------- */
+export const FOCUS = {
+  goal: {
+    tag: "Long-term goal",
+    title: "AI Engineering",
+    text: "Where I'm heading: putting AI to work inside real business systems, not just demos. I'm learning it now and already prototype with AI-assisted tools (this site is one).",
+    items: [
+      "Artificial intelligence & AI engineering",
+      "Machine learning & generative AI",
+      "Workflow automation",
+      "Technical prototyping & AI-assisted development",
+    ],
+  },
+  now: {
+    title: "Doing now",
+    items: [
+      { name: "Workflow optimization & process improvement", text: "Mapping how work really flows and cutting the steps that slow people down." },
+      { name: "UI/UX design & wireframing", text: "Sketching screens and user flows before anything gets built." },
+    ],
+  },
+  base: {
+    title: "Backed by experience",
+    items: [
+      { name: "Software engineering (SWE)", text: "About three years of Java and Spring Boot at Fujitsu." },
+      { name: "Business analysis (BA)", text: "Requirements, stakeholders and improvement proposals at iCare." },
+      { name: "Quality assurance (QA) & software testing", text: "Functional, UAT and regression testing at iCare." },
+    ],
+  },
 };
 
 
@@ -194,7 +231,7 @@ export const SKILL_GROUPS = [
       "Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
   { title: "Exploring next", exploring: true,
     note: "Career interests I'm learning toward, not yet professional experience",
-    items: ["DevOps", "Systems analysis", "Artificial intelligence"] },
+    items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation"] },
 ];
 
 
