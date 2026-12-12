@@ -133,6 +133,18 @@ alter table public.owners        enable row level security;
 alter table public.conversations enable row level security;
 alter table public.messages      enable row level security;
 
+-- ---------- Table permissions ----------
+-- Newer Supabase projects no longer hand out table access automatically,
+-- which shows up as "permission denied for table ...". These lines give
+-- signed-in users (visitors use anonymous sign-in, so they count too) the
+-- basic access; the policies below then decide WHICH rows they may touch.
+-- The "anon" role (not signed in at all) gets nothing.
+grant usage on schema public to authenticated;
+grant select                 on public.owners        to authenticated;
+grant select, insert, update on public.conversations to authenticated;
+grant select, insert         on public.messages      to authenticated;
+grant execute on function public.is_owner() to authenticated;
+
 drop policy if exists "owner reads owners" on public.owners;
 create policy "owner reads owners" on public.owners
   for select to authenticated using (user_id = auth.uid());
