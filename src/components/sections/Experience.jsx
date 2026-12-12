@@ -63,7 +63,7 @@ export function Stats({ stats, className = "" }) {
       {stats.map((stat) => (
         <div key={stat.label} className="flex items-baseline gap-3 bg-panel px-3 py-2.5 sm:block sm:py-3">
           <dt className="sr-only">{stat.label}</dt>
-          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent">{stat.value}</dd>
+          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent-2">{stat.value}</dd>
           <dd className="m-0 text-xs leading-snug text-dim sm:mt-1.5" aria-hidden="true">{stat.label}</dd>
         </div>
       ))}
@@ -216,7 +216,7 @@ export function Experience({ number }) {
         {/* ---------- Timeline ---------- */}
         <ol ref={listRef} className="relative m-0 list-none py-0 pr-0 pl-10 sm:pl-12">
           <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px bg-line" />
-          <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px origin-top bg-accent" style={{ transform: `scaleY(${progress})` }} />
+          <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px origin-top bg-linear-to-b from-accent to-accent-2" style={{ transform: `scaleY(${progress})` }} />
 
           {EXPERIENCE.map((item, i) => (
             <li

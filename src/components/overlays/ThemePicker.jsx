@@ -2,14 +2,18 @@
    ThemePicker.jsx  —  THE GRID OF THEME PREVIEW CARDS
    =====================================================================
    Used on the welcome screen and in the Themes window. Each card is a tiny
-   drawing of the page in that theme's colours.
-   Works with mouse, touch and arrow keys (it's a radio group).
+   drawing of the page in that theme: its colours, texture, heading font
+   and highlight style ("I find the bug").
+   - Click / tap a card to switch (with the ripple animation from that card).
+   - With a mouse, just hovering a card previews it on the page behind;
+     moving off the cards puts your current theme back.
+   - Arrow keys move between themes (it's a radio group).
    ===================================================================== */
 import { useRef } from "react";
 import { DEFAULT_THEME_ID, THEMES } from "../../data/themes";
+import { themeVars } from "../../hooks/useTheme";
 
-function ThemeCard({ theme, selected, onSelect }) {
-  const [bg, ink, soft, dim, accent, accent2, panel, line] = theme.colors;
+function ThemeCard({ theme, selected, onSelect, onPreview }) {
   return (
     <button
       type="button"
@@ -17,22 +21,29 @@ function ThemeCard({ theme, selected, onSelect }) {
       aria-checked={selected}
       tabIndex={selected ? 0 : -1}
       data-id={theme.id}
-      onClick={() => onSelect(theme.id)}
-      className={`block w-full cursor-pointer overflow-hidden rounded-md border bg-panel p-0 text-left text-sm font-medium text-ink transition-colors ${
+      onClick={(e) => onSelect(theme.id, e.currentTarget)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && onPreview?.(theme.id)}
+      className={`group block w-full cursor-pointer overflow-hidden rounded-md border bg-panel p-0 text-left text-sm font-medium text-ink transition duration-200 hover:-translate-y-0.5 ${
         selected ? "border-ink ring-1 ring-ink" : "border-line hover:border-dim"
       }`}
     >
-      {/* The mini page preview, drawn with the theme's own colours */}
-      <span className="flex aspect-[16/10] flex-col gap-1.5 px-3 py-2.5" style={{ background: bg }}>
-        <span className="h-2 rounded-[2px]" style={{ background: panel, border: `1px solid ${line}` }} />
-        <span className="mt-1.5 h-2.5 w-[62%] rounded-[2px]" style={{ background: ink }} />
-        <span className="h-[5px] w-[82%] rounded-[2px] opacity-80" style={{ background: soft }} />
-        <span className="h-[5px] w-[52%] rounded-[2px] opacity-80" style={{ background: dim }} />
-        <span className="mt-0.5 h-3 w-[40%] rounded-[2px]" style={{ background: accent }} />
-        <span className="mt-auto flex gap-1">
-          <i className="h-3.5 flex-1 rounded-[2px]" style={{ background: accent }} />
-          <i className="h-3.5 flex-1 rounded-[2px]" style={{ background: accent2 }} />
-          <i className="h-3.5 flex-1 rounded-[2px]" style={{ background: panel, border: `1px solid ${line}` }} />
+      {/* The mini page, painted with this theme's own variables. Inside this
+          box, bg-bg / text-ink / bg-accent ... use the card's theme. */}
+      <span
+        style={themeVars(theme)}
+        className={`flex aspect-[16/10] flex-col bg-bg px-3 py-2.5 text-ink tex-${theme.texture || "none"}`}
+      >
+        <span className="h-1.5 w-full rounded-[2px] border border-line bg-panel" />
+        <span className="mt-2 font-display text-[22px] leading-none tracking-[-0.03em]">
+          Lennon<span className="text-accent">.</span>
+        </span>
+        <span className="mt-1.5 font-display text-[11px] text-soft italic">
+          I find the <mark className={`hl-${theme.highlight || "marker"} text-inherit`}>bug</mark>
+        </span>
+        <span className="mt-auto flex items-center gap-1.5">
+          <i className="h-3 w-9 rounded-[2px] bg-accent" />
+          <i className="size-3 rounded-full bg-accent-2" />
+          <i className="h-3 flex-1 rounded-[2px] border border-line bg-panel" />
         </span>
       </span>
       <span className="flex justify-between gap-2 border-t border-line px-3 py-2">
@@ -43,7 +54,7 @@ function ThemeCard({ theme, selected, onSelect }) {
   );
 }
 
-export function ThemePicker({ themeId, onChange }) {
+export function ThemePicker({ themeId, onChange, onPreview }) {
   const gridRef = useRef(null);
 
   // Arrow keys move to the next / previous theme
@@ -53,14 +64,22 @@ export function ThemePicker({ themeId, onChange }) {
     event.preventDefault();
     const index = THEMES.findIndex((t) => t.id === themeId);
     const next = THEMES[(index + step + THEMES.length) % THEMES.length];
-    onChange(next.id);
-    gridRef.current.querySelector(`[data-id="${next.id}"]`)?.focus();
+    const card = gridRef.current.querySelector(`[data-id="${next.id}"]`);
+    onChange(next.id, card);
+    card?.focus();
   }
 
   return (
-    <div ref={gridRef} role="radiogroup" aria-label="Theme" onKeyDown={onKeyDown} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div
+      ref={gridRef}
+      role="radiogroup"
+      aria-label="Theme"
+      onKeyDown={onKeyDown}
+      onPointerLeave={() => onPreview?.(null)}
+      className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+    >
       {THEMES.map((theme) => (
-        <ThemeCard key={theme.id} theme={theme} selected={theme.id === themeId} onSelect={onChange} />
+        <ThemeCard key={theme.id} theme={theme} selected={theme.id === themeId} onSelect={onChange} onPreview={onPreview} />
       ))}
     </div>
   );
