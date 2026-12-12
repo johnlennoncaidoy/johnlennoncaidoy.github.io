@@ -134,7 +134,7 @@ export const PROJECTS = [
     description:
       "Enhancement and maintenance of a Java enterprise system for a client in the bakery industry, " +
       "following the client's requirements and quality standards.",
-    tags: ["Java", "Spring Boot", "PL/SQL", "GitLab CI/CD"],
+    tags: ["Java", "Spring Boot", "PL/SQL", "GitLab"],
     myPart: "Application Systems Engineer: development, maintenance and technical documentation.",
     link: "",
   },
@@ -172,7 +172,7 @@ export const ABOUT = {
     "and how to prove it works before people rely on it.",
   paragraphs: [
     "I spent three years at Fujitsu as an Application Systems Engineer, developing and enhancing a Java and Spring Boot " +
-      "enterprise system for a client in the bakery industry, with PL/SQL, GitLab CI/CD and technical documentation.",
+      "enterprise system for a client in the bakery industry, with PL/SQL, GitLab, manual deployments and technical documentation.",
     "Since March 2026 I've been a Production Support and Quality Analyst at Insular Health Care (iCare). I joined for about " +
       "two months of system integration testing before go-live, and now support three client-facing apps (recently leading " +
       "production support for one of them), test enhancements and fixes, and work with departments on requirements and better workflows.",
@@ -246,7 +246,7 @@ export const SKILL_GROUPS = [
   { title: "Business analysis",    note: "Requirements and workflows",
     items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication"] },
   { title: "Tools",                note: "Daily workflow",
-    items: ["Git", "GitHub", "GitLab CI/CD", "Ticketing systems", "VS Code", "Eclipse", "Oracle SQL Developer", "AI-assisted development (Claude Code)"] },
+    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "VS Code", "Eclipse", "Oracle SQL Developer", "AI-assisted development (Claude Code)"] },
   { title: "Data",                 note: "From my data roles",      items: ["Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
   { title: "Learning now", exploring: true,
     note: "Where I'm heading. Learning, not yet professional experience",
@@ -291,7 +291,7 @@ export const EXPERIENCE = [
     period: "Mar 2022 – Oct 2025",
     note: "Enterprise system enhancement for a client in the bakery industry.",
     focus: ["Java development", "Spring Boot", "PL/SQL", "Application maintenance", "System enhancements",
-            "GitLab and CI/CD", "Technical documentation"],
+            "GitLab", "Manual deployment", "Technical documentation"],
     todo: "",
   },
   {
