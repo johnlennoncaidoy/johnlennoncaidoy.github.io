@@ -47,7 +47,7 @@ export const PROFILE = {
   cvFile: "John-Lennon-Caidoy-CV.pdf",
   photoAlt: "Portrait of Lennon in a dark suit",
   // The small green-dot badge on your photo. Leave "" to hide it.
-  availability: "Open to new roles",
+  availability: "", // e.g. "Open to new roles". Empty = no badge above your name (removed per Lennon)
   githubUrl: "https://github.com/jolensss",
   githubLabel: "github.com/jolensss",
 };
