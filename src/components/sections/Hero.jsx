@@ -13,10 +13,11 @@ import { Reveal } from "../ui/Reveal";
 import { TextLink } from "../ui/TextLink";
 import { Terminal } from "../fun/Terminal";
 
-/* Your photo, with a solid accent block offset behind it. */
+/* Your photo, with a solid accent block offset behind it.
+   On phones it sits below the intro, so your name is read first. */
 function Portrait() {
   return (
-    <figure className="group m-0 w-[min(56%,220px)] animate-fade max-md:order-first md:w-auto">
+    <figure className="group m-0 w-[min(56%,220px)] animate-fade md:w-auto">
       <picture className="mr-2.5 mb-2.5 block md:mr-4 md:mb-4">
         {PROFILE.photoWebp && <source srcSet={publicFile(PROFILE.photoWebp)} type="image/webp" />}
         <img
