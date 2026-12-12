@@ -41,8 +41,8 @@ export const THEME_KEYS = [
 export const THEMES = [
   { id: 3,  name: "Charcoal",           mode: "dark",  highlight: "marker",
     colors: ["#16181d", "#f5f6f8", "#c9ced6", "#8b929e", "#4fd1c5", "#f0b76b", "#1f2229", "#2f343d", "#0f1714", "#111318"] },
-  { id: 11, name: "Blueprint",          mode: "dark",  highlight: "marker", texture: "grid",
-    colors: ["#123d73", "#ffffff", "#d6e4f7", "#a9c2e4", "#8fe3ff", "#ffd166", "#174a86", "#3d6aa5", "#0b2a52", "#0d3262"] },
+  { id: 11, name: "Wireframe",          mode: "light", highlight: "marker", texture: "grid",
+    colors: ["#f7f9fc", "#0f2747", "#34507a", "#5a7196", "#1f5fd1", "#b45309", "#ffffff", "#cfdaec", "#ffffff", "#eef3fa"] },
   { id: 12, name: "Terminal",           mode: "dark",  highlight: "block",  texture: "scanlines", font: "mono",
     colors: ["#0a0f0b", "#d4f5d6", "#a6d9aa", "#76a97b", "#4ade80", "#facc15", "#101912", "#21382a", "#04110a", "#060a07"] },
   { id: 13, name: "Bug report",         mode: "light", highlight: "pen",    texture: "paper",
