@@ -68,6 +68,14 @@ export function ChatWidget({ hidden }) {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [chat.messages.length, open]);
 
+  // Other parts of the page (like the Contact section) can open the chat
+  // by sending an "open-chat" event: window.dispatchEvent(new Event("open-chat"))
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener("open-chat", openChat);
+    return () => window.removeEventListener("open-chat", openChat);
+  }, []);
+
   // Escape closes; focus the text box on open
   useEffect(() => {
     if (!open) return;

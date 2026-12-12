@@ -355,8 +355,9 @@ export const EXPERIENCE = [
 export const CONTACT = {
   heading: "Let's talk.",
   text:
-    "Have a question or want to work together? The quickest way to reach me is by email.",
+    "Have a question or want to work together? Send me a message in the chat, or reach me by email.",
   links: [
+    { label: "Chat",     type: "chat",  value: "open", text: "Chat with me on this site" },
     { label: "GitHub",   type: "link",  value: "https://github.com/jolensss", text: "github.com/jolensss" },
     { label: "Email",    type: "email", value: "johnlennon.caidoy8@gmail.com" },
     { label: "LinkedIn", type: "link",  value: "https://www.linkedin.com/in/john-lennon-caidoy-719990271", text: "linkedin.com/in/john-lennon-caidoy" },

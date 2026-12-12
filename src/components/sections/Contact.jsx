@@ -4,6 +4,7 @@
    Content: CONTACT in src/data/content.js. Each link has a type:
      "link"  opens a website      "email"  opens the mail app
      "file"  downloads a file (put it in the public folder)
+     "chat"  opens the chat window (bottom right corner)
    An empty value shows a dashed "Add ..." box instead.
    ===================================================================== */
 import { CONTACT } from "../../data/content";
@@ -17,6 +18,13 @@ const LINK_STYLE = "inline-flex min-h-11 items-center underline decoration-line 
 function ContactValue({ link }) {
   if (!link.value) return <Placeholder>{link.hint}</Placeholder>;
   if (link.type === "email") return <a className={LINK_STYLE} href={`mailto:${link.value}`}>{link.value}</a>;
+  // "open-chat" is a browser event that ChatWidget listens for
+  if (link.type === "chat") return (
+    <button type="button" onClick={() => window.dispatchEvent(new Event("open-chat"))}
+      className={`${LINK_STYLE} cursor-pointer border-0 bg-transparent p-0 text-left font-medium text-inherit`}>
+      {link.text} →
+    </button>
+  );
   if (link.type === "file") return <a className={LINK_STYLE} href={publicFile(link.value)} download>{link.text || "Download"}</a>;
   return <a className={LINK_STYLE} href={link.value} target="_blank" rel="noopener">{link.text || link.value}</a>;
 }
