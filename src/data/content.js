@@ -115,7 +115,7 @@ export const PROJECTS = [
       { value: "≤1 day", label: "turnaround on dependent enrollment" },
     ],
     tags: ["SIT", "UAT", "Power testing", "Ticket management", "Production support"],
-    myPart: "Production support lead and power tester: raised and validated issues, coordinated fixes with technical teams and verified them for multiple departments.",
+    myPart: "Production support and power testing: raised and validated issues, coordinated fixes with technical teams and verified them for multiple departments. Recently leading production support for MAP.",
     link: "",
   },
   {
@@ -174,8 +174,8 @@ export const ABOUT = {
     "I spent three years at Fujitsu as an Application Systems Engineer, developing and enhancing a Java and Spring Boot " +
       "enterprise system for a client in the bakery industry, with PL/SQL, GitLab CI/CD and technical documentation.",
     "Since March 2026 I've been a Production Support and Quality Analyst at Insular Health Care (iCare). I joined for about " +
-      "two months of system integration testing before go-live, and now lead production support for three client-facing " +
-      "apps, test enhancements and fixes, and work with departments on requirements and better workflows.",
+      "two months of system integration testing before go-live, and now support three client-facing apps (recently leading " +
+      "production support for one of them), test enhancements and fixes, and work with departments on requirements and better workflows.",
     "Before Fujitsu I worked in data, as a Data Encoder at PT&T and a Data Production Associate at Kantar.",
     "Long term, I want to specialise in AI engineering. I'm learning machine learning and generative AI and already use " +
       "AI-assisted development to prototype, but it's a direction I'm growing into, not professional experience yet.",
@@ -300,16 +300,16 @@ export const EXPERIENCE = [
     duration: "",
     period: "March 2026 – Present",
     current: true,
-    note: "Production support lead for three client-facing apps, from SIT through go-live and beyond.",
+    note: "Production support for three client-facing apps, from SIT through go-live and beyond.",
     // stats: big numbers at the top of this job. highlights: what you do, short and true.
     stats: [
-      { value: "3",     label: "client-facing apps I lead production support for" },
+      { value: "3",     label: "client-facing apps I support in production" },
       { value: "800+",  label: "tickets raised in testing and implementation" },
       { value: "~180",  label: "of 300+ tickets in the first go-live month" },
       { value: "≤1 day", label: "turnaround on dependent enrollment" },
     ],
     highlights: [
-      { title: "Production support lead", text: "Lead production support for three client-facing companion apps: HR Portal, Member Portal Association (MAP) and the iCare Mobile App." },
+      { title: "Production support", text: "Support three client-facing companion apps in production: HR Portal, Member Portal Association (MAP) and the iCare Mobile App." },
       { title: "Issue management", text: "Own production issues end to end: ticket creation, initial validation, investigation and coordination with technical teams." },
       { title: "Dependent enrollment", text: "Support dependent enrollment operations with a turnaround of one business day or less." },
       { title: "SIT to post-launch", text: "Took part in SIT, go-live and post-launch support across all three apps, so I can quickly identify and validate reported issues." },
@@ -317,6 +317,7 @@ export const EXPERIENCE = [
       { title: "Business analysis", text: "Take enhancement requests, review existing workflows and recommend changes that are easier to use and less prone to human error." },
       { title: "Workflow design", text: "Design wireframes, streamline manual processes and turn operational needs into practical system changes." },
       { title: "Cross-functional coordination", text: "Work with users, departments and technical teams to clarify issues and requirements and keep everyone updated." },
+      { title: "MAP production support lead", text: "Recently took the lead on production support for the Member Portal Association (MAP) app." },
     ],
     focus: [],
     todo: "",
