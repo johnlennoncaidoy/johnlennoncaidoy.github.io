@@ -27,6 +27,7 @@ import { Work } from "./components/sections/Work";
 import { About } from "./components/sections/About";
 import { Skills } from "./components/sections/Skills";
 import { Experience } from "./components/sections/Experience";
+import { Playbook } from "./components/sections/Playbook";
 import { Contact } from "./components/sections/Contact";
 import { Welcome } from "./components/overlays/Welcome";
 import { Settings } from "./components/overlays/Settings";
@@ -112,7 +113,8 @@ export default function App() {
         <About number="02" />
         <Skills number="03" />
         <Experience number="04" />
-        <Contact number="05" />
+        <Playbook number="05" />
+        <Contact number="06" />
       </main>
 
       <Footer />

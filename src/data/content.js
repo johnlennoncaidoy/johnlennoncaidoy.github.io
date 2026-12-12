@@ -292,7 +292,7 @@ export const EXPERIENCE = [
       { title: "Cross-functional coordination", text: "Work with users, departments and technical teams to clarify issues and requirements and keep everyone updated." },
       { title: "MAP production support lead", text: "Recently took the lead on production support for the Member Portal Association (MAP) app." },
     ],
-    focus: [],
+    focus: ["Production support", "Ticket management", "SIT", "UAT", "Quality assurance", "Datadog monitoring", "Business analysis"],
     todo: "",
   },
   {
@@ -341,6 +341,155 @@ export const EXPERIENCE = [
       { title: "Accuracy checks", text: "Checked entries against source documents to catch errors." },
     ],
     todo: "",
+  },
+];
+
+
+/* ---------------------------------------------------------------------
+   7b. PLAYBOOK  —  "How I handle issues" (interactive section)
+   WORKFLOW: the stages of a production issue, from report to closure.
+             Each stage: name, short summary, and the activities in it.
+   INCIDENTS: SIMULATED examples (not real incidents, systems or people).
+             They show how I work, using made-up details only.
+             tabs: the parts shown for each incident, in order.
+   Keep these generic: no real system names, member data or business rules.
+   --------------------------------------------------------------------- */
+export const WORKFLOW = [
+  {
+    name: "Issue reported",
+    summary: "A user or department reports a problem and a ticket is created.",
+    activities: [
+      "Create the ticket with clear steps, screenshots, time and who is affected",
+      "Acknowledge the reporter so they know it's being handled",
+      "Check for duplicate or related tickets",
+    ],
+  },
+  {
+    name: "Initial assessment",
+    summary: "Confirm the issue is real and decide how urgent it is.",
+    activities: [
+      "Reproduce the issue with a test account or the reporter's steps",
+      "Check how many users and which apps are affected",
+      "Set priority by impact, and escalate right away if it's critical",
+    ],
+  },
+  {
+    name: "Investigation",
+    summary: "Find where and why it happens, together with the technical team.",
+    activities: [
+      "Check monitoring in Datadog: dashboards, errors and real-user sessions (RUM)",
+      "Narrow it down to a screen, a step or a recent change",
+      "Share findings with developers and agree on a fix",
+    ],
+  },
+  {
+    name: "Validation",
+    summary: "Test the fix before it reaches users.",
+    activities: [
+      "Verify the fix in the test environment with the original steps",
+      "Run regression tests on related features so nothing else breaks",
+      "Confirm the expected result with the business owner when needed",
+    ],
+  },
+  {
+    name: "Resolution",
+    summary: "The fix goes live and is watched closely.",
+    activities: [
+      "Coordinate the release timing with the technical team",
+      "Monitor the app after release for new errors",
+      "Update the affected users and departments",
+    ],
+  },
+  {
+    name: "Closure",
+    summary: "Close the loop and prevent it from happening again.",
+    activities: [
+      "Confirm with the reporter that it works, then close the ticket",
+      "Document the cause and the fix for the team",
+      "Raise an enhancement request if a process or screen invites the same error",
+    ],
+  },
+];
+
+export const INCIDENT_TABS = ["Description", "Impact", "Investigation", "Validation", "Resolution"];
+
+export const INCIDENTS = [
+  {
+    id: "login",
+    title: "Members can't log in to the portal",
+    severity: "High",
+    app: "Member portal (fictional)",
+    Description:
+      "Right after a release, several members report \"invalid credentials\" on the member portal, even with the correct password. The mobile app still works.",
+    Impact: [
+      "Members can't view their benefits or send requests online",
+      "Calls and tickets to support go up quickly",
+      "Several departments report the same issue at the same time",
+    ],
+    Investigation: [
+      "Reproduced it with a test account on two browsers: web fails, mobile app works",
+      "Datadog RUM showed login errors starting right after the release time",
+      "Shared the timeline and failing requests with developers, who traced it to a configuration change in the release",
+    ],
+    Validation: [
+      "Tested the fix in the test environment: login, logout and password reset",
+      "Regression-tested pages that need a signed-in member",
+      "Confirmed with two departments using their test accounts",
+    ],
+    Resolution: [
+      "Fix released the same day and monitored on the dashboards afterwards",
+      "Affected departments informed, tickets updated and closed",
+      "Added a login check to the post-release test list",
+    ],
+  },
+  {
+    id: "member-info",
+    title: "A member's details look wrong",
+    severity: "Medium",
+    app: "Member portal (fictional)",
+    Description:
+      "A member sees a misspelled name and an old address in the portal, while the details in the core system are correct.",
+    Impact: [
+      "The member loses trust and may print a document with wrong details",
+      "Other records updated around the same time may be affected too",
+    ],
+    Investigation: [
+      "Compared the portal record with the core system (read-only)",
+      "Found the portal still showed the version from before a recent update",
+      "Checked other records updated the same day: a handful had the same delay",
+    ],
+    Validation: [
+      "Developers re-ran the update for the affected records in the test environment first",
+      "Checked each affected record against the core system",
+    ],
+    Resolution: [
+      "Records refreshed in production and confirmed with the member's department",
+      "Raised an enhancement request for an alert when updates don't come through",
+    ],
+  },
+  {
+    id: "dependent",
+    title: "A newly enrolled dependent has no coverage",
+    severity: "High",
+    app: "HR portal (fictional)",
+    Description:
+      "An employee enrolled their newborn through the HR portal, but the dependent doesn't show up as covered in the mobile app.",
+    Impact: [
+      "The family can't use the dependent's coverage until it's fixed",
+      "Time-sensitive: dependent enrollment has a one-business-day turnaround",
+    ],
+    Investigation: [
+      "Traced the request: submitted correctly, but stuck waiting for an approval step",
+      "Found the approver didn't get a notification for this request type",
+    ],
+    Validation: [
+      "Request approved and checked in the mobile app with a test view",
+      "Tested the notification for the same request type in the test environment",
+    ],
+    Resolution: [
+      "Coverage visible within the turnaround time; employee updated",
+      "Notification fix scheduled, plus a status label so employees can see pending steps",
+    ],
   },
 ];
 

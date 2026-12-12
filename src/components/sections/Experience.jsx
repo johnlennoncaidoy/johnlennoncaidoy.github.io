@@ -10,7 +10,8 @@
      previous / next arrows. Click a job, a dot or an arrow to go there.
 
    Phones and tablets:
-     Each job is a full card in the timeline, always fully visible.
+     Each job is a card in the timeline. Tap "Show responsibilities" to
+     open its details (the current job starts open).
      A row of numbered chips above shows how many roles there are;
      tapping one scrolls to that card.
 
@@ -97,6 +98,45 @@ function JobDetails({ job, big = false }) {
       <Stats stats={job.stats} className="mt-5" />
       <Highlights job={job} />
       <Focus job={job} />
+    </>
+  );
+}
+
+/* Phones / tablets: a job card that opens and closes.
+   The role, company and dates always show; "Show responsibilities" reveals
+   the numbers, highlights and focus labels. The current job starts open. */
+function PhoneJob({ job, index }) {
+  const [open, setOpen] = useState(Boolean(job.current));
+  const detailsId = `job-details-${index}`;
+  const hasMore = job.stats?.length || job.highlights?.length || job.focus?.length;
+  return (
+    <>
+      <Meta job={job} />
+      <h3 className={job.current ? "text-[clamp(26px,3vw,32px)]" : "text-[26px]"}>{job.role}</h3>
+      <p className="mt-1 mb-0 font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
+      {job.note && <p className="mt-1 mb-0 text-sm text-dim italic">{job.note}</p>}
+      {hasMore ? (
+        <>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={detailsId}
+            onClick={() => setOpen(!open)}
+            className="mt-3 inline-flex min-h-10 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 font-mono text-xs text-accent"
+          >
+            {open ? "Hide responsibilities" : "Show responsibilities"}
+            <span aria-hidden="true" className={`inline-block transition-transform duration-300 ${open ? "rotate-180" : ""}`}>▾</span>
+          </button>
+          {/* The grid-rows trick animates the height smoothly from 0 to auto */}
+          <div id={detailsId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+            <div className="min-h-0 overflow-hidden" inert={!open}>
+              <Stats stats={job.stats} className="mt-3" />
+              <Highlights job={job} />
+              <Focus job={job} />
+            </div>
+          </div>
+        </>
+      ) : null}
     </>
   );
 }
@@ -229,7 +269,7 @@ export function Experience({ number }) {
 
               {/* Phones / tablets: the full card, always readable */}
               <Reveal className={`lg:hidden ${item.current ? "rounded-lg border border-accent/50 bg-panel p-5 sm:p-6" : ""}`}>
-                <JobDetails job={item} />
+                <PhoneJob job={item} index={i} />
               </Reveal>
 
               {/* Wide screens: a compact entry. Click to show its details. */}

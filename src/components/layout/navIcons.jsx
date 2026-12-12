@@ -27,6 +27,10 @@ export const NavIcons = {
   experience: (p) => (
     <svg {...base} {...p}><circle cx="12" cy="12" r="3.5" /><path d="M12 3v5.5M12 15.5V21" /></svg>
   ),
+  // Playbook: a checklist
+  playbook: (p) => (
+    <svg {...base} {...p}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17" /></svg>
+  ),
   // Contact: a paper plane
   contact: (p) => (
     <svg {...base} {...p}><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z" /></svg>
