@@ -122,7 +122,7 @@ export function SideNav({ onOpenSettings }) {
             );
           })}
         </ul>
-        <div className="my-2 h-px bg-line" />
+        <div className="mx-3 my-2 h-px bg-ink/25" />
         <button type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
           <NavIcons.themes className="size-[19px]" /> Themes
         </button>
@@ -168,8 +168,10 @@ export function SideNav({ onOpenSettings }) {
           })}
         </ul>
 
-        {/* Divider */}
-        <span aria-hidden="true" className="h-6 w-px bg-line md:mx-auto md:h-px md:w-6" />
+        {/* Divider: a line that separates the sections from Themes.
+            Phones: a short vertical line. Desktop: a full-width line that
+            stretches with the rail when it opens. */}
+        <span aria-hidden="true" className="h-6 w-px bg-ink/25 md:mx-2.5 md:my-1.5 md:h-px md:w-auto" />
 
         {/* Phones: the button that opens the labelled menu panel */}
         <button
