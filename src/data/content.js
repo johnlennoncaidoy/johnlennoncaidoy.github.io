@@ -319,6 +319,12 @@ export const EXPERIENCE = [
     period: "Feb 2021 – Oct 2021",
     note: "",
     focus: ["Data processing", "Production operations", "Data analysis", "Statistical reports", "Cross-functional teamwork"],
+    // highlights: same facts as the CV, nothing added
+    highlights: [
+      { title: "Data processing", text: "Processed data and supported day-to-day production operations." },
+      { title: "Statistical reports", text: "Analyzed data and prepared statistical reports." },
+      { title: "Teamwork", text: "Worked with cross-functional teams across data production." },
+    ],
     todo: "",
   },
   {
@@ -328,6 +334,12 @@ export const EXPERIENCE = [
     period: "Dec 2019 – Jan 2020",
     note: "First professional job.",
     focus: ["Data encoding", "Database maintenance", "Checking data against source documents"],
+    // highlights: same facts as the CV, nothing added
+    highlights: [
+      { title: "Data encoding", text: "Encoded data accurately and consistently." },
+      { title: "Database maintenance", text: "Maintained database records and kept them up to date." },
+      { title: "Accuracy checks", text: "Checked entries against source documents to catch errors." },
+    ],
     todo: "",
   },
 ];
