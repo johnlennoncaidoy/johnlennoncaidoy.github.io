@@ -103,11 +103,11 @@ export const QUICK_FACTS = [
    --------------------------------------------------------------------- */
 export const PROJECTS = [
   {
-    title: "Go-live and production support for three client-facing apps",
+    title: "Go-live and production support for four applications",
     owner: "Work project · iCare · 2026",
     description:
-      "SIT, go-live and post-launch production support for iCare's HR Portal, Member Portal Association (MAP) and " +
-      "iCare Mobile App. Screens aren't shown because the systems are internal.",
+      "SIT, go-live and post-launch production support for iCare's internal core system and three client-facing apps: " +
+      "HR Portal, Member Portal Association (MAP) and iCare Mobile App. Screens aren't shown because the systems are internal.",
     // stats: big numbers shown above the description. Keep them true and approximate where needed.
     stats: [
       { value: "800+",  label: "tickets raised across testing and implementation" },
@@ -174,7 +174,7 @@ export const ABOUT = {
     "I spent three years at Fujitsu as an Application Systems Engineer, developing and enhancing a Java and Spring Boot " +
       "enterprise system for a client in the bakery industry, with PL/SQL, GitLab, manual deployments and technical documentation.",
     "Since March 2026 I've been a Production Support and Quality Analyst at Insular Health Care (iCare). I joined for about " +
-      "two months of system integration testing before go-live, and now support three client-facing apps (recently leading " +
+      "two months of system integration testing before go-live, and now support four applications, the core system and three client-facing apps (recently leading " +
       "production support for one of them), test enhancements and fixes, and work with departments on requirements and better workflows.",
     "Before Fujitsu I worked in data, as a Data Encoder at PT&T and a Data Production Associate at Kantar.",
     "Long term, I want to specialise in AI engineering. I'm learning machine learning and generative AI and already use " +
@@ -300,19 +300,19 @@ export const EXPERIENCE = [
     duration: "",
     period: "March 2026 – Present",
     current: true,
-    note: "Production support for three client-facing apps, from SIT through go-live and beyond.",
+    note: "Production support for four applications, from SIT through go-live and beyond.",
     // stats: big numbers at the top of this job. highlights: what you do, short and true.
     stats: [
-      { value: "3",     label: "client-facing apps I support in production" },
+      { value: "4",     label: "applications I support in production" },
       { value: "800+",  label: "tickets raised in testing and implementation" },
       { value: "~180",  label: "of 300+ tickets in the first go-live month" },
       { value: "≤1 day", label: "turnaround on dependent enrollment" },
     ],
     highlights: [
-      { title: "Production support", text: "Support three client-facing companion apps in production: HR Portal, Member Portal Association (MAP) and the iCare Mobile App." },
+      { title: "Production support", text: "Support four applications in production: the internal core system and three client-facing companion apps, HR Portal, Member Portal Association (MAP) and the iCare Mobile App." },
       { title: "Issue management", text: "Own production issues end to end: ticket creation, initial validation, investigation and coordination with technical teams." },
       { title: "Dependent enrollment", text: "Support dependent enrollment operations with a turnaround of one business day or less." },
-      { title: "SIT to post-launch", text: "Took part in SIT, go-live and post-launch support across all three apps, so I can quickly identify and validate reported issues." },
+      { title: "SIT to post-launch", text: "Took part in SIT, go-live and post-launch support across all four applications, so I can quickly identify and validate reported issues." },
       { title: "Power testing", text: "Validate the systems end to end, find defects, check enhancements and verify fixes." },
       { title: "Business analysis", text: "Take enhancement requests, review existing workflows and recommend changes that are easier to use and less prone to human error." },
       { title: "Workflow design", text: "Design wireframes, streamline manual processes and turn operational needs into practical system changes." },
