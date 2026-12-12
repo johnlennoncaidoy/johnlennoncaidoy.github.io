@@ -149,7 +149,7 @@ export const PROJECTS = [
     imageAlt: "Screenshot of this portfolio's first screen in the Charcoal theme",
     tags: ["React", "Vite", "Tailwind CSS", "Supabase", "AI-assisted development"],
     myPart: "Planned, designed and shipped it, building with Claude Code as an AI pair programmer.",
-    link: "https://github.com/jolensss/portfolio",
+    link: "https://github.com/jolensss/jolensss.github.io",
   },
   // TO ADD A PERSONAL PROJECT: copy this block, remove the two slashes, fill it in.
   // {

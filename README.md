@@ -128,7 +128,7 @@ Hover any class with the Tailwind IntelliSense extension to see its exact CSS.
    The `node_modules` and `dist` folders are skipped automatically by `.gitignore`.
 2. On GitHub: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 3. Every push to `main` now builds and publishes the site. The address appears in
-   the **Actions** tab when it's done, usually `https://<your-username>.github.io/portfolio/`.
+   the **Actions** tab when it's done, usually `https://<your-username>.github.io/` (this repo is named `<your-username>.github.io`, so there is no extra path).
 
 GitHub may suggest newer versions of the actions in `deploy.yml` over time.
 Accepting them is safe.
