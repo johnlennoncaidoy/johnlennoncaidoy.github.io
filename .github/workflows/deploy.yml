@@ -25,7 +25,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The live chat settings come from the .env.production file in the repo.
+      # The live chat settings come from the .env file in the repo.
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
