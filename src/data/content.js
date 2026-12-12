@@ -97,14 +97,14 @@ export const QUICK_FACTS = [
 
 /* ---------------------------------------------------------------------
    4. PROJECTS  —  "Selected work" cards
-   owner:  "Company-owned" for work projects, "Personal" for your own.
+   owner:  "Work project · Company" for things you did at a job, "Personal project" for your own.
    The FIRST project is shown larger, as the featured one.
    link:   optional URL (for example a GitHub repo). Empty = "Ask me about it".
    --------------------------------------------------------------------- */
 export const PROJECTS = [
   {
     title: "New system go-live: testing, support and stabilisation",
-    owner: "Company-owned · iCare · 2026",
+    owner: "Work project · iCare · 2026",
     description:
       "A new core system at a health care company, from system integration testing (SIT) through go-live and the " +
       "first months in production. Screens aren't shown because the system is internal.",
@@ -120,7 +120,7 @@ export const PROJECTS = [
   },
   {
     title: "Workflow improvements and wireframes",
-    owner: "Company-owned · iCare · 2026 – present",
+    owner: "Work project · iCare · 2026 – present",
     description:
       "Turning enhancement requests and day-to-day pain points into clearer workflows: reviewing how a process runs today, " +
       "sketching the improved screens and steps, and cutting manual work that invites human error.",
@@ -130,7 +130,7 @@ export const PROJECTS = [
   },
   {
     title: "Enterprise system enhancement for the bakery industry",
-    owner: "Company-owned · Fujitsu · Mar 2022 – Aug 2025",
+    owner: "Work project · Fujitsu · Mar 2022 – Aug 2025",
     description:
       "Enhancement and maintenance of a Java enterprise system for a client in the bakery industry, " +
       "following the client's requirements and quality standards.",
@@ -140,7 +140,7 @@ export const PROJECTS = [
   },
   {
     title: "This portfolio",
-    owner: "Personal · 2026",
+    owner: "Personal project · 2026",
     description:
       "A React site with 8 themes, a scroll-aware sidebar and a real-time chat backed by Supabase, where row-level " +
       "security keeps each visitor's conversation private. Deployed automatically with GitHub Actions.",

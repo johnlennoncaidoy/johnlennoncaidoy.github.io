@@ -66,7 +66,7 @@ export function Work({ number }) {
       id="work"
       number={number}
       title="Selected work"
-      note="Company work is anonymized: no internal screens, member data or business logic. Each entry says what my part was. Numbers are approximate."
+      note="Work projects are anonymized: no internal screens, member data or business logic. Each entry says what my part was. Numbers are approximate."
     >
       <ol className="m-0 list-none p-0">
         {PROJECTS.map((project, i) => <ProjectEntry key={project.title} project={project} index={i} />)}
