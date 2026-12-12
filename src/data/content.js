@@ -276,7 +276,7 @@ export const CONTACT = {
     "The quickest way to reach me is by email.",
   links: [
     { label: "GitHub",   type: "link",  value: "https://github.com/jolensss", text: "github.com/jolensss" },
-    { label: "Email",    type: "email", value: "caidoyleng@gmail.com" },
+    { label: "Email",    type: "email", value: "johnlennon.caidoy8@gmail.com" },
     { label: "LinkedIn", type: "link",  value: "https://www.linkedin.com/in/john-lennon-caidoy-719990271", text: "linkedin.com/in/john-lennon-caidoy" },
     { label: "CV",       type: "file",  value: "John-Lennon-Caidoy-CV.pdf", text: "Download CV (PDF)" },
   ],
