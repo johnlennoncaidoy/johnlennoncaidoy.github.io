@@ -6,10 +6,13 @@
      scroll, and each job's marker lights up when the line reaches it.
      Right: a panel that stays in place (sticky) and shows the full
      details of the job you're on, so the text never scrolls away while
-     you read it. Click a job to show it straight away.
+     you read it. Under it: dots, a "Role 02 of 05" counter and
+     previous / next arrows. Click a job, a dot or an arrow to go there.
 
    Phones and tablets:
      Each job is a full card in the timeline, always fully visible.
+     A row of numbered chips above shows how many roles there are;
+     tapping one scrolls to that card.
 
    The current job is highlighted. Content: EXPERIENCE in content.js.
    ===================================================================== */
@@ -79,6 +82,46 @@ function Marker({ index, lit, current }) {
   );
 }
 
+/* Round dots, one per job. The selected one stretches into a pill.
+   Clicking a dot calls onPick(i). Used in the sticky panel (desktop). */
+function Dots({ count, selected, onPick }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      {Array.from({ length: count }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          onClick={() => onPick(i)}
+          aria-label={`Show role ${i + 1} of ${count}`}
+          aria-current={i === selected ? "step" : undefined}
+          className="grid h-6 cursor-pointer place-items-center border-0 bg-transparent p-0"
+        >
+          <span
+            className={`block h-2 rounded-full transition-all duration-300 ${
+              i === selected ? "w-6 bg-accent" : "w-2 bg-line hover:bg-dim"
+            }`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* Small round previous / next button */
+function StepButton({ label, disabled, onClick, children }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink transition-colors hover:border-ink/40 disabled:cursor-default disabled:opacity-30 disabled:hover:border-line"
+    >
+      {children}
+    </button>
+  );
+}
+
 export function Experience({ number }) {
   const [listRef, progress] = useScrollProgress();
   const [selected, setSelected] = useState(0);   // which job the panel shows
@@ -103,9 +146,37 @@ export function Experience({ number }) {
   }, []);
 
   const job = EXPERIENCE[selected];
+  const total = EXPERIENCE.length;
+
+  // Go to job i: scroll its timeline entry to the middle of the screen.
+  // The observer above then selects it, so the panel, the line and the
+  // markers all stay in step with the page (no jumping back on scroll).
+  const goToJob = (i) => {
+    setSelected(i);
+    itemRefs.current[i]?.scrollIntoView({ block: "center" });
+  };
 
   return (
     <Section id="experience" number={number} title="Experience" note="Oldest first, from my first job to where I am now.">
+      {/* Phones / tablets: a row of numbered chips, so visitors see straight
+          away how many roles there are. Tapping one scrolls to that card. */}
+      <nav aria-label="Jump to a role" className="mb-8 flex flex-wrap items-center gap-2 lg:hidden">
+        <span className="mr-1 font-mono text-xs tracking-[0.06em] text-dim uppercase">{total} roles</span>
+        {EXPERIENCE.map((item, i) => (
+          <button
+            key={item.role}
+            type="button"
+            onClick={() => goToJob(i)}
+            aria-label={`Role ${i + 1}: ${item.role}`}
+            className={`grid size-9 cursor-pointer place-items-center rounded-full border font-mono text-xs transition-colors duration-300 ${
+              i <= reached ? "border-accent bg-accent text-on-accent" : "border-line bg-transparent text-dim"
+            }`}
+          >
+            {pad(i + 1)}
+          </button>
+        ))}
+      </nav>
+
       <div className="lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
         {/* ---------- Timeline ---------- */}
         <ol ref={listRef} className="relative m-0 list-none py-0 pr-0 pl-10 sm:pl-12">
@@ -154,10 +225,23 @@ export function Experience({ number }) {
               className={`animate-panel-in rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
             >
               <p className="mb-4 font-mono text-[11px] tracking-[0.08em] text-dim uppercase">
-                Role {pad(selected + 1)} of {pad(EXPERIENCE.length)}
+                Role {pad(selected + 1)} of {pad(total)}
               </p>
               <JobDetails job={job} big />
             </article>
+
+            {/* Counter, dots and arrows: always visible under the panel, so
+                it's clear there are more roles and how to reach them. */}
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <Dots count={total} selected={selected} onPick={goToJob} />
+              <div className="flex items-center gap-2">
+                <span className="mr-1 font-mono text-xs text-dim">
+                  {selected < total - 1 ? "Scroll or use the arrows" : "Latest role"}
+                </span>
+                <StepButton label="Previous role" disabled={selected === 0} onClick={() => goToJob(selected - 1)}>←</StepButton>
+                <StepButton label="Next role" disabled={selected === total - 1} onClick={() => goToJob(selected + 1)}>→</StepButton>
+              </div>
+            </div>
           </div>
         </div>
       </div>

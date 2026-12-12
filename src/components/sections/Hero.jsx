@@ -50,7 +50,7 @@ function MiniPortrait() {
         alt={PROFILE.photoAlt}
         width="720"
         height="825"
-        className="block aspect-square h-auto w-full rounded-full object-cover object-[50%_20%] shadow-[5px_5px_0_var(--accent)] [filter:saturate(0.88)_contrast(1.04)]"
+        className="block aspect-square h-auto w-full rounded-full object-cover object-[50%_20%] [filter:saturate(0.88)_contrast(1.04)]"
       />
     </picture>
   );

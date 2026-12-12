@@ -53,7 +53,14 @@ export function SideNav({ onOpenSettings }) {
   const goTo = (event, id) => { event.preventDefault(); scrollToId(id); };
   const index = ids.indexOf(active); // -1 while at the top of the page
   const current = NAV_ITEMS[index];
-  const atTop = index < 0; // still on the first screen
+  // Back to top shows only after scrolling down more than ~half a screen
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const check = () => setAtTop(window.scrollY < window.innerHeight * 0.6);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
   // Back to top: scroll to the very top. With no "behavior" given, the
   // browser uses the smooth scrolling set in index.css (and respects
   // reduced-motion settings).
@@ -128,9 +135,9 @@ export function SideNav({ onOpenSettings }) {
           })}
         </ul>
         <div className="mx-3 my-2 h-px bg-ink/25" />
-        <button type="button" onClick={toTop} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
+        {!atTop && <button type="button" onClick={toTop} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
           <NavIcons.top className="size-[19px]" /> Back to top
-        </button>
+        </button>}
         <button type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
           <NavIcons.themes className="size-[19px]" /> Themes
         </button>
@@ -145,11 +152,11 @@ export function SideNav({ onOpenSettings }) {
             because the bottom bar has no room for another icon.) */}
         <div
           inert={atTop}
-          className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:hidden ${
-            atTop ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
+          className={`grid transition-[grid-template-rows,opacity,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:hidden ${
+            atTop ? "invisible grid-rows-[0fr] opacity-0" : "visible grid-rows-[1fr] opacity-100"
           }`}
         >
-          <div className="overflow-hidden">
+          <div className="min-h-0 overflow-hidden">
             <button
               type="button"
               aria-label="Back to top"

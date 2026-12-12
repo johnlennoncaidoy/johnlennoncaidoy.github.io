@@ -80,7 +80,6 @@ export default function App() {
           themeId={themeId}
           onThemeChange={setThemeId}
           onClose={closeSettings}
-          onShowWelcome={() => { setSettingsOpen(false); setWelcomeOpen(true); }}
         />
       )}
     </>

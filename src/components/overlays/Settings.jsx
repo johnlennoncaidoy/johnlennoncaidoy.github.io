@@ -3,11 +3,13 @@
    =====================================================================
    Opens from the gear button. Closes with ×, Escape, or a click on the
    dark backdrop. On phones it slides up from the bottom as a sheet.
+   Picking a theme applies it straight away and never reopens the
+   welcome screen (that only shows on a visitor's first visit).
    ===================================================================== */
 import { useEffect, useRef } from "react";
 import { ThemePicker } from "./ThemePicker";
 
-export function Settings({ themeId, onThemeChange, onClose, onShowWelcome }) {
+export function Settings({ themeId, onThemeChange, onClose }) {
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -34,9 +36,6 @@ export function Settings({ themeId, onThemeChange, onClose, onShowWelcome }) {
         </div>
         <p className="mt-3 mb-4 text-sm text-dim">Your choice is saved on this device.</p>
         <ThemePicker themeId={themeId} onChange={onThemeChange} />
-        <button type="button" onClick={onShowWelcome} className="mt-3 min-h-11 cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-soft underline underline-offset-4">
-          Show the welcome screen again
-        </button>
       </div>
     </div>
   );
