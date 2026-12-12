@@ -79,7 +79,7 @@ export function Hero({ welcomeOpen }) {
                 {PROFILE.availability}
               </p>
             )}
-            <p className="relative z-20 mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
+            <p className="relative z-[5] mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
               <span className="font-medium text-ink">{PROFILE.fullName}</span>
               <span aria-hidden="true" className="text-line max-sm:hidden">/</span>
               <RoleCycler roles={PROFILE.roles} className="text-dim max-sm:basis-full" />

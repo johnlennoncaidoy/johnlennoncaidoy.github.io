@@ -15,6 +15,8 @@ import { CONTACT, PROFILE } from "../../data/content";
 import { formatTime, setTitleBadge } from "../../lib/supabase";
 import { useVisitorChat } from "./useVisitorChat";
 
+// A simple "looks like an email" check: something@something.something
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const EMAIL = CONTACT.links.find((l) => l.type === "email")?.value;
 
 function ChatIcon(props) {
@@ -50,6 +52,7 @@ export function ChatWidget({ hidden }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
+  const firstMessage = chat.status === "ready" && !chat.conversation;
   const listRef = useRef(null);
   const inputRef = useRef(null);
   const baseTitle = useRef(document.title);
@@ -74,11 +77,22 @@ export function ChatWidget({ hidden }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Name and email are required on the first message, so people can't send
+  // anonymous messages and you can always reply by email. (The database
+  // checks the same rules, so this can't be skipped.)
+  const nameOk = name.trim().length >= 2;
+  const emailOk = EMAIL_PATTERN.test(email.trim());
+  const [triedSend, setTriedSend] = useState(false); // show hints only after a send attempt
+
   async function onSubmit(event) {
     event.preventDefault();
     if (!text.trim() || sending) return;
+    if (firstMessage && (!nameOk || !emailOk)) {
+      setTriedSend(true);
+      return;
+    }
     setSending(true);
-    const ok = await chat.send(text, { name, email });
+    const ok = await chat.send(text, { name: name.trim(), email: email.trim() });
     setSending(false);
     if (ok) {
       setText("");
@@ -88,7 +102,6 @@ export function ChatWidget({ hidden }) {
   }
 
   if (hidden) return null;
-  const firstMessage = chat.status === "ready" && !chat.conversation;
   const lastMine = [...chat.messages].reverse().find((m) => !m.from_owner);
 
   return (
@@ -146,13 +159,23 @@ export function ChatWidget({ hidden }) {
 
         {/* Composer */}
         {chat.status === "ready" && (
-          <form onSubmit={onSubmit} className="border-t border-line bg-panel p-3">
+          <form onSubmit={onSubmit} noValidate className="border-t border-line bg-panel p-3">
             {firstMessage && (
-              <div className="mb-2 grid grid-cols-2 gap-2">
-                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Your name (optional)" aria-label="Your name (optional)"
-                  className="min-w-0 rounded-lg border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-dim" />
-                <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" maxLength={200} placeholder="Email (optional)" aria-label="Your email (optional)"
-                  className="min-w-0 rounded-lg border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-dim" />
+              <div className="mb-2">
+                <div className="grid grid-cols-2 gap-2">
+                  <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required autoComplete="name"
+                    placeholder="Your name *" aria-label="Your name (required)" aria-invalid={triedSend && !nameOk}
+                    className={`min-w-0 rounded-lg border bg-bg px-3 py-2 text-sm text-ink placeholder:text-dim ${triedSend && !nameOk ? "border-warn" : "border-line"}`} />
+                  <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" maxLength={200} required autoComplete="email"
+                    placeholder="Your email *" aria-label="Your email (required)" aria-invalid={triedSend && !emailOk}
+                    className={`min-w-0 rounded-lg border bg-bg px-3 py-2 text-sm text-ink placeholder:text-dim ${triedSend && !emailOk ? "border-warn" : "border-line"}`} />
+                </div>
+                <p role={triedSend && (!nameOk || !emailOk) ? "alert" : undefined}
+                  className={`mt-1.5 mb-0 text-[11px] ${triedSend && (!nameOk || !emailOk) ? "text-warn" : "text-dim"}`}>
+                  {triedSend && !nameOk ? "Please add your name."
+                    : triedSend && !emailOk ? "Please add a valid email."
+                    : "Name and email are required, so I can reply by email too."}
+                </p>
               </div>
             )}
             {chat.error && <p role="alert" className="mt-0 mb-2 text-xs text-warn">{chat.error}</p>}
