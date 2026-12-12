@@ -38,19 +38,19 @@ function Portrait() {
   );
 }
 
-/* Phones only: a small copy of your photo that sits beside your name,
+/* Phones only: a small round copy of your photo that sits beside your name,
    so the intro is read first and the photo doesn't take a whole screen.
    "float-right" lets the name, "Lennon." and pitch wrap around it. */
 function MiniPortrait() {
   return (
-    <picture className="float-right mt-1 mr-1.5 mb-3 ml-4 block w-[clamp(92px,28vw,124px)] md:hidden">
+    <picture className="float-right mt-1 mr-1.5 mb-3 ml-4 block w-[clamp(84px,25vw,112px)] md:hidden">
       {PROFILE.photoWebp && <source srcSet={publicFile(PROFILE.photoWebp)} type="image/webp" />}
       <img
         src={publicFile(PROFILE.photo)}
         alt={PROFILE.photoAlt}
         width="720"
         height="825"
-        className="block aspect-[720/825] h-auto w-full rounded-[2px] object-cover shadow-[6px_6px_0_var(--accent)] [filter:saturate(0.88)_contrast(1.04)]"
+        className="block aspect-square h-auto w-full rounded-full object-cover object-[50%_20%] shadow-[5px_5px_0_var(--accent)] [filter:saturate(0.88)_contrast(1.04)]"
       />
     </picture>
   );

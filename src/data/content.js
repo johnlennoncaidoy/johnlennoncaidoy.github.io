@@ -50,8 +50,6 @@ export const PROFILE = {
   availability: "Open to new roles",
   githubUrl: "https://github.com/jolensss",
   githubLabel: "github.com/jolensss",
-  // Small note in the footer about how the site was made. Leave "" to hide it.
-  colophon: "Built with React, Vite and Tailwind CSS, with help from Claude Code.",
 };
 
 

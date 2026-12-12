@@ -95,7 +95,6 @@ content.js  ──►  sections/Work.jsx  ──►  App.jsx
 | Change my photo                  | Replace `public/lennon.jpg` and `public/lennon.webp`          |
 | Highlight words in the pitch     | Wrap them in `*stars*` in `PROFILE.pitch`                     |
 | Change the terminal lines        | `TERMINAL_LINES` in content.js                                |
-| Change the "built with" line     | `PROFILE.colophon` in content.js                              |
 | Reorder or remove sections       | Move or delete the lines in `src/App.jsx`                     |
 | Change the side navigation       | `NAV_ITEMS` in `src/components/layout/SideNav.jsx`            |
 | Change my job titles             | `PROFILE.roles` in content.js (newest first)                  |
