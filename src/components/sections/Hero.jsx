@@ -17,7 +17,7 @@ import { Terminal } from "../fun/Terminal";
    On phones it sits below the intro, so your name is read first. */
 function Portrait() {
   return (
-    <figure className="group m-0 w-[min(56%,220px)] animate-fade md:w-auto">
+    <figure className="group m-0 animate-fade max-md:hidden">
       <picture className="mr-2.5 mb-2.5 block md:mr-4 md:mb-4">
         {PROFILE.photoWebp && <source srcSet={publicFile(PROFILE.photoWebp)} type="image/webp" />}
         <img
@@ -35,6 +35,24 @@ function Portrait() {
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/* Phones only: a small copy of your photo that sits beside your name,
+   so the intro is read first and the photo doesn't take a whole screen.
+   "float-right" lets the name, "Lennon." and pitch wrap around it. */
+function MiniPortrait() {
+  return (
+    <picture className="float-right mt-1 mr-1.5 mb-3 ml-4 block w-[clamp(92px,28vw,124px)] md:hidden">
+      {PROFILE.photoWebp && <source srcSet={publicFile(PROFILE.photoWebp)} type="image/webp" />}
+      <img
+        src={publicFile(PROFILE.photo)}
+        alt={PROFILE.photoAlt}
+        width="720"
+        height="825"
+        className="block aspect-[720/825] h-auto w-full rounded-[2px] object-cover shadow-[6px_6px_0_var(--accent)] [filter:saturate(0.88)_contrast(1.04)]"
+      />
+    </picture>
   );
 }
 
@@ -59,10 +77,11 @@ export function Hero({ welcomeOpen }) {
       <div className="mx-auto max-w-[1200px]">
         <div className="grid items-end gap-x-[clamp(40px,7vw,96px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(220px,340px)]">
           <div className="[&>*]:animate-enter">
+            <MiniPortrait />
             <p className="mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
               <span className="font-medium text-ink">{PROFILE.fullName}</span>
-              <span aria-hidden="true" className="text-line">/</span>
-              <RoleCycler roles={PROFILE.roles} className="text-dim" />
+              <span aria-hidden="true" className="text-line max-sm:hidden">/</span>
+              <RoleCycler roles={PROFILE.roles} className="text-dim max-sm:basis-full" />
             </p>
             <h1 className="text-[clamp(64px,12vw,156px)] leading-[0.9] tracking-[-0.035em] [animation-delay:60ms]">
               {PROFILE.name}<span className="text-accent">.</span>
@@ -80,6 +99,13 @@ export function Hero({ welcomeOpen }) {
                 <TextLink href={publicFile(PROFILE.cvFile)} download arrow="↓">Download CV</TextLink>
               )}
             </div>
+            {/* Phones: the "open to new roles" line (on desktop it sits under the big photo) */}
+            {PROFILE.availability && (
+              <p className="mt-6 mb-0 flex items-center gap-2 text-sm text-dim md:hidden">
+                <span className="size-2 flex-none animate-status rounded-full bg-pass" />
+                {PROFILE.availability}
+              </p>
+            )}
           </div>
           <Portrait />
         </div>
