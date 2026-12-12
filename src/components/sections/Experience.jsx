@@ -11,7 +11,7 @@
 
    Phones and tablets:
      Each job is a card in the timeline. Tap "Show responsibilities" to
-     open its details (the current job starts open).
+     open its details (all start closed, to keep the page short).
      A row of numbered chips above shows how many roles there are;
      tapping one scrolls to that card.
 
@@ -104,9 +104,9 @@ function JobDetails({ job, big = false }) {
 
 /* Phones / tablets: a job card that opens and closes.
    The role, company and dates always show; "Show responsibilities" reveals
-   the numbers, highlights and focus labels. The current job starts open. */
+   the numbers, highlights and focus labels. All start closed. */
 function PhoneJob({ job, index }) {
-  const [open, setOpen] = useState(Boolean(job.current));
+  const [open, setOpen] = useState(false);
   const detailsId = `job-details-${index}`;
   const hasMore = job.stats?.length || job.highlights?.length || job.focus?.length;
   return (

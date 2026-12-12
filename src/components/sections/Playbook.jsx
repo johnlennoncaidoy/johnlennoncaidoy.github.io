@@ -1,7 +1,8 @@
 /* =====================================================================
    Playbook.jsx  —  "HOW I HANDLE ISSUES" (interactive)
    =====================================================================
-   Two parts, both clickable:
+   Two views, picked with the switch at the top (one at a time, so the
+   page stays short):
      1. The support workflow: six stages from "Issue reported" to
         "Closure". Click a stage to see what happens in it.
      2. Command center: three SIMULATED incidents. Pick one, then switch
@@ -53,8 +54,7 @@ function Workflow() {
 
   return (
     <div>
-      <h3 className="mb-1 text-[26px]">The support workflow</h3>
-      <p className="mt-0 mb-5 text-[15px] text-soft">Click a stage to see what I do in it.</p>
+      <p className="mt-0 mb-5 text-[15px] text-soft">The six stages every issue goes through. Click one to see what I do in it.</p>
 
       <div
         ref={keys.listRef}
@@ -141,7 +141,6 @@ function CommandCenter() {
     <div>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h3 className="mb-1 text-[26px]">Command center</h3>
           <p className="m-0 text-[15px] text-soft">Pick an incident and walk through how I'd handle it.</p>
         </div>
         <SimulatedBadge />
@@ -238,7 +237,17 @@ function CommandCenter() {
   );
 }
 
+/* The two views, shown one at a time to keep the page short */
+const VIEWS = [
+  { id: "workflow", label: "Support workflow", Component: Workflow },
+  { id: "incidents", label: "Command center", Component: CommandCenter },
+];
+
 export function Playbook({ number }) {
+  const [view, setView] = useState(0);
+  const keys = useTabKeys(VIEWS.length, view, setView);
+  const { Component } = VIEWS[view];
+
   return (
     <Section
       id="playbook"
@@ -246,9 +255,31 @@ export function Playbook({ number }) {
       title="How I handle issues"
       note="Interactive. The workflow is how I work; the incidents are simulated examples with made-up details, not real systems, members or data."
     >
-      <Reveal className="grid gap-14">
-        <Workflow />
-        <CommandCenter />
+      <Reveal>
+        {/* Switch between the two views */}
+        <div ref={keys.listRef} role="tablist" aria-label="Playbook views" onKeyDown={keys.onKeyDown}
+          className="mb-7 inline-flex rounded-full border border-line bg-panel p-1 max-sm:flex">
+          {VIEWS.map((v, i) => (
+            <button
+              key={v.id}
+              type="button"
+              role="tab"
+              id={`view-tab-${v.id}`}
+              aria-selected={i === view}
+              aria-controls="view-panel"
+              tabIndex={i === view ? 0 : -1}
+              onClick={() => setView(i)}
+              className={`min-h-10 cursor-pointer rounded-full border-0 px-4 text-sm font-medium transition-colors duration-300 max-sm:flex-1 ${
+                i === view ? "bg-accent text-on-accent" : "bg-transparent text-soft hover:text-ink"
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <div key={view} id="view-panel" role="tabpanel" aria-labelledby={`view-tab-${VIEWS[view].id}`} className="animate-panel-in">
+          <Component />
+        </div>
       </Reveal>
     </Section>
   );
