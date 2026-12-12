@@ -7,7 +7,7 @@
 
    Phones: a bar floating at the bottom with the five section icons and
    a menu button. Tapping the menu button opens a labelled panel above
-   the bar, with the light/dark switch and Settings.
+   the bar, with the light/dark switch and Themes.
 
    Also:
    - The section you're reading gets an accent marker that slides to it,
@@ -131,7 +131,7 @@ export function SideNav({ onOpenSettings, mode, onToggleMode }) {
           <ModeIcon className="size-[19px]" /> {switchLabel}
         </button>
         <button type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
-          <NavIcons.settings className="size-[19px]" /> Settings
+          <NavIcons.themes className="size-[19px]" /> Themes
         </button>
       </div>
 
@@ -213,17 +213,17 @@ export function SideNav({ onOpenSettings, mode, onToggleMode }) {
           </span>
         </div>
 
-        {/* Desktop: Settings */}
+        {/* Desktop: Themes (opens the theme picker) */}
         <button
           type="button"
           aria-haspopup="dialog"
-          aria-label="Settings"
+          aria-label="Themes"
           onClick={onOpenSettings}
           className="group flex h-11 w-full cursor-pointer items-center justify-end rounded-full border-0 bg-transparent p-0 text-dim transition-colors hover:bg-line/60 hover:text-ink max-md:hidden"
         >
-          <RailLabel delay={60 + (NAV_ITEMS.length + 1) * 40}>Settings</RailLabel>
+          <RailLabel delay={60 + (NAV_ITEMS.length + 1) * 40}>Themes</RailLabel>
           <span className="grid size-11 shrink-0 place-items-center">
-            <NavIcons.settings className="size-[18px] transition-transform duration-500 group-hover:rotate-90" />
+            <NavIcons.themes className="size-[18px] transition-transform duration-500 group-hover:-rotate-12" />
           </span>
         </button>
       </div>

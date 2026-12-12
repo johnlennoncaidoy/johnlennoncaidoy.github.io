@@ -178,12 +178,14 @@ export function ChatWidget({ hidden }) {
       </section>
 
       {/* ---------- The floating button ---------- */}
+      <div className="relative">
       <button
         type="button"
         aria-label={open ? "Close chat" : chat.unread ? `Open chat, ${chat.unread} unread` : "Open chat"}
+        aria-describedby="chat-tip"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="relative grid size-13 cursor-pointer place-items-center rounded-full border border-line bg-panel/90 text-ink shadow-[0_8px_30px_rgb(0_0_0/0.22)] backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 md:size-14"
+        className="peer relative grid size-13 cursor-pointer place-items-center rounded-full border border-line bg-panel/90 text-ink shadow-[0_8px_30px_rgb(0_0_0/0.22)] backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 md:size-14"
       >
         <span key={open ? "x" : "c"} className="animate-spin-in">
           {open ? <span className="text-2xl leading-none">×</span> : <ChatIcon className="size-6" />}
@@ -194,6 +196,17 @@ export function ChatWidget({ hidden }) {
           </span>
         )}
       </button>
+      {/* Tooltip: slides in to the left of the button on hover or keyboard
+          focus (same look as the light/dark tooltip in the sidebar).
+          "peer" on the button lets this span react to the button's hover. */}
+      <span
+        id="chat-tip"
+        role="tooltip"
+        className="pointer-events-none absolute top-1/2 right-full mr-3 -translate-y-1/2 translate-x-1 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-bg opacity-0 shadow-lg transition duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100"
+      >
+        {open ? "Close chat" : `Chat with ${PROFILE.name}`}
+      </span>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 /* =====================================================================
    ThemePicker.jsx  —  THE GRID OF THEME PREVIEW CARDS
    =====================================================================
-   Used on the welcome screen and in Settings. Each card is a tiny
+   Used on the welcome screen and in the Themes window. Each card is a tiny
    drawing of the page in that theme's colours.
    Works with mouse, touch and arrow keys (it's a radio group).
    ===================================================================== */
