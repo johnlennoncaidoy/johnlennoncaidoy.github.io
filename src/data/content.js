@@ -234,9 +234,9 @@ export const FOCUS = {
    exploring: true  = shown with dashed chips, meaning "learning, not yet professional".
    --------------------------------------------------------------------- */
 export const SKILL_GROUPS = [
-  { title: "Languages",            note: "Programming languages",  items: ["Java", "PL/SQL", "JavaScript", "TypeScript", "C++", "PHP"] },
+  { title: "Languages",            note: "Programming languages",  items: ["Java", "PL/SQL", "JavaScript", "C++", "PHP"] },
   { title: "Backend and build",    note: "Java ecosystem",          items: ["Spring Boot", "Spring MVC", "Maven"] },
-  { title: "Frontend",             note: "Frameworks and styling",  items: ["ReactJS", "AngularJS", "HTML", "CSS", "Tailwind CSS", "Laravel"] },
+  { title: "Frontend",             note: "Frameworks and styling",  items: ["HTML", "CSS", "Tailwind CSS", "Laravel"] },
   { title: "Software engineering", note: "How I build and maintain",
     items: ["OOP", "MVC", "Reusable components", "Application maintenance", "System enhancements", "Technical documentation"] },
   { title: "Quality assurance",    note: "Testing at iCare",
@@ -250,7 +250,7 @@ export const SKILL_GROUPS = [
   { title: "Data",                 note: "From my data roles",      items: ["Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
   { title: "Learning now", exploring: true,
     note: "Where I'm heading. Learning, not yet professional experience",
-    items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation"] },
+    items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation", "React"] },
 ];
 
 
