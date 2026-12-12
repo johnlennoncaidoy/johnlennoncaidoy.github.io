@@ -303,6 +303,13 @@ export const EXPERIENCE = [
     note: "Enterprise system enhancement for a client in the bakery industry.",
     focus: ["Java development", "Spring Boot", "PL/SQL", "Application maintenance", "System enhancements",
             "GitLab", "Manual deployment", "Technical documentation"],
+    // highlights: same facts as the CV, nothing added
+    highlights: [
+      { title: "Feature development", text: "Developed and maintained application features in Java, Spring Boot and PL/SQL, to client requirements and quality standards." },
+      { title: "System enhancements", text: "Worked on an enterprise system enhancement project for a client in the bakery industry, from March 2022 to August 2025." },
+      { title: "Source control and deployment", text: "Used GitLab for source control and handled deployments manually." },
+      { title: "Documentation", text: "Documented system functionality for handover and future maintenance." },
+    ],
     todo: "",
   },
   {
@@ -336,8 +343,7 @@ export const EXPERIENCE = [
 export const CONTACT = {
   heading: "Let's talk.",
   text:
-    "Open to roles in software engineering, QA, business analysis and production support, as I grow toward AI engineering. " +
-    "The quickest way to reach me is by email.",
+    "Have a question or want to work together? The quickest way to reach me is by email.",
   links: [
     { label: "GitHub",   type: "link",  value: "https://github.com/jolensss", text: "github.com/jolensss" },
     { label: "Email",    type: "email", value: "johnlennon.caidoy8@gmail.com" },
