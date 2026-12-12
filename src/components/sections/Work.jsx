@@ -7,7 +7,6 @@
    ===================================================================== */
 import { PROJECTS } from "../../data/content";
 import { Section } from "../layout/Section";
-import { Placeholder } from "../ui/Placeholder";
 import { Reveal } from "../ui/Reveal";
 import { TextLink } from "../ui/TextLink";
 
@@ -58,9 +57,7 @@ export function Work({ number }) {
       <ol className="m-0 list-none p-0">
         {PROJECTS.map((project, i) => <ProjectEntry key={project.title} project={project} index={i} />)}
       </ol>
-      <p className="mt-8 mb-0 text-[15px] text-dim">
-        <Placeholder>Add your personal projects</Placeholder> in src/data/content.js: a name, one line, the stack and a repo link.
-      </p>
+      {/* To add personal projects, add entries to PROJECTS in src/data/content.js */}
     </Section>
   );
 }
