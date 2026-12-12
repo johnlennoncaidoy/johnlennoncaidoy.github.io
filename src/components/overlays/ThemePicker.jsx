@@ -5,15 +5,14 @@
    drawing of the page in that theme: its colours, texture, heading font
    and highlight style ("I find the bug").
    - Click / tap a card to switch (with the ripple animation from that card).
-   - With a mouse, just hovering a card previews it on the page behind;
-     moving off the cards puts your current theme back.
+     The chosen card gets a ring and a "✓ Selected" label.
    - Arrow keys move between themes (it's a radio group).
    ===================================================================== */
 import { useRef } from "react";
 import { DEFAULT_THEME_ID, THEMES } from "../../data/themes";
 import { themeVars } from "../../hooks/useTheme";
 
-function ThemeCard({ theme, selected, onSelect, onPreview }) {
+function ThemeCard({ theme, selected, onSelect }) {
   return (
     <button
       type="button"
@@ -22,9 +21,8 @@ function ThemeCard({ theme, selected, onSelect, onPreview }) {
       tabIndex={selected ? 0 : -1}
       data-id={theme.id}
       onClick={(e) => onSelect(theme.id, e.currentTarget)}
-      onPointerEnter={(e) => e.pointerType === "mouse" && onPreview?.(theme.id)}
       className={`group block w-full cursor-pointer overflow-hidden rounded-md border bg-panel p-0 text-left text-sm font-medium text-ink transition duration-200 hover:-translate-y-0.5 ${
-        selected ? "border-ink ring-1 ring-ink" : "border-line hover:border-dim"
+        selected ? "border-accent ring-2 ring-accent" : "border-line hover:border-dim"
       }`}
     >
       {/* The mini page, painted with this theme's own variables. Inside this
@@ -48,13 +46,19 @@ function ThemeCard({ theme, selected, onSelect, onPreview }) {
       </span>
       <span className="flex justify-between gap-2 border-t border-line px-3 py-2">
         <span>{theme.name}</span>
-        <em className="text-xs text-dim not-italic">{theme.id === DEFAULT_THEME_ID ? "Default" : ""}</em>
+        {selected ? (
+          <em className="shrink-0 rounded-full bg-accent px-2 py-px text-xs font-semibold whitespace-nowrap text-on-accent not-italic">
+            ✓<span className="max-sm:sr-only"> Selected</span>
+          </em>
+        ) : (
+          <em className="text-xs text-dim not-italic">{theme.id === DEFAULT_THEME_ID ? "Default" : ""}</em>
+        )}
       </span>
     </button>
   );
 }
 
-export function ThemePicker({ themeId, onChange, onPreview }) {
+export function ThemePicker({ themeId, onChange }) {
   const gridRef = useRef(null);
 
   // Arrow keys move to the next / previous theme
@@ -75,11 +79,10 @@ export function ThemePicker({ themeId, onChange, onPreview }) {
       role="radiogroup"
       aria-label="Theme"
       onKeyDown={onKeyDown}
-      onPointerLeave={() => onPreview?.(null)}
       className="grid grid-cols-2 gap-3 lg:grid-cols-4"
     >
       {THEMES.map((theme) => (
-        <ThemeCard key={theme.id} theme={theme} selected={theme.id === themeId} onSelect={onChange} onPreview={onPreview} />
+        <ThemeCard key={theme.id} theme={theme} selected={theme.id === themeId} onSelect={onChange} />
       ))}
     </div>
   );

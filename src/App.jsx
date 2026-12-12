@@ -36,7 +36,7 @@ import { ChatWidget } from "./components/chat/ChatWidget";
 const WELCOME_STORAGE_KEY = "portfolio.welcomed";
 
 export default function App() {
-  const { themeId, changeTheme, previewTheme } = useTheme();
+  const { themeId, changeTheme } = useTheme();
   const [toast, setToast] = useState(null);
 
   // Switch theme with an animation, then show the "PASS" toast.
@@ -46,14 +46,16 @@ export default function App() {
     setToast({ theme: findTheme(id), key: Date.now() });
   }, [changeTheme]);
 
-  // T cycles to the next theme with the diagonal wipe.
-  // A ref keeps the latest theme id without re-adding the listener.
+  // T cycles to the next theme with the diagonal wipe (not while a window is open).
+  // Refs keep the latest values without re-adding the listener.
   const themeRef = useRef(themeId);
+  const windowOpenRef = useRef(false);
   useEffect(() => { themeRef.current = themeId; }, [themeId]);
   useEffect(() => {
     function onKey(e) {
       if (e.key !== "t" && e.key !== "T") return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (windowOpenRef.current) return;
       if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
       const index = THEMES.findIndex((t) => t.id === themeRef.current);
       switchTheme(THEMES[(index + 1) % THEMES.length].id, null, "wipe");
@@ -67,11 +69,11 @@ export default function App() {
   // Stop the page behind from scrolling while a window is open
   useEffect(() => {
     document.body.classList.toggle("no-scroll", welcomeOpen || settingsOpen);
+    windowOpenRef.current = welcomeOpen || settingsOpen;
   }, [welcomeOpen, settingsOpen]);
 
   function closeWelcome() {
     storage.set(WELCOME_STORAGE_KEY, "1");
-    previewTheme(null);
     setWelcomeOpen(false);
     window.scrollTo(0, 0);
   }
@@ -81,10 +83,17 @@ export default function App() {
     document.title = `${PROFILE.fullName} · ${PROFILE.roles[0]}`;
   }, []);
 
-  const closeSettings = useCallback(() => {
-    previewTheme(null);
+  // Themes window: try a theme (live, with the ripple), Apply keeps it and
+  // shows the PASS note, Cancel puts back the theme from before (no animation).
+  const tryTheme = useCallback((id, from) => changeTheme(id, { from }), [changeTheme]);
+  const applyTheme = useCallback(() => {
     setSettingsOpen(false);
-  }, [previewTheme]);
+    setToast({ theme: findTheme(themeRef.current), key: Date.now() });
+  }, []);
+  const cancelTheme = useCallback((originalId) => {
+    changeTheme(originalId, { effect: "none" });
+    setSettingsOpen(false);
+  }, [changeTheme]);
 
   // On the welcome screen: same ripple, but no toast (it's a first visit)
   const changeThemeQuiet = useCallback((id, from) => changeTheme(id, { from }), [changeTheme]);
@@ -111,13 +120,13 @@ export default function App() {
       <ChatWidget hidden={welcomeOpen} />
       <ThemeToast toast={toast} />
 
-      {welcomeOpen && <Welcome themeId={themeId} onThemeChange={changeThemeQuiet} onPreview={previewTheme} onClose={closeWelcome} />}
+      {welcomeOpen && <Welcome themeId={themeId} onThemeChange={changeThemeQuiet} onClose={closeWelcome} />}
       {settingsOpen && (
         <Settings
           themeId={themeId}
-          onThemeChange={switchTheme}
-          onPreview={previewTheme}
-          onClose={closeSettings}
+          onTry={tryTheme}
+          onApply={applyTheme}
+          onCancel={cancelTheme}
         />
       )}
     </>

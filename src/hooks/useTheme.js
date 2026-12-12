@@ -7,15 +7,14 @@
        texture / highlight / font choices as data-... attributes on <html>
      - updates the browser bar colour on phones (theme-color meta tag)
      - saves the choice whenever it changes
-     - can PREVIEW a theme without saving it (hovering a theme card)
      - animates the switch: a circle "ripple" from where you clicked, or a
        diagonal "wipe" (used by the T keyboard shortcut)
 
    Use it like:
-     const { themeId, changeTheme, previewTheme } = useTheme();
+     const { themeId, changeTheme } = useTheme();
      changeTheme(11, { from: buttonElement })   // ripple from that button
      changeTheme(11, { effect: "wipe" })        // diagonal wipe
-     previewTheme(11) ... previewTheme(null)    // try on, then put back
+     changeTheme(11, { effect: "none" })        // instant (used by Cancel)
 
    How the animation works: the browser's View Transitions feature takes a
    screenshot of the page, we switch the theme, and then we reveal the new
@@ -80,15 +79,14 @@ function animateReveal(effect, from) {
 
 export function useTheme() {
   const [themeId, setThemeId] = useState(() => findTheme(Number(storage.get(THEME_STORAGE_KEY))).id);
-  const [previewId, setPreviewId] = useState(null); // a theme being tried on (not saved)
 
   // useLayoutEffect (not useEffect) so the colours change in the same frame
   // as the React update; the animation needs that.
   useLayoutEffect(() => {
-    applyTheme(findTheme(previewId ?? themeId));
-  }, [themeId, previewId]);
+    applyTheme(findTheme(themeId));
+  }, [themeId]);
 
-  // Save only real choices, never previews
+  // Remember the choice on this device
   useEffect(() => {
     storage.set(THEME_STORAGE_KEY, String(themeId));
   }, [themeId]);
@@ -98,19 +96,13 @@ export function useTheme() {
       typeof document.startViewTransition === "function" &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!animate) {
-      setPreviewId(null);
+    if (!animate || effect === "none") {
       setThemeId(id);
       return;
     }
-    // Put the saved theme back first, so the animation goes old -> new
-    // (otherwise a hover preview would already show the new one).
-    flushSync(() => setPreviewId(null));
     const transition = document.startViewTransition(() => flushSync(() => setThemeId(id)));
     transition.ready.then(() => animateReveal(effect, from)).catch(() => {});
   }, []);
 
-  const previewTheme = useCallback((id) => setPreviewId(id), []);
-
-  return { themeId, changeTheme, previewTheme };
+  return { themeId, changeTheme };
 }

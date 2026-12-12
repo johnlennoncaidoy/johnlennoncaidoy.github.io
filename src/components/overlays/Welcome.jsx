@@ -9,7 +9,7 @@ import { PROFILE, WELCOME } from "../../data/content";
 import { Button } from "../ui/Button";
 import { ThemePicker } from "./ThemePicker";
 
-export function Welcome({ themeId, onThemeChange, onPreview, onClose }) {
+export function Welcome({ themeId, onThemeChange, onClose }) {
   const boxRef = useRef(null);
 
   // Put keyboard focus on the selected theme when the screen opens
@@ -37,7 +37,7 @@ export function Welcome({ themeId, onThemeChange, onPreview, onClose }) {
           <h2 className="mt-2 mb-1 text-[26px]">Choose your look</h2>
           <p className="m-0 text-[15px] text-dim">Tap a theme to preview it. You can change it any time from Themes in the menu.</p>
         </div>
-        <ThemePicker themeId={themeId} onChange={onThemeChange} onPreview={onPreview} />
+        <ThemePicker themeId={themeId} onChange={onThemeChange} />
         <Button onClick={onClose} className="z-[2] min-w-[180px] justify-self-start max-md:sticky max-md:bottom-[max(12px,env(safe-area-inset-bottom))] max-md:justify-self-stretch">
           Get started
         </Button>
