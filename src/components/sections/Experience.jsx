@@ -10,8 +10,8 @@
      previous / next arrows. Click a job, a dot or an arrow to go there.
 
    Phones and tablets:
-     Each job is a card in the timeline. Tap the "View responsibilities"
-     dropdown bar to open its details (all start closed, to keep the page short).
+     Each job is a card in the timeline. Tap the round arrow on the right
+     of a card to open its details (all start closed, to keep the page short).
      A row of numbered chips above shows how many roles there are;
      tapping one scrolls to that card.
 
@@ -113,58 +113,59 @@ function JobDetails({ job, big = false }) {
 }
 
 /* Phones / tablets: a job card that opens and closes.
-   The role, company and dates always show; the "View responsibilities" dropdown reveals
-   the numbers, highlights and focus labels. All start closed. */
+   The role, company and dates always show, laid out as before. A round
+   arrow button on the right of the card opens / closes the rest (numbers,
+   highlights and focus labels). Tapping the card's heading area works too.
+   All cards start closed, to keep the page short. */
 function PhoneJob({ job, index }) {
   const [open, setOpen] = useState(false);
   const detailsId = `job-details-${index}`;
   const hasMore = job.stats?.length || job.highlights?.length || job.focus?.length;
-  // A short line under the button, e.g. "4 highlights · 6 skills used"
-  const summary = [
-    job.highlights?.length && `${job.highlights.length} highlight${job.highlights.length > 1 ? "s" : ""}`,
-    job.focus?.length && `${job.focus.length} skill${job.focus.length > 1 ? "s" : ""}`,
-  ].filter(Boolean).join(" · ") || "Key numbers";
+  const toggle = () => setOpen((o) => !o);
   return (
     <>
-      <Meta job={job} />
-      <h3 className={job.current ? "text-[clamp(26px,3vw,32px)]" : "text-[26px]"}>{job.role}</h3>
-      <p className="mt-1 mb-0 font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
-      {job.note && <p className="mt-1 mb-0 text-sm text-dim italic">{job.note}</p>}
-      {hasMore ? (
-        <>
-          {/* A full-width dropdown bar (easy to spot and to tap on a phone).
-              It says how much is inside, and the round arrow flips when open. */}
+      {/* Heading row: the usual card text on the left, the toggle on the right */}
+      <div
+        className={`flex items-start gap-3 ${hasMore ? "cursor-pointer" : ""}`}
+        // Tapping anywhere on the heading opens / closes too (a bigger target
+        // than the button alone). Keyboard users use the button itself.
+        onClick={hasMore ? toggle : undefined}
+      >
+        <div className="min-w-0 flex-1">
+          <Meta job={job} />
+          <h3 className={job.current ? "text-[clamp(26px,3vw,32px)]" : "text-[26px]"}>{job.role}</h3>
+          <p className="mt-1 mb-0 font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
+          {job.note && <p className="mt-1 mb-0 text-sm text-dim italic">{job.note}</p>}
+        </div>
+        {hasMore ? (
           <button
             type="button"
             aria-expanded={open}
             aria-controls={detailsId}
-            onClick={() => setOpen(!open)}
-            className={`mt-4 flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-left transition-colors duration-300 ${
-              open ? "border-accent/60 bg-accent/10" : "border-line bg-panel/60 hover:border-ink/30"
+            aria-label={`${open ? "Hide" : "Show"} responsibilities for ${job.role}`}
+            // stopPropagation: so the heading's own onClick doesn't toggle a second time
+            onClick={(e) => { e.stopPropagation(); toggle(); }}
+            className={`grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border transition-colors duration-300 ${
+              open ? "border-accent bg-accent text-on-accent" : "border-line bg-transparent text-accent hover:border-ink/40"
             }`}
           >
-            <span className="flex flex-col">
-              <span className="text-sm font-semibold text-ink">{open ? "Hide responsibilities" : "View responsibilities"}</span>
-              <span className="font-mono text-[11px] text-dim">{summary}</span>
-            </span>
-            <span
-              aria-hidden="true"
-              className={`grid size-8 shrink-0 place-items-center rounded-full border text-sm transition-transform duration-300 ${
-                open ? "rotate-180 border-accent bg-accent text-on-accent" : "border-line text-accent"
-              }`}
-            >
-              ▾
-            </span>
+            {/* The arrow turns upside down when open */}
+            <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 transition-transform duration-300 ease-out ${open ? "rotate-180" : ""}`}>
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
-          {/* The grid-rows trick animates the height smoothly from 0 to auto */}
-          <div id={detailsId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-            <div className="min-h-0 overflow-hidden" inert={!open}>
-              <Stats stats={job.stats} className="mt-3" />
-              <Highlights job={job} />
-              <Focus job={job} />
-            </div>
+        ) : null}
+      </div>
+
+      {hasMore ? (
+        /* The grid-rows trick animates the height smoothly from 0 to auto */
+        <div id={detailsId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+          <div className={`min-h-0 overflow-hidden transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} inert={!open}>
+            <Stats stats={job.stats} className="mt-4" />
+            <Highlights job={job} />
+            <Focus job={job} />
           </div>
-        </>
+        </div>
       ) : null}
     </>
   );
