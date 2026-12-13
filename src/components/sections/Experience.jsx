@@ -11,7 +11,7 @@
 
    Phones and tablets:
      Each job is a compact card in the timeline. Tap the "side rail" on
-     the right edge of a card to open its details (all start closed, to keep the page short).
+     the right edge of a card to open its details in a bottom sheet (all start closed, to keep the page short).
      A row of numbered chips above shows how many roles there are;
      tapping one scrolls to that card.
 
@@ -24,6 +24,7 @@ import { Section } from "../layout/Section";
 import { Placeholder, ValueOr } from "../ui/Placeholder";
 import { Reveal } from "../ui/Reveal";
 import { CountUp } from "../ui/CountUp";
+import { JobSheet } from "../overlays/JobSheet";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -69,7 +70,21 @@ function StatValue({ value }) {
 /* Big numbers for a job (stats in content.js). Shown at the top. */
 export function Stats({ stats, className = "", compact = false }) {
   if (!stats?.length) return null;
-  // compact (phone cards): always 2 small tiles per row, number above label
+  // strip (phone sheet): one row of small chips you can swipe sideways
+  if (compact === "strip") {
+    return (
+      <dl className={`-mx-5 my-0 flex gap-1.5 overflow-x-auto px-5 [scrollbar-width:none] ${className}`}>
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex shrink-0 items-baseline gap-1.5 rounded-lg border border-line px-2.5 py-1.5">
+            <dt className="sr-only">{stat.label}</dt>
+            <dd className="m-0 font-display text-[18px] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
+            <dd className="m-0 text-[11px] whitespace-nowrap text-dim" aria-hidden="true">{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
+  // compact: always 2 small tiles per row, number above label
   if (compact) {
     return (
       <dl className={`m-0 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line ${className}`}>
@@ -126,70 +141,66 @@ function JobDetails({ job, big = false }) {
   );
 }
 
-/* Phones / tablets: a compact job card that opens and closes.
+/* Small section label with a line after it, e.g. "WHAT I DO ———" */
+function SheetLabel({ children }) {
+  return (
+    <p className="mt-4 mb-0 flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-dim uppercase after:h-px after:flex-1 after:bg-line">
+      {children}
+    </p>
+  );
+}
+
+/* Phones / tablets: a compact job card that never grows.
    The dates, role, company and note always show. The whole right edge of
-   the card's top row is a "side rail" button (arrow + "Details" written
-   sideways): tap it, or the heading, to open / close the rest (numbers, highlights
-   and skill labels). Every card starts closed, to keep the page short.
-   Spacing is tighter than on desktop so more fits on a small screen. */
-function PhoneJob({ job, index }) {
+   the card is a "side rail" button (arrow + "Details" written sideways).
+   Tapping it (or the heading) opens a bottom sheet with the rest:
+   numbers, "What I do" points and skill labels (overlays/JobSheet.jsx). */
+function PhoneJob({ job }) {
   const [open, setOpen] = useState(false);
-  const detailsId = `job-details-${index}`;
   const hasMore = job.stats?.length || job.highlights?.length || job.focus?.length;
-  const toggle = () => setOpen((o) => !o);
   return (
     <div
-      className={`overflow-hidden rounded-lg border transition-colors duration-300 ${
-        job.current ? "border-accent/50 bg-panel" : open ? "border-ink/25 bg-panel/60" : "border-line bg-panel/30"
-      }`}
+      className={`flex overflow-hidden rounded-lg border ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/30"}`}
     >
-      {/* Top row: the card text on the left, the side rail on the right.
-          The rail is as tall as this row, so once the card opens the
-          details below can use the card's full width (more fits per line). */}
-      <div className="flex">
-        {/* Heading: tapping it opens / closes too (keyboard users use the rail button) */}
-        <div className={`min-w-0 flex-1 p-4 ${hasMore ? "cursor-pointer" : ""}`} onClick={hasMore ? toggle : undefined}>
-          <Meta job={job} />
-          <h3 className={`leading-tight ${job.current ? "text-[24px]" : "text-[21px]"}`}>{job.role}</h3>
-          <p className="mt-0.5 mb-0 text-[15px] font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
-          {job.note && <p className="mt-0.5 mb-0 text-[13px] leading-snug text-dim italic">{job.note}</p>}
-        </div>
+      {/* Heading: tapping it opens the sheet too (keyboard users use the rail button) */}
+      <div className={`min-w-0 flex-1 p-4 ${hasMore ? "cursor-pointer" : ""}`} onClick={hasMore ? () => setOpen(true) : undefined}>
+        <Meta job={job} />
+        <h3 className={`leading-tight ${job.current ? "text-[24px]" : "text-[21px]"}`}>{job.role}</h3>
+        <p className="mt-0.5 mb-0 text-[15px] font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
+        {job.note && <p className="mt-0.5 mb-0 text-[13px] leading-snug text-dim italic">{job.note}</p>}
+      </div>
 
-        {hasMore ? (
-          /* The side rail: a strip down the right edge of the card */
+      {hasMore ? (
+        <>
+          {/* The side rail: a strip down the full right edge of the card */}
           <button
             type="button"
+            aria-haspopup="dialog"
             aria-expanded={open}
-            aria-controls={detailsId}
-            aria-label={`${open ? "Hide" : "Show"} details for ${job.role}`}
-            onClick={toggle}
+            aria-label={`Show details for ${job.role}`}
+            onClick={() => setOpen(true)}
             className={`flex w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-2 border-0 border-l border-dashed border-line text-accent transition-colors duration-300 ${
               open ? "bg-accent/10" : "bg-transparent hover:bg-accent/5"
             }`}
           >
-            {/* Arrow turns upside down when open */}
-            <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 transition-transform duration-300 ease-out ${open ? "rotate-180" : ""}`}>
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 rotate-180">
               <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span aria-hidden="true" className="font-mono text-[10px] tracking-[0.14em] text-dim uppercase [writing-mode:vertical-rl]">
-              {open ? "Close" : "Details"}
+              Details
             </span>
           </button>
-        ) : null}
-      </div>
 
-      {hasMore ? (
-        /* The details, full card width. The grid-rows trick animates the
-           height smoothly from 0 to auto. */
-        <div id={detailsId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-          <div className={`min-h-0 overflow-hidden transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} inert={!open}>
-            <div className="border-t border-dashed border-line px-4 pt-1 pb-4">
-              <Stats stats={job.stats} compact className="mt-3" />
+          {open && (
+            <JobSheet job={job} onClose={() => setOpen(false)}>
+              <Stats stats={job.stats} compact="strip" className="mt-1" />
+              {job.highlights?.length ? <SheetLabel>What I do</SheetLabel> : null}
               <Highlights job={job} compact />
+              {job.focus?.length ? <SheetLabel>Skills</SheetLabel> : null}
               <Focus job={job} compact />
-            </div>
-          </div>
-        </div>
+            </JobSheet>
+          )}
+        </>
       ) : null}
     </div>
   );
@@ -338,7 +349,7 @@ export function Experience({ number }) {
 
               {/* Phones / tablets: the full card, always readable */}
               <Reveal className="lg:hidden">
-                <PhoneJob job={item} index={i} />
+                <PhoneJob job={item} />
               </Reveal>
 
               {/* Wide screens: a compact entry. Click to show its details. */}
