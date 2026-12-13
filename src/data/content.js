@@ -163,7 +163,12 @@ export const PROJECTS = [
       "security keeps each visitor's conversation private. Deployed automatically with GitHub Actions.",
     // image: a screenshot in the public folder. imageAlt describes it for screen readers.
     image: "projects/portfolio.webp",
-    imageAlt: "Screenshot of this portfolio's first screen in the Charcoal theme",
+    imageAlt: "Screenshot of this portfolio's first screen on a computer, in the Charcoal theme",
+    // Optional phone screenshot: the enlarged view then gets a Desktop / Mobile switch
+    imageMobile: "projects/portfolio-mobile.webp",
+    imageMobileAlt: "Screenshot of this portfolio's first screen on a phone, in the Charcoal theme",
+    // Optional live address: shown in the browser bar of the enlarged view, with a "Visit site" button
+    siteUrl: "https://johnlennoncaidoy.github.io/",
     tags: ["React", "Vite", "Tailwind CSS", "Supabase", "AI-assisted development"],
     myPart: "Planned, designed and shipped it, building with Claude Code as an AI pair programmer.",
     link: "https://github.com/johnlennoncaidoy/johnlennoncaidoy.github.io",

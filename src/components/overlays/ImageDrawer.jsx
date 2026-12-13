@@ -2,47 +2,62 @@
    ImageDrawer.jsx  —  A BIG VIEW OF A PROJECT SCREENSHOT
    =====================================================================
    Opened by clicking a project's thumbnail in "Selected work".
-   The screenshot slides DOWN from the top of the screen like a drawer,
-   over a dark backdrop, at full quality (the original image file).
+   Slides DOWN from the top of the screen like a drawer, over a dark
+   backdrop. Inside:
+     - a small "browser window": three dots, an address bar (the
+       project's siteUrl, if it has one) and the screenshot
+     - a Desktop / Mobile switch, if the project has a phone screenshot
+       too (imageMobile in content.js); the phone one is shown in a
+       phone-shaped frame
+     - an info strip: project name, description, tech chips and the
+       Source / Visit site buttons
 
-   Closes (sliding back up) with:
-     - the × button
-     - a click on the dark backdrop
-     - the Escape key
+   Closes (sliding back up) with the Close button, a click on the dark
+   backdrop, or the Escape key.
+
+   On phones the desktop screenshot is shown much bigger (about 2.4× the
+   screen width) in a box you can swipe around in.
 
    Props:
-     src      the image file (full size)
-     alt      what the image shows (for screen readers)
-     title    the project name, shown above the image
-     onClose  called once the closing animation has finished
+     project   one entry of PROJECTS in content.js
+     position  e.g. "Project 04 of 04", shown in the top bar
+     onClose   called once the closing animation has finished
    ===================================================================== */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { publicFile } from "../../lib/browser";
 
 const SLIDE_MS = 320; // keep in step with duration-[320ms] below
 
-export function ImageDrawer({ src, alt, title, onClose }) {
-  const closeRef = useRef(null);
-  const [shown, setShown] = useState(false); // false = drawer is up, out of view
+/* Lets the browser fully prepare ("decode") an image before we animate.
+   Without this the first opening stuttered. */
+function decode(src) {
+  const img = new Image();
+  img.src = src;
+  return img.decode().catch(() => {});
+}
 
-  // Before sliding in, let the browser fully prepare ("decode") the big
-  // image. Without this, the first opening stuttered: the browser was busy
-  // decoding the image while the drawer was moving. The second time it was
-  // smooth because the image was already prepared.
+export function ImageDrawer({ project, position, onClose }) {
+  const closeRef = useRef(null);
+  const [shown, setShown] = useState(false);      // false = drawer is up, out of view
+  const [view, setView] = useState("desktop");    // "desktop" or "mobile"
+
+  const desktopSrc = publicFile(project.image);
+  const mobileSrc = project.imageMobile ? publicFile(project.imageMobile) : null;
+  const host = project.siteUrl ? project.siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+
+  // Prepare the image(s), then slide in on the next frame
   useEffect(() => {
     let cancelled = false;
     let frame = 0;
-    const start = () => {
-      if (cancelled) return;
-      frame = requestAnimationFrame(() => setShown(true)); // next frame, so the "before" position is seen
-    };
-    const img = new Image();
-    img.src = src;
-    img.decode().then(start, start); // if decoding fails, open anyway
+    decode(desktopSrc).then(() => {
+      if (!cancelled) frame = requestAnimationFrame(() => setShown(true));
+    });
+    if (mobileSrc) decode(mobileSrc); // ready for when the switch is used
     return () => {
       cancelled = true;
       cancelAnimationFrame(frame);
     };
-  }, [src]);
+  }, [desktopSrc, mobileSrc]);
 
   // Slide out, THEN tell the parent to remove the drawer
   const close = useCallback(() => {
@@ -62,24 +77,37 @@ export function ImageDrawer({ src, alt, title, onClose }) {
     };
   }, [close]);
 
+  const tab = (id, label) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={view === id}
+      onClick={() => setView(id)}
+      className={`min-h-8 cursor-pointer rounded-full border-0 px-3 font-mono text-[11px] transition-colors ${
+        view === id ? "bg-accent text-on-accent" : "bg-transparent text-dim hover:text-ink"
+      }`}
+    >
+      {label}
+    </button>
+  );
+
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={title ? `Screenshot: ${title}` : "Screenshot"}
+      aria-label={`Screenshot: ${project.title}`}
       onClick={(e) => e.target === e.currentTarget && close()}
-      className={`fixed inset-0 z-25 bg-black/60 transition-opacity duration-[320ms] ${shown ? "opacity-100" : "opacity-0"}`}
+      className={`fixed inset-0 z-25 overflow-y-auto overscroll-contain bg-black/60 transition-opacity duration-[320ms] ${shown ? "opacity-100" : "opacity-0"}`}
     >
       {/* The drawer: pinned to the top, slides down into view */}
       <div
-        className={`mx-auto w-full max-w-[1200px] rounded-b-xl border border-t-0 border-line bg-bg px-[clamp(12px,2.5vw,28px)] pt-3 pb-[clamp(12px,2.5vw,28px)] shadow-2xl transition-transform duration-[320ms] will-change-transform ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+        className={`mx-auto w-full max-w-[1200px] rounded-b-xl border border-t-0 border-line bg-bg px-[clamp(12px,2.5vw,28px)] pt-3 pb-[clamp(14px,2.5vw,24px)] shadow-2xl transition-transform duration-[320ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] will-change-transform ${
           shown ? "translate-y-0" : "-translate-y-full"
         }`}
       >
+        {/* Top bar: where we are + Close */}
         <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="m-0 min-w-0 truncate text-sm font-semibold text-ink">{title}</p>
-          {/* Close: a round accent button whose × turns on hover, plus an
-              "Esc" hint on computers */}
+          <p className="m-0 min-w-0 truncate font-mono text-xs text-dim">{position}</p>
           <button ref={closeRef} type="button" aria-label="Close screenshot" onClick={close}
             className="group/close inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-0 bg-accent py-1.5 pr-1.5 pl-4 text-sm font-semibold text-on-accent shadow-lg transition hover:brightness-110 active:scale-95">
             Close
@@ -89,19 +117,85 @@ export function ImageDrawer({ src, alt, title, onClose }) {
             </span>
           </button>
         </div>
-        {/* Computers and tablets: the whole image, scaled down only if the
-            screen is smaller.
-            Phones: the image is shown much bigger (about 2.4× the screen
-            width) inside a box you can swipe around in, so it really is
-            larger than the thumbnail. */}
-        <div className="overflow-hidden rounded-lg border border-line max-sm:overflow-auto max-sm:overscroll-contain">
-          <img
-            src={src}
-            alt={alt}
-            className="mx-auto block h-auto max-h-[calc(100svh-110px)] w-auto max-w-full object-contain max-sm:max-h-none max-sm:w-[240%] max-sm:max-w-none"
-          />
+
+        {/* ---------- The browser window ---------- */}
+        <div className="overflow-hidden rounded-[10px] border border-line bg-plate">
+          {/* Browser bar: dots, address, Desktop / Mobile switch */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-3 py-2">
+            <span aria-hidden="true" className="flex gap-1.5">
+              <i className="size-2.5 rounded-full bg-[#ef6b6b]" />
+              <i className="size-2.5 rounded-full bg-warn" />
+              <i className="size-2.5 rounded-full bg-pass" />
+            </span>
+            {host && (
+              <span className="order-3 flex min-w-0 flex-[1_1_100%] items-center gap-1.5 rounded-full border border-line bg-panel px-3 py-1 font-mono text-[11.5px] text-ink sm:order-none sm:mx-auto sm:max-w-[440px] sm:flex-1">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3 shrink-0 text-pass" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+                <span className="truncate">{host}</span>
+              </span>
+            )}
+            {mobileSrc && (
+              <span role="tablist" aria-label="Screen size" className="ml-auto flex gap-1 rounded-full border border-line p-0.5">
+                {tab("desktop", "Desktop")}
+                {tab("mobile", "Mobile")}
+              </span>
+            )}
+          </div>
+
+          {view === "desktop" ? (
+            /* Desktop screenshot: whole image on computers; on phones it is
+               shown bigger inside a box you can swipe around in */
+            <div className="max-sm:overflow-auto max-sm:overscroll-contain">
+              <img
+                src={desktopSrc}
+                alt={project.imageAlt || ""}
+                className="mx-auto block h-auto max-h-[calc(100svh-230px)] w-auto max-w-full object-contain max-sm:max-h-none max-sm:w-[240%] max-sm:max-w-none"
+              />
+            </div>
+          ) : (
+            /* Phone screenshot in a phone-shaped frame, on a dotted canvas */
+            <div className="grid place-items-center bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:14px_14px] px-4 py-5">
+              <div className="rounded-[28px] border-[6px] border-line bg-bg p-1 shadow-[0_18px_40px_rgb(0_0_0/0.4)]">
+                <img
+                  src={mobileSrc}
+                  alt={project.imageMobileAlt || ""}
+                  className="block h-auto max-h-[calc(100svh-290px)] w-auto max-w-full rounded-[20px]"
+                />
+              </div>
+            </div>
+          )}
         </div>
-        <p className="mt-2 mb-0 text-center text-xs text-dim sm:hidden">Swipe to look around · pinch to zoom</p>
+        {view === "desktop" && (
+          <p className="mt-2 mb-0 text-center text-xs text-dim sm:hidden">Swipe to look around · pinch to zoom</p>
+        )}
+
+        {/* ---------- Project info strip ---------- */}
+        <div className="mt-4 grid items-end gap-4 border-t border-line pt-4 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <h3 className="text-[clamp(20px,2.4vw,26px)]">{project.title}</h3>
+            <p className="mt-1 mb-2.5 max-w-[62ch] text-sm text-dim">{project.description}</p>
+            <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+              {project.tags.map((tag) => (
+                <li key={tag} className="rounded-[4px] border border-line bg-panel px-2 py-1 font-mono text-[11.5px] leading-none text-soft">{tag}</li>
+              ))}
+            </ul>
+          </div>
+          {(project.link || project.siteUrl) && (
+            <div className="flex flex-wrap gap-2">
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border border-line px-4 text-sm font-semibold text-ink no-underline transition-colors hover:border-dim">
+                  Source <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {project.siteUrl && (
+                <a href={project.siteUrl} target="_blank" rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border-0 bg-ink px-4 text-sm font-semibold text-bg no-underline transition-opacity hover:opacity-90">
+                  Visit site <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

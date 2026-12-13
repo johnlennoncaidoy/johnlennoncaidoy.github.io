@@ -94,9 +94,8 @@ export function Work({ number }) {
       {/* To add personal projects, add entries to PROJECTS in src/data/content.js */}
       {openImage && (
         <ImageDrawer
-          src={publicFile(openImage.image)}
-          alt={openImage.imageAlt || ""}
-          title={openImage.title}
+          project={openImage}
+          position={`Project ${String(PROJECTS.indexOf(openImage) + 1).padStart(2, "0")} of ${String(PROJECTS.length).padStart(2, "0")}`}
           onClose={() => setOpenImage(null)}
         />
       )}
