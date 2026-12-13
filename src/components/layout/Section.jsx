@@ -25,7 +25,7 @@ export function Section({ id, number, title, note, tone = "plain", children }) {
       aria-labelledby={`${id}-title`}
       className={`relative page-x py-[clamp(64px,9vw,120px)] ${TONES[tone]}`}
     >
-      <div className="mx-auto grid max-w-[1200px] gap-x-[clamp(40px,6vw,96px)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)]">
+      <div className="mx-auto grid max-w-[1100px] gap-x-[clamp(40px,6vw,96px)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)]">
         <header className="self-start lg:sticky lg:top-24">
           <span aria-hidden="true" className={`mb-3.5 block font-mono text-[13px] font-semibold tracking-[0.08em] ${tone === "accent" ? "text-ink" : "text-accent"}`}>
             {number} /

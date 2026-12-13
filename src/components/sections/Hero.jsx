@@ -72,7 +72,7 @@ export function Hero({ welcomeOpen }) {
   const closeQuick = useCallback(() => setQuickOpen(false), []);
   return (
     <header id="top" className="relative page-x pt-[clamp(48px,7vw,96px)] pb-[clamp(64px,9vw,120px)]">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1100px]">
         <div className="grid items-end gap-x-[clamp(40px,7vw,96px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(220px,340px)]">
           <div className="[&>*]:animate-enter">
             <MiniPortrait />
