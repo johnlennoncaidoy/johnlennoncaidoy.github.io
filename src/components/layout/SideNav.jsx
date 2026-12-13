@@ -182,7 +182,7 @@ export function SideNav({ onOpenSettings }) {
           <span
             aria-hidden="true"
             style={{ "--i": Math.max(index, 0) }}
-            className={`absolute top-0 left-0 h-11 w-11 rounded-full bg-accent transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] max-[380px]:size-10 max-md:translate-x-[calc(var(--i)*var(--step))] md:w-full md:translate-y-[calc(var(--i)*48px)] ${
+            className={`absolute top-0 left-0 h-11 w-11 rounded-full bg-accent transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] max-md:duration-200 max-md:ease-out max-[380px]:size-10 max-md:translate-x-[calc(var(--i)*var(--step))] md:w-full md:translate-y-[calc(var(--i)*48px)] ${
               index < 0 ? "scale-50 opacity-0" : "opacity-100"
             }`}
           />
@@ -196,14 +196,17 @@ export function SideNav({ onOpenSettings }) {
                   onClick={(e) => goTo(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
                   aria-label={item.label}
-                  className={`relative flex h-11 min-w-11 items-center max-[380px]:h-10 max-[380px]:min-w-10 justify-end overflow-hidden rounded-full no-underline transition-colors duration-300 md:flex-row ${
+                  className={`relative flex h-11 min-w-11 touch-manipulation items-center max-[380px]:h-10 max-[380px]:min-w-10 justify-end overflow-hidden rounded-full no-underline transition-colors duration-300 md:flex-row ${
                     isActive ? "text-on-accent" : "text-dim hover:bg-line/60 hover:text-ink"
                   }`}
                 >
                   <span className="max-md:hidden"><RailLabel delay={60 + i * 40}>{item.label}</RailLabel></span>
-                  {/* Key changes when this item becomes active, so the spin replays */}
+                  {/* Key changes when this item becomes active, so the spin replays.
+                      Phones skip the spin, and the marker moves faster there
+                      (200ms): on a small bar a long slide + spin looked like the
+                      highlight was jumping to other items before it landed. */}
                   <span className="grid size-11 shrink-0 place-items-center max-[380px]:size-10">
-                    <span key={isActive ? `on-${active}` : "off"} className={isActive ? "animate-spin-in" : ""}>
+                    <span key={isActive ? `on-${active}` : "off"} className={isActive ? "md:animate-spin-in" : ""}>
                       <Icon className="size-[19px]" />
                     </span>
                   </span>
