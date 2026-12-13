@@ -10,8 +10,8 @@
      previous / next arrows. Click a job, a dot or an arrow to go there.
 
    Phones and tablets:
-     Each job is a card in the timeline. Tap the round arrow on the right
-     of a card to open its details (all start closed, to keep the page short).
+     Each job is a compact card in the timeline. Tap the "side rail" on
+     the right edge of a card to open its details (all start closed, to keep the page short).
      A row of numbered chips above shows how many roles there are;
      tapping one scrolls to that card.
 
@@ -44,12 +44,12 @@ function Meta({ job }) {
 }
 
 /* Responsibilities as small rounded labels */
-function Focus({ job }) {
+function Focus({ job, compact = false }) {
   if (!job.focus?.length) return null;
   return (
-    <ul aria-label="Key responsibilities" className="m-0 mt-4 flex list-none flex-wrap gap-1.5 p-0">
+    <ul aria-label="Key responsibilities" className={`m-0 flex list-none flex-wrap p-0 ${compact ? "mt-3 gap-1" : "mt-4 gap-1.5"}`}>
       {job.focus.map((item) => (
-        <li key={item} className={`rounded-full border px-2.5 py-0.5 font-mono text-xs leading-5 ${job.current ? "border-accent/50 text-ink" : "border-line text-soft"}`}>
+        <li key={item} className={`rounded-full border font-mono ${compact ? "px-2 text-[11px] leading-5" : "px-2.5 py-0.5 text-xs leading-5"} ${job.current ? "border-accent/50 text-ink" : "border-line text-soft"}`}>
           {item}
         </li>
       ))}
@@ -67,8 +67,22 @@ function StatValue({ value }) {
 }
 
 /* Big numbers for a job (stats in content.js). Shown at the top. */
-export function Stats({ stats, className = "" }) {
+export function Stats({ stats, className = "", compact = false }) {
   if (!stats?.length) return null;
+  // compact (phone cards): always 2 small tiles per row, number above label
+  if (compact) {
+    return (
+      <dl className={`m-0 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line ${className}`}>
+        {stats.map((stat) => (
+          <div key={stat.label} className="bg-panel px-2.5 py-2">
+            <dt className="sr-only">{stat.label}</dt>
+            <dd className="m-0 font-display text-[20px] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
+            <dd className="m-0 mt-1 text-[11px] leading-snug text-dim" aria-hidden="true">{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
   return (
     <dl className={`m-0 grid gap-px overflow-hidden rounded-lg border border-line bg-line ${stats.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"} ${className}`}>
       {stats.map((stat) => (
@@ -83,13 +97,13 @@ export function Stats({ stats, className = "" }) {
 }
 
 /* What you do in a job: short bold lead + one line each */
-function Highlights({ job }) {
+function Highlights({ job, compact = false }) {
   if (!job.highlights?.length) return null;
   return (
-    <ul aria-label="What I do" className="m-0 mt-5 grid list-none gap-3 p-0">
+    <ul aria-label="What I do" className={`m-0 grid list-none p-0 ${compact ? "mt-3 gap-2" : "mt-5 gap-3"}`}>
       {job.highlights.map((item) => (
-        <li key={item.title} className="grid grid-cols-[10px_minmax(0,1fr)] gap-x-3 text-[15px]">
-          <span aria-hidden="true" className="mt-[9px] size-1.5 rounded-full bg-accent" />
+        <li key={item.title} className={`grid grid-cols-[10px_minmax(0,1fr)] ${compact ? "gap-x-2 text-[14px] leading-snug" : "gap-x-3 text-[15px]"}`}>
+          <span aria-hidden="true" className={`${compact ? "mt-[7px]" : "mt-[9px]"} size-1.5 rounded-full bg-accent`} />
           <p className="m-0 text-soft"><b className="font-semibold text-ink">{item.title}.</b> {item.text}</p>
         </li>
       ))}
@@ -112,62 +126,72 @@ function JobDetails({ job, big = false }) {
   );
 }
 
-/* Phones / tablets: a job card that opens and closes.
-   The role, company and dates always show, laid out as before. A round
-   arrow button on the right of the card opens / closes the rest (numbers,
-   highlights and focus labels). Tapping the card's heading area works too.
-   All cards start closed, to keep the page short. */
+/* Phones / tablets: a compact job card that opens and closes.
+   The dates, role, company and note always show. The whole right edge of
+   the card's top row is a "side rail" button (arrow + "Details" written
+   sideways): tap it, or the heading, to open / close the rest (numbers, highlights
+   and skill labels). Every card starts closed, to keep the page short.
+   Spacing is tighter than on desktop so more fits on a small screen. */
 function PhoneJob({ job, index }) {
   const [open, setOpen] = useState(false);
   const detailsId = `job-details-${index}`;
   const hasMore = job.stats?.length || job.highlights?.length || job.focus?.length;
   const toggle = () => setOpen((o) => !o);
   return (
-    <>
-      {/* Heading row: the usual card text on the left, the toggle on the right */}
-      <div
-        className={`flex items-start gap-3 ${hasMore ? "cursor-pointer" : ""}`}
-        // Tapping anywhere on the heading opens / closes too (a bigger target
-        // than the button alone). Keyboard users use the button itself.
-        onClick={hasMore ? toggle : undefined}
-      >
-        <div className="min-w-0 flex-1">
+    <div
+      className={`overflow-hidden rounded-lg border transition-colors duration-300 ${
+        job.current ? "border-accent/50 bg-panel" : open ? "border-ink/25 bg-panel/60" : "border-line bg-panel/30"
+      }`}
+    >
+      {/* Top row: the card text on the left, the side rail on the right.
+          The rail is as tall as this row, so once the card opens the
+          details below can use the card's full width (more fits per line). */}
+      <div className="flex">
+        {/* Heading: tapping it opens / closes too (keyboard users use the rail button) */}
+        <div className={`min-w-0 flex-1 p-4 ${hasMore ? "cursor-pointer" : ""}`} onClick={hasMore ? toggle : undefined}>
           <Meta job={job} />
-          <h3 className={job.current ? "text-[clamp(26px,3vw,32px)]" : "text-[26px]"}>{job.role}</h3>
-          <p className="mt-1 mb-0 font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
-          {job.note && <p className="mt-1 mb-0 text-sm text-dim italic">{job.note}</p>}
+          <h3 className={`leading-tight ${job.current ? "text-[24px]" : "text-[21px]"}`}>{job.role}</h3>
+          <p className="mt-0.5 mb-0 text-[15px] font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
+          {job.note && <p className="mt-0.5 mb-0 text-[13px] leading-snug text-dim italic">{job.note}</p>}
         </div>
+
         {hasMore ? (
+          /* The side rail: a strip down the right edge of the card */
           <button
             type="button"
             aria-expanded={open}
             aria-controls={detailsId}
-            aria-label={`${open ? "Hide" : "Show"} responsibilities for ${job.role}`}
-            // stopPropagation: so the heading's own onClick doesn't toggle a second time
-            onClick={(e) => { e.stopPropagation(); toggle(); }}
-            className={`grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border transition-colors duration-300 ${
-              open ? "border-accent bg-accent text-on-accent" : "border-line bg-transparent text-accent hover:border-ink/40"
+            aria-label={`${open ? "Hide" : "Show"} details for ${job.role}`}
+            onClick={toggle}
+            className={`flex w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-2 border-0 border-l border-dashed border-line text-accent transition-colors duration-300 ${
+              open ? "bg-accent/10" : "bg-transparent hover:bg-accent/5"
             }`}
           >
-            {/* The arrow turns upside down when open */}
+            {/* Arrow turns upside down when open */}
             <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 transition-transform duration-300 ease-out ${open ? "rotate-180" : ""}`}>
               <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
+            <span aria-hidden="true" className="font-mono text-[10px] tracking-[0.14em] text-dim uppercase [writing-mode:vertical-rl]">
+              {open ? "Close" : "Details"}
+            </span>
           </button>
         ) : null}
       </div>
 
       {hasMore ? (
-        /* The grid-rows trick animates the height smoothly from 0 to auto */
+        /* The details, full card width. The grid-rows trick animates the
+           height smoothly from 0 to auto. */
         <div id={detailsId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
           <div className={`min-h-0 overflow-hidden transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} inert={!open}>
-            <Stats stats={job.stats} className="mt-4" />
-            <Highlights job={job} />
-            <Focus job={job} />
+            <div className="border-t border-dashed border-line px-4 pt-1 pb-4">
+              <Stats stats={job.stats} compact className="mt-3" />
+              <Highlights job={job} compact />
+              <Focus job={job} compact />
+            </div>
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }
 
@@ -280,7 +304,7 @@ export function Experience({ number }) {
     <Section id="experience" number={number} title="Experience" compact note="Most recent first, from where I am now back to my first job.">
       {/* Phones / tablets: a row of numbered chips, so visitors see straight
           away how many roles there are. Tapping one scrolls to that card. */}
-      <nav aria-label="Jump to a role" className="mb-8 flex flex-wrap items-center gap-2 lg:hidden">
+      <nav aria-label="Jump to a role" className="mb-5 flex flex-wrap items-center gap-2 lg:hidden">
         <span className="mr-1 font-mono text-xs tracking-[0.06em] text-dim uppercase">{total} roles</span>
         {EXPERIENCE.map((item, i) => (
           <button
@@ -308,12 +332,12 @@ export function Experience({ number }) {
               key={item.role}
               ref={(el) => (itemRefs.current[i] = el)}
               data-index={i}
-              className={`relative scroll-mt-[72px] pb-10 last:pb-0 lg:pb-0 ${i === 0 ? "lg:min-h-[50vh]" : "lg:min-h-[34vh]"}`}
+              className={`relative scroll-mt-[72px] pb-4 last:pb-0 lg:pb-0 ${i === 0 ? "lg:min-h-[50vh]" : "lg:min-h-[34vh]"}`}
             >
               <Marker index={i} lit={i <= reached} current={item.current} />
 
               {/* Phones / tablets: the full card, always readable */}
-              <Reveal className={`lg:hidden ${item.current ? "rounded-lg border border-accent/50 bg-panel p-5 sm:p-6" : ""}`}>
+              <Reveal className="lg:hidden">
                 <PhoneJob job={item} index={i} />
               </Reveal>
 
