@@ -21,13 +21,12 @@
    page through a growing circle (or sliding diagonal). Browsers without the
    feature, and visitors who prefer reduced motion, just switch instantly.
    ===================================================================== */
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DEFAULT_THEME_ID, THEMES, THEME_KEYS } from "../data/themes";
 import { storage } from "../lib/browser";
 
 const THEME_STORAGE_KEY = "portfolio.theme";
-const DURATION = 650; // ms
 const SERIF = '"Newsreader", Georgia, "Times New Roman", serif'; // same as --font-display in index.css
 
 /* Finds a theme by id, falling back to the default theme. */
@@ -55,26 +54,25 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme.colors[0]);
 }
 
-/* Runs the reveal animation on the new page snapshot */
-function animateReveal(effect, from) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  let clipPath;
-  if (effect === "wipe") {
-    // A diagonal edge sweeping from the top-left corner to the bottom-right
-    clipPath = ["polygon(0 0, 0 0, 0 0)", "polygon(0 0, 200% 0, 0 200%)"];
-  } else {
+/* Gets the reveal animation ready. The animation itself lives in index.css
+   (section 4b, "vt-ripple" / "vt-wipe"); here we only say where the circle
+   starts and how big it must grow, using CSS variables. Doing it in CSS
+   (instead of starting it from JavaScript after the screenshot) means it
+   starts on the very first frame, so the switch feels instant. */
+function prepareReveal(effect, from) {
+  const root = document.documentElement;
+  if (effect === "ripple") {
     // A circle growing from the clicked element (or the screen centre)
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     const box = from?.getBoundingClientRect();
     const x = box ? box.left + box.width / 2 : w / 2;
     const y = box ? box.top + box.height / 2 : h / 2;
-    const radius = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
-    clipPath = [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`];
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, w - x), Math.max(y, h - y))}px`);
   }
-  document.documentElement.animate(
-    { clipPath },
-    { duration: DURATION, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
-  );
+  root.classList.add(`vt-${effect}`); // vt-ripple or vt-wipe
 }
 
 export function useTheme() {
@@ -91,17 +89,40 @@ export function useTheme() {
     storage.set(THEME_STORAGE_KEY, String(themeId));
   }, [themeId]);
 
+  // The animation that is playing right now (if any)
+  const runningRef = useRef(null);
+
   const changeTheme = useCallback((id, { from = null, effect = "ripple" } = {}) => {
     const animate =
       typeof document.startViewTransition === "function" &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!animate || effect === "none") {
-      setThemeId(id);
+    // Quick taps: if a ripple is still playing, finish it at once and switch
+    // straight away. Waiting for each ripple is what made fast clicking feel slow.
+    // Many buttons and cards fade their colours (CSS "transition"). During a
+    // theme switch that made every colour crawl to its new value AFTER the
+    // switch, which felt laggy. So we turn those fades off for the switch
+    // and back on once the new theme is fully on screen.
+    const root = document.documentElement;
+    root.classList.add("theme-switching");
+    const fadesBackOn = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
+
+    const busy = runningRef.current;
+    if (busy) busy.skipTransition();
+
+    if (!animate || effect === "none" || busy) {
+      flushSync(() => setThemeId(id));
+      fadesBackOn();
       return;
     }
+    prepareReveal(effect, from);
     const transition = document.startViewTransition(() => flushSync(() => setThemeId(id)));
-    transition.ready.then(() => animateReveal(effect, from)).catch(() => {});
+    runningRef.current = transition;
+    transition.finished.finally(() => {
+      root.classList.remove("vt-ripple", "vt-wipe");
+      fadesBackOn();
+      if (runningRef.current === transition) runningRef.current = null;
+    });
   }, []);
 
   return { themeId, changeTheme };
