@@ -15,21 +15,37 @@ import { Terminal } from "../fun/Terminal";
 import { QuickView } from "../overlays/QuickView";
 import { useCallback, useState } from "react";
 
-/* Your photo, with a solid accent block offset behind it.
-   On phones it sits below the intro, so your name is read first. */
+/* Your photo inside a small "terminal window": a title bar with three
+   dots and the file name, the photo, and a "$ whoami" line underneath
+   with a blinking cursor. It matches the Skills terminal and uses the
+   theme's colours. It lifts a little on hover.
+   Desktop and tablet only. Phones show the small round photo instead. */
 function Portrait() {
   return (
     <figure className="group m-0 animate-fade max-md:hidden">
-      <picture className="mr-2.5 mb-2.5 block md:mr-4 md:mb-4">
-        {PROFILE.photoWebp && <source srcSet={publicFile(PROFILE.photoWebp)} type="image/webp" />}
-        <img
-          src={publicFile(PROFILE.photo)}
-          alt={PROFILE.photoAlt}
-          width="720"
-          height="825"
-          className="block aspect-[720/825] h-auto w-full rounded-[2px] object-cover shadow-[10px_10px_0_var(--accent)] [filter:saturate(0.88)_contrast(1.04)] transition duration-300 md:shadow-[16px_16px_0_var(--accent)] md:group-hover:-translate-x-1 md:group-hover:-translate-y-1 md:group-hover:shadow-[20px_20px_0_var(--accent)]"
-        />
-      </picture>
+      <div className="overflow-hidden rounded-lg border border-line bg-plate shadow-[0_18px_40px_rgb(0_0_0/0.35)] transition duration-300 md:group-hover:-translate-y-1 md:group-hover:shadow-[0_24px_48px_rgb(0_0_0/0.4)]">
+        {/* Title bar */}
+        <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+          <i className="size-2.5 rounded-full bg-[#ef6b6b]" />
+          <i className="size-2.5 rounded-full bg-warn" />
+          <i className="size-2.5 rounded-full bg-pass" />
+          <span className="ml-auto font-mono text-[11px] text-dim">lennon.jpg</span>
+        </div>
+        <picture className="block">
+          {PROFILE.photoWebp && <source srcSet={publicFile(PROFILE.photoWebp)} type="image/webp" />}
+          <img
+            src={publicFile(PROFILE.photo)}
+            alt={PROFILE.photoAlt}
+            width="720"
+            height="825"
+            className="block aspect-[720/825] h-auto w-full object-cover [filter:saturate(0.88)_contrast(1.04)]"
+          />
+        </picture>
+        {/* Command line under the photo */}
+        <p aria-hidden="true" className="m-0 border-t border-line px-3 py-2 font-mono text-xs text-accent">
+          $ whoami <span className="text-dim">→</span> lennon<span className="ml-0.5 inline-block h-[1em] w-[0.55em] translate-y-[2px] animate-blink bg-accent" />
+        </p>
+      </div>
     </figure>
   );
 }
