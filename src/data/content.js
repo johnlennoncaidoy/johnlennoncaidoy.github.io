@@ -48,8 +48,8 @@ export const PROFILE = {
   photoAlt: "Portrait of Lennon in a dark suit",
   // The small green-dot badge on your photo. Leave "" to hide it.
   availability: "", // e.g. "Open to new roles". Empty = no badge above your name (removed per Lennon)
-  githubUrl: "https://github.com/jolensss",
-  githubLabel: "github.com/jolensss",
+  githubUrl: "https://github.com/johnlennoncaidoy",
+  githubLabel: "github.com/johnlennoncaidoy",
 };
 
 
@@ -166,7 +166,7 @@ export const PROJECTS = [
     imageAlt: "Screenshot of this portfolio's first screen in the Charcoal theme",
     tags: ["React", "Vite", "Tailwind CSS", "Supabase", "AI-assisted development"],
     myPart: "Planned, designed and shipped it, building with Claude Code as an AI pair programmer.",
-    link: "https://github.com/jolensss/jolensss.github.io",
+    link: "https://github.com/johnlennoncaidoy/johnlennoncaidoy.github.io",
   },
   // TO ADD A PERSONAL PROJECT: copy this block, remove the two slashes, fill it in.
   // {
@@ -175,7 +175,7 @@ export const PROJECTS = [
   //   description: "One or two sentences about what it does.",
   //   tags: ["React", "TypeScript"],
   //   myPart: "Built it on my own.",
-  //   link: "https://github.com/jolensss/your-repo",
+  //   link: "https://github.com/johnlennoncaidoy/your-repo",
   // },
 ];
 
@@ -568,7 +568,7 @@ export const CONTACT = {
     "Have a question or want to work together? Send me a message in the chat, or reach me by email.",
   links: [
     { label: "Chat",     type: "chat",  value: "open", text: "Chat with me on this site" },
-    { label: "GitHub",   type: "link",  value: "https://github.com/jolensss", text: "github.com/jolensss" },
+    { label: "GitHub",   type: "link",  value: "https://github.com/johnlennoncaidoy", text: "github.com/johnlennoncaidoy" },
     { label: "Email",    type: "email", value: "johnlennon.caidoy8@gmail.com" },
     { label: "LinkedIn", type: "link",  value: "https://www.linkedin.com/in/john-lennon-caidoy-719990271", text: "linkedin.com/in/john-lennon-caidoy" },
     { label: "CV",       type: "file",  value: "John-Lennon-Caidoy-CV.pdf", text: "Download CV (PDF)" },

@@ -21,7 +21,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const QUIET_MINUTES = 10; // one email per conversation per 10 minutes at most
-const SITE_URL = "https://jolensss.github.io/";
+const SITE_URL = "https://johnlennoncaidoy.github.io/";
 
 // Make user text safe to put inside the HTML email
 const escape = (s: string) =>
