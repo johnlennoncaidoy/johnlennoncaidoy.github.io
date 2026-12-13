@@ -7,15 +7,17 @@
    Groups marked exploring = IN PROGRESS (○, dashed chip: learning, not yet
    professional). The summary line at the bottom is counted automatically.
 
-   "▶ Run tests" replays the run: each chip ticks in one after another,
-   then the summary appears. (Visitors who prefer less motion see it at once.)
+   The first time the box scrolls into view, the test run plays by itself.
+   "▶ Run tests" replays it: each chip ticks in one after another, then the
+   summary appears. (Visitors who prefer less motion see it all at once.)
 
    On phones each group folds (tap its title to open it), with the first
    two open, so the section stays about one screen tall. On bigger screens
    every group is always open.
    ===================================================================== */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SKILL_GROUPS } from "../../data/content";
+import { prefersReducedMotion } from "../../lib/browser";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { Section } from "../layout/Section";
 import { Reveal } from "../ui/Reveal";
@@ -86,7 +88,22 @@ function Suite({ group, index, run, offset, isPhone }) {
 
 export function Skills({ number }) {
   const isPhone = useMediaQuery("(max-width: 639px)");
-  const [run, setRun] = useState(0);         // how many times "Run tests" was pressed
+  const [run, setRun] = useState(0);         // how many times the test run has played
+  const boxRef = useRef(null);
+
+  // Play the run once, by itself, when the box first scrolls into view.
+  // (Same moment the box fades in, so the chips tick in as it appears.)
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setRun((r) => (r === 0 ? 1 : r)); // only if nobody pressed "Run tests" yet
+      observer.disconnect();
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
   const [running, setRunning] = useState(false);
   const passed = SKILL_GROUPS.filter((g) => !g.exploring).reduce((n, g) => n + g.items.length, 0);
   const inProgress = SKILL_GROUPS.filter((g) => g.exploring).reduce((n, g) => n + g.items.length, 0);
@@ -113,6 +130,7 @@ export function Skills({ number }) {
       note="Written as a test run. Pass means I've used it at work or in my studies. In progress means I'm learning it."
     >
       <Reveal className="rounded-[4px] border border-line bg-plate font-mono">
+        <div ref={boxRef}>
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-1.5 text-xs sm:px-5 text-dim">
           <span aria-hidden="true">$ run-tests --suite skills</span>
           <button type="button" onClick={() => setRun(run + 1)} disabled={running}
@@ -138,6 +156,7 @@ export function Skills({ number }) {
           <span className="text-pass">Tests: {passed} passed</span>, <span className="text-warn">{inProgress} in progress</span>, {passed + inProgress} total
           </>}
         </p>
+        </div>
       </Reveal>
     </Section>
   );
