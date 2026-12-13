@@ -87,6 +87,23 @@ export const WELCOME = {
    3. QUICK FACTS  —  the row of small boxes for recruiters
    countTo: optional. If set, that number animates (counts up) on load.
    --------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------
+   1d. 60-SECOND SUMMARY  —  the compact card behind the hero button
+   One screen for busy recruiters. Keep every line true and short.
+   --------------------------------------------------------------------- */
+export const QUICK_VIEW = {
+  title: "Lennon in 60 seconds",
+  lead: "Production Support and Quality Analyst with three years of Java development behind me, working toward AI engineering.",
+  rows: [
+    { label: "Now",       value: "Production Support & Quality Analyst, iCare (since March 2026). Support four applications; raised 800+ tickets through testing and go-live." },
+    { label: "Before",    value: "Application Systems Engineer, Fujitsu (2022 – 2025). Java, Spring Boot and PL/SQL on an enterprise system." },
+    { label: "Strengths", value: "QA and testing (SIT, UAT, regression), production support, business analysis, process improvement" },
+    { label: "Tools",     value: "Datadog, GitLab, Oracle SQL Developer, ticketing systems, AI-assisted development" },
+    { label: "Next",      value: "AI engineering: learning machine learning and generative AI" },
+    { label: "Based in",  value: "Manila, Philippines" },
+  ],
+};
+
 export const QUICK_FACTS = [
   { label: "Current role",     value: "Support & QA Analyst, iCare" },
   { label: "Java development", value: "3 years at Fujitsu", countTo: 3 },
@@ -414,13 +431,25 @@ export const WORKFLOW = [
 /* Each incident walks through the six WORKFLOW stages, in the same order:
    stages[0] = Issue reported, [1] = Initial assessment, [2] = Investigation,
    [3] = Validation, [4] = Resolution, [5] = Closure.
-   An entry can be one sentence (text) or a list of short lines. */
+   An entry can be one sentence (text) or a list of short lines.
+   log: the ticket's activity log, one short line per stage (made-up times).
+   TICKET_STATUS: the ticket's status at each stage. */
+export const TICKET_STATUS = ["New", "Triaged", "Investigating", "Testing", "Resolved", "Closed"];
+
 export const INCIDENTS = [
   {
     id: "login",
     title: "Members can't log in to the portal",
     severity: "High",
     app: "Member portal (fictional)",
+    log: [
+      "09:05 · Opened from 3 department reports",
+      "09:20 · Reproduced, set to High, escalated",
+      "10:10 · Login errors traced to release config",
+      "13:30 · Fix verified in test, regression passed",
+      "15:00 · Fix released, dashboards normal",
+      "Next day · Closed after confirmation",
+    ],
     stages: [
       "Right after a release, several members report \"invalid credentials\" on the member portal, even with the correct password. The mobile app still works.",
       [
@@ -455,6 +484,14 @@ export const INCIDENTS = [
     title: "A member's details look wrong",
     severity: "Medium",
     app: "Member portal (fictional)",
+    log: [
+      "10:40 · Opened from a member's report",
+      "11:00 · Mismatch confirmed, set to Medium",
+      "13:15 · Delayed update found, 5 records affected",
+      "Next day · Records re-checked in test",
+      "Next day · Records refreshed in production",
+      "Day 3 · Closed, enhancement request raised",
+    ],
     stages: [
       "A member sees a misspelled name and an old address in the portal, while the details in the core system are correct.",
       [
@@ -486,6 +523,14 @@ export const INCIDENTS = [
     title: "A newly enrolled dependent has no coverage",
     severity: "High",
     app: "HR portal (fictional)",
+    log: [
+      "08:50 · Opened from an employee's report",
+      "09:00 · Set to High (1-day turnaround)",
+      "09:40 · Request stuck at an approval step",
+      "11:30 · Coverage checked in the mobile app",
+      "11:45 · Coverage active, employee updated",
+      "Same day · Closed, notification fix scheduled",
+    ],
     stages: [
       "An employee enrolled their newborn through the HR portal, but the dependent doesn't show up as covered in the mobile app.",
       [

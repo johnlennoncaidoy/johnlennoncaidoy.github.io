@@ -56,7 +56,7 @@ export default function App() {
     function onKey(e) {
       if (e.key !== "t" && e.key !== "T") return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      if (windowOpenRef.current) return;
+      if (windowOpenRef.current || document.body.classList.contains("no-scroll")) return; // a window is open
       if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
       const index = THEMES.findIndex((t) => t.id === themeRef.current);
       switchTheme(THEMES[(index + 1) % THEMES.length].id, null, "wipe");

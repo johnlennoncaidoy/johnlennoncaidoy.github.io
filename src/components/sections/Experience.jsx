@@ -23,6 +23,7 @@ import { useScrollProgress } from "../../hooks/useScrollProgress";
 import { Section } from "../layout/Section";
 import { Placeholder, ValueOr } from "../ui/Placeholder";
 import { Reveal } from "../ui/Reveal";
+import { CountUp } from "../ui/CountUp";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -56,6 +57,15 @@ function Focus({ job }) {
   );
 }
 
+/* A stat like "800+", "~180" or "≤1 day": the number part counts up once
+   when it scrolls into view; the symbols and words around it stay put. */
+function StatValue({ value }) {
+  const match = String(value).match(/^(\D*)(\d+)(.*)$/);
+  if (!match) return value;
+  const [, before, number, after] = match;
+  return <>{before}<CountUp to={Number(number)} />{after}</>;
+}
+
 /* Big numbers for a job (stats in content.js). Shown at the top. */
 export function Stats({ stats, className = "" }) {
   if (!stats?.length) return null;
@@ -64,7 +74,7 @@ export function Stats({ stats, className = "" }) {
       {stats.map((stat) => (
         <div key={stat.label} className="flex items-baseline gap-3 bg-panel px-3 py-2.5 sm:block sm:py-3">
           <dt className="sr-only">{stat.label}</dt>
-          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent-2">{stat.value}</dd>
+          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
           <dd className="m-0 text-xs leading-snug text-dim sm:mt-1.5" aria-hidden="true">{stat.label}</dd>
         </div>
       ))}

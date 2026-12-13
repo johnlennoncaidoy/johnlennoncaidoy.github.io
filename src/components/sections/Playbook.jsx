@@ -5,6 +5,9 @@
    2. Step through the six stages of the support workflow for it, from
       "Issue reported" to "Closure". Each stage shows what happened in this
       incident, plus (folded away) my usual checklist for that stage.
+   3. A ticket card follows along: its status moves New -> ... -> Closed
+      and its activity log gains one line per stage. (Wide screens: beside
+      the details. Phones: a status label, with the log folded away.)
    Everything here is made up to show how I work: no real systems,
    members or data. Content: WORKFLOW and INCIDENTS in content.js.
 
@@ -12,7 +15,7 @@
    so arrow keys, Home and End move between them.
    ===================================================================== */
 import { useRef, useState } from "react";
-import { INCIDENTS, WORKFLOW } from "../../data/content";
+import { INCIDENTS, TICKET_STATUS, WORKFLOW } from "../../data/content";
 import { Section } from "../layout/Section";
 import { Reveal } from "../ui/Reveal";
 
@@ -55,6 +58,33 @@ function Bullets({ items }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/* The ticket: status, priority and the activity log up to this stage */
+function TicketLog({ incident, stage }) {
+  return (
+    <ol className="m-0 grid list-none gap-2 p-0">
+      {incident.log.slice(0, stage + 1).map((line, i) => (
+        <li key={line} className={`grid grid-cols-[12px_minmax(0,1fr)] gap-x-2 font-mono text-[11.5px] leading-snug ${
+          i === stage ? "animate-test text-ink" : "text-dim"
+        }`}>
+          <span aria-hidden="true" className={`mt-[5px] size-1.5 rounded-full ${i === stage ? "bg-accent" : "bg-line"}`} />
+          {line}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function StatusChip({ stage }) {
+  const closed = stage === TICKET_STATUS.length - 1;
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] tracking-[0.06em] uppercase ${
+      closed ? "border border-accent text-accent" : "bg-accent text-on-accent"
+    }`}>
+      {closed ? "✓ " : ""}{TICKET_STATUS[stage]}
+    </span>
   );
 }
 
@@ -153,9 +183,11 @@ export function Playbook({ number }) {
           id="playbook-panel"
           role="tabpanel"
           aria-labelledby={`stage-tab-${stage}`}
-          className="mt-5 animate-panel-in rounded-xl border border-line bg-panel p-5 sm:p-6"
+          className="mt-5 grid animate-panel-in gap-6 rounded-xl border border-line bg-panel p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_230px]"
         >
-          <p className="m-0 font-mono text-[11px] tracking-[0.06em] text-dim uppercase">
+          <div className="min-w-0">
+          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[11px] tracking-[0.06em] text-dim uppercase">
+            <span className="lg:hidden"><StatusChip stage={stage} /></span>
             INC-{pad(pick + 1)} · {incident.app} · Stage {pad(stage + 1)} of {pad(WORKFLOW.length)}
           </p>
           <h3 className="mt-1.5 mb-1 text-[24px]">{step.name}</h3>
@@ -171,6 +203,15 @@ export function Playbook({ number }) {
             <div className="mt-3"><Bullets items={step.activities} /></div>
           </details>
 
+          {/* Phones / tablets: the ticket log, folded away */}
+          <details className="group mt-3 border-t border-line pt-3 lg:hidden">
+            <summary className="cursor-pointer list-none font-mono text-xs text-dim hover:text-ink [&::-webkit-details-marker]:hidden">
+              <span aria-hidden="true" className="mr-1.5 inline-block transition-transform group-open:rotate-90">▸</span>
+              Ticket log ({stage + 1} {stage ? "entries" : "entry"})
+            </summary>
+            <div className="mt-3"><TicketLog incident={incident} stage={stage} /></div>
+          </details>
+
           <div className="mt-4 flex items-center justify-between gap-3">
             <button type="button" disabled={stage === 0} onClick={() => setStage(stage - 1)}
               className="cursor-pointer border-0 bg-transparent p-0 font-mono text-xs text-dim hover:text-ink disabled:invisible">← Previous</button>
@@ -183,6 +224,21 @@ export function Playbook({ number }) {
               <span className="font-mono text-xs text-accent">✓ Closed</span>
             )}
           </div>
+          </div>
+
+          {/* Wide screens: the ticket card beside the details */}
+          <aside aria-label="Ticket" className="hidden self-start rounded-lg border border-line bg-bg p-4 lg:block">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-ink">INC-{pad(pick + 1)}</span>
+              <StatusChip stage={stage} />
+            </div>
+            <dl className="mt-3 mb-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-[11px]">
+              <dt className="text-dim">Priority</dt><dd className="m-0 text-soft">{incident.severity}</dd>
+              <dt className="text-dim">App</dt><dd className="m-0 text-soft">{incident.app.replace(" (fictional)", "")}</dd>
+            </dl>
+            <p className="mt-0 mb-2 font-mono text-[11px] tracking-[0.06em] text-dim uppercase">Activity</p>
+            <TicketLog incident={incident} stage={stage} />
+          </aside>
         </article>
       </Reveal>
     </Section>
