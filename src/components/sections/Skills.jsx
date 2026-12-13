@@ -11,9 +11,11 @@
    "▶ Run tests" replays it: each chip ticks in one after another, then the
    summary appears. (Visitors who prefer less motion see it all at once.)
 
-   On phones each group folds (tap its title to open it), with the first
-   two open, so the section stays about one screen tall. On bigger screens
-   every group is always open.
+   On phones each group is a short card (title, pass count, one-line
+   preview of its skills) with a "Details" side rail on the right. Tapping
+   it opens a bottom sheet with all of that group's skills, so the section
+   stays short and doesn't overwhelm. On bigger screens every group shows
+   all its chips, as before.
    ===================================================================== */
 import { useEffect, useRef, useState } from "react";
 import { SKILL_GROUPS } from "../../data/content";
@@ -21,9 +23,10 @@ import { prefersReducedMotion } from "../../lib/browser";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { Section } from "../layout/Section";
 import { Reveal } from "../ui/Reveal";
+import { SideRail } from "../ui/SideRail";
+import { BottomSheet } from "../overlays/BottomSheet";
 
 const STEP_MS = 22;        // delay between chips during a run
-const OPEN_ON_PHONE = 2;   // how many groups start open on phones
 
 /* The "7/7 PASS" (or "6 IN PROGRESS") count for a group */
 function Count({ group }) {
@@ -33,56 +36,80 @@ function Count({ group }) {
     : <span className="shrink-0 text-[11px] text-pass">{n}/{n} PASS</span>;
 }
 
-/* One group: title + count, then its chips */
-function Suite({ group, index, run, offset, isPhone }) {
+/* A group's skills as chips. run/offset make them tick in during a run. */
+function Chips({ group, run = 0, offset = 0, id }) {
   const learning = group.exploring;
-  const [open, setOpen] = useState(index < OPEN_ON_PHONE);
-  const showChips = !isPhone || open;
-  const listId = `skills-${index}`;
-
-  const titleRow = (
-    <>
-      <span className="min-w-0">
-        <span className="text-[13px] font-semibold text-ink">
-          <span aria-hidden="true" className={`mr-1.5 inline-block text-dim transition-transform ${isPhone && open ? "rotate-90" : ""}`}>▸</span>
-          {group.title}
-        </span>
-        <span className="mt-0.5 block font-sans text-xs text-dim">{group.note}</span>
-      </span>
-      <Count group={group} />
-    </>
-  );
-
   return (
-    <div className={learning ? "mt-2 border-t border-dashed border-line pt-4" : "mb-4 break-inside-avoid sm:mb-5"}>
-      {isPhone ? (
-        // Phones: the title is a button that folds the chips
-        <button type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}
-          className="flex min-h-11 w-full cursor-pointer items-start justify-between gap-3 border-0 bg-transparent p-0 text-left font-mono">
-          {titleRow}
-        </button>
-      ) : (
-        <p className="m-0 flex items-start justify-between gap-3">{titleRow}</p>
-      )}
+    <ul id={id} aria-label={group.title} className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
+      {group.items.map((item, i) => (
+        <li
+          key={`${run}-${item}`}
+          style={run ? { animationDelay: `${(offset + i) * STEP_MS}ms` } : undefined}
+          className={`${run ? "animate-test" : ""} inline-flex max-w-full items-baseline gap-1.5 rounded-[4px] border px-2 py-1 font-mono text-[12.5px] leading-snug text-soft ${
+            learning ? "border-dashed border-line" : "border-line bg-panel"
+          }`}
+        >
+          <span aria-hidden="true" className={`text-[11px] ${learning ? "text-warn" : "text-pass"}`}>{learning ? "○" : "✓"}</span>
+          {item}
+          <span className="sr-only">{learning ? ": in progress" : ": pass"}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-      {showChips && (
-        <ul id={listId} aria-label={group.title} className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
-          {group.items.map((item, i) => (
-            <li
-              key={`${run}-${item}`}
-              style={run ? { animationDelay: `${(offset + i) * STEP_MS}ms` } : undefined}
-              className={`${run ? "animate-test" : ""} inline-flex max-w-full items-baseline gap-1.5 rounded-[4px] border px-2 py-1 text-[12.5px] leading-snug text-soft ${
-                learning ? "border-dashed border-line" : "border-line bg-panel"
-              }`}
-            >
-              <span aria-hidden="true" className={`text-[11px] ${learning ? "text-warn" : "text-pass"}`}>{learning ? "○" : "✓"}</span>
-              {item}
-              <span className="sr-only">{learning ? ": in progress" : ": pass"}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+/* Wide screens: one group = title + count, then all its chips */
+function Suite({ group, run, offset }) {
+  return (
+    <div className={group.exploring ? "mt-2 border-t border-dashed border-line pt-4" : "mb-4 break-inside-avoid sm:mb-5"}>
+      <p className="m-0 flex items-start justify-between gap-3">
+        <span className="min-w-0">
+          <span className="text-[13px] font-semibold text-ink">{group.title}</span>
+          <span className="mt-0.5 block font-sans text-xs text-dim">{group.note}</span>
+        </span>
+        <Count group={group} />
+      </p>
+      <Chips group={group} run={run} offset={offset} />
     </div>
+  );
+}
+
+/* Phones: one group = a short card. Title + count, the note, and a
+   one-line preview of its skills (cut off with "…"). The side rail (or
+   tapping the card) opens a bottom sheet with every skill in the group. */
+function PhoneSuite({ group, index, run }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li
+      key={run}
+      style={run ? { animationDelay: `${index * 90}ms` } : undefined}
+      className={`${run ? "animate-test" : ""} flex overflow-hidden rounded-[6px] border ${
+        group.exploring ? "border-dashed border-line" : "border-line bg-panel"
+      }`}
+    >
+      {/* Tapping the text opens the sheet too (keyboard users use the rail) */}
+      <div className="min-w-0 flex-1 cursor-pointer px-3.5 py-3" onClick={() => setOpen(true)}>
+        <p className="m-0 flex items-start justify-between gap-3">
+          <span className="text-[13px] font-semibold text-ink">{group.title}</span>
+          <Count group={group} />
+        </p>
+        <p className="m-0 mt-0.5 font-sans text-xs leading-snug text-dim">{group.note}</p>
+        {/* One line only: whatever doesn't fit ends in "…" (the sheet has them all) */}
+        <p className="m-0 mt-1.5 truncate text-[12px] text-soft">{group.items.join(" · ")}</p>
+      </div>
+      <SideRail label={`Show all ${group.title} skills`} open={open} onClick={() => setOpen(true)} />
+
+      {open && (
+        <BottomSheet
+          title={group.title}
+          subtitle={group.note}
+          meta={group.exploring ? `${group.items.length} in progress` : `${group.items.length}/${group.items.length} pass`}
+          onClose={() => setOpen(false)}
+        >
+          <Chips group={group} />
+        </BottomSheet>
+      )}
+    </li>
   );
 }
 
@@ -116,9 +143,11 @@ export function Skills({ number }) {
   useEffect(() => {
     if (!run) return;
     setRunning(true); // eslint-disable-line react-hooks/set-state-in-effect
-    const timer = setTimeout(() => setRunning(false), total * STEP_MS + 300);
+    // Phones animate whole cards (fewer steps), so the run is shorter there
+    const length = isPhone ? SKILL_GROUPS.length * 90 + 300 : total * STEP_MS + 300;
+    const timer = setTimeout(() => setRunning(false), length);
     return () => clearTimeout(timer);
-  }, [run, total]);
+  }, [run, total, isPhone]);
 
   return (
     <Section
@@ -139,17 +168,28 @@ export function Skills({ number }) {
           </button>
         </div>
         <div className="p-4 sm:px-5 sm:py-[18px]">
-          {/* Groups flow into columns like a newspaper (CSS columns), so a
-              short group sits under another instead of leaving a gap. */}
-          <div className="sm:columns-[240px] sm:gap-x-7">
-            {SKILL_GROUPS.map((group, gi) => !group.exploring && (
-              <Suite key={group.title} group={group} index={gi} run={run} offset={offsets[gi]} isPhone={isPhone} />
-            ))}
-          </div>
-          {/* "Learning now" runs full width underneath */}
-          {SKILL_GROUPS.map((group, gi) => group.exploring && (
-            <Suite key={group.title} group={group} index={gi} run={run} offset={offsets[gi]} isPhone={isPhone} />
-          ))}
+          {isPhone ? (
+            /* Phones: short cards; each opens a bottom sheet */
+            <ul className="m-0 grid list-none gap-2 p-0">
+              {SKILL_GROUPS.map((group, gi) => (
+                <PhoneSuite key={group.title} group={group} index={gi} run={run} />
+              ))}
+            </ul>
+          ) : (
+            <>
+              {/* Groups flow into columns like a newspaper (CSS columns), so a
+                  short group sits under another instead of leaving a gap. */}
+              <div className="sm:columns-[240px] sm:gap-x-7">
+                {SKILL_GROUPS.map((group, gi) => !group.exploring && (
+                  <Suite key={group.title} group={group} run={run} offset={offsets[gi]} />
+                ))}
+              </div>
+              {/* "Learning now" runs full width underneath */}
+              {SKILL_GROUPS.map((group, gi) => group.exploring && (
+                <Suite key={group.title} group={group} run={run} offset={offsets[gi]} />
+              ))}
+            </>
+          )}
         </div>
         <p aria-live="polite" className="m-0 border-t border-line px-4 py-2.5 text-[12.5px] text-dim sm:px-5">
           {running ? <span>Running {total} tests…</span> : <>

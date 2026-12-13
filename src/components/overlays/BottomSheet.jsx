@@ -1,10 +1,10 @@
 /* =====================================================================
-   JobSheet.jsx  —  PHONE "BOTTOM SHEET" FOR ONE JOB'S DETAILS
+   BottomSheet.jsx  —  PHONE "BOTTOM SHEET" FOR DETAILS
    =====================================================================
-   On phones and tablets, the Experience cards stay short. Tapping a
-   card's side rail (or its heading) opens this sheet: it slides up from
-   the bottom of the screen, like in a phone app, with that job's numbers,
-   "What I do" points and skill labels.
+   On phones and tablets, the Experience and Skills cards stay short.
+   Tapping a card's side rail (or its heading) opens this sheet: it
+   slides up from the bottom of the screen, like in a phone app, with the
+   details (a job's numbers and points, or a skill group's skills).
 
    Ways to close it: the "Close" pill, tapping the dark backdrop, the
    Escape key, or dragging the sheet down by its top handle.
@@ -14,8 +14,10 @@
    parts of the page.
 
    Props:
-     job      the job from EXPERIENCE (content.js)
-     children the details to show (passed in from Experience.jsx)
+     title    big heading (e.g. the job title or skill group)
+     subtitle smaller line under it (optional)
+     meta     small accent line under that, e.g. dates (optional)
+     children the details to show
      onClose  called once the closing animation has finished
    ===================================================================== */
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -23,7 +25,7 @@ import { createPortal } from "react-dom";
 
 const SLIDE_MS = 320; // keep in step with duration-[320ms] below
 
-export function JobSheet({ job, children, onClose }) {
+export function BottomSheet({ title, subtitle, meta, children, onClose }) {
   const closeRef = useRef(null);
   const [shown, setShown] = useState(false); // false = sheet is below the screen
   const [drag, setDrag] = useState(0);       // how far it's being dragged down (px)
@@ -78,7 +80,7 @@ export function JobSheet({ job, children, onClose }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${job.role}: details`}
+      aria-label={`${title}: details`}
       onClick={(e) => e.target === e.currentTarget && close()}
       className={`fixed inset-0 z-25 flex items-end bg-black/60 transition-opacity duration-[320ms] ${shown ? "opacity-100" : "opacity-0"}`}
     >
@@ -99,9 +101,9 @@ export function JobSheet({ job, children, onClose }) {
           <span aria-hidden="true" className="mx-auto mb-3 block h-1 w-10 rounded-full bg-line" />
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
-              <h3 className="text-[21px] leading-tight">{job.role}</h3>
-              <p className="mt-0.5 mb-0 text-[13px] text-dim">{job.company}</p>
-              {job.period && <p className="m-0 font-mono text-[11px] text-accent">{job.period}</p>}
+              <h3 className="text-[21px] leading-tight">{title}</h3>
+              {subtitle && <p className="mt-0.5 mb-0 text-[13px] text-dim">{subtitle}</p>}
+              {meta && <p className="m-0 font-mono text-[11px] text-accent">{meta}</p>}
             </div>
             <button
               ref={closeRef}
