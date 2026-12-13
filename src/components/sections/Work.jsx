@@ -4,15 +4,20 @@
    A numbered list from PROJECTS in src/data/content.js. The first
    entry is shown larger. Add a link to a project to show
    "View project ↗" instead of "Ask me about it →".
+   A project's screenshot shows as a small clickable thumbnail; clicking
+   it opens the full-size image in a drawer that slides down from the top
+   (overlays/ImageDrawer.jsx).
    ===================================================================== */
+import { useState } from "react";
 import { PROJECTS } from "../../data/content";
 import { publicFile } from "../../lib/browser";
 import { Stats } from "./Experience";
 import { Section } from "../layout/Section";
+import { ImageDrawer } from "../overlays/ImageDrawer";
 import { Reveal } from "../ui/Reveal";
 import { TextLink } from "../ui/TextLink";
 
-function ProjectEntry({ project, index }) {
+function ProjectEntry({ project, index, onOpenImage }) {
   const featured = index === 0;
   return (
     <Reveal
@@ -32,14 +37,25 @@ function ProjectEntry({ project, index }) {
         <Stats stats={project.stats} className="mb-5 max-w-[40em]" />
         <p className={`mb-4 max-w-[40em] text-soft ${featured ? "text-lg" : ""}`}>{project.description}</p>
         {project.image && (
-          <img
-            src={publicFile(project.image)}
-            alt={project.imageAlt || ""}
-            loading="lazy"
-            width="1280"
-            height="800"
-            className="mb-5 block h-auto w-full max-w-[40em] rounded-lg border border-line"
-          />
+          // Thumbnail: click to see it big
+          <button
+            type="button"
+            onClick={() => onOpenImage(project)}
+            aria-label={`Enlarge screenshot: ${project.title}`}
+            className="group/thumb relative mb-5 block w-full max-w-[22rem] cursor-zoom-in overflow-hidden rounded-lg border border-line bg-transparent p-0 transition-colors hover:border-accent"
+          >
+            <img
+              src={publicFile(project.image)}
+              alt={project.imageAlt || ""}
+              loading="lazy"
+              width="1280"
+              height="800"
+              className="block h-auto w-full transition-transform duration-300 group-hover/thumb:scale-[1.03]"
+            />
+            <span aria-hidden="true" className="absolute right-2 bottom-2 rounded-full border border-line bg-bg/90 px-2.5 py-1 font-mono text-[11px] text-ink">
+              ⤢ Enlarge
+            </span>
+          </button>
         )}
         <p className="mb-4 max-w-[40em] text-[15px] text-soft">
           <span className="mr-1.5 font-semibold text-ink">My part</span>
@@ -61,6 +77,7 @@ function ProjectEntry({ project, index }) {
 }
 
 export function Work({ number }) {
+  const [openImage, setOpenImage] = useState(null); // the project whose screenshot is enlarged
   return (
     <Section
       id="work"
@@ -69,9 +86,17 @@ export function Work({ number }) {
       note="Work projects are anonymized: no internal screens, member data or business logic. Each entry says what my part was. Numbers are approximate."
     >
       <ol className="m-0 list-none p-0">
-        {PROJECTS.map((project, i) => <ProjectEntry key={project.title} project={project} index={i} />)}
+        {PROJECTS.map((project, i) => <ProjectEntry key={project.title} project={project} index={i} onOpenImage={setOpenImage} />)}
       </ol>
       {/* To add personal projects, add entries to PROJECTS in src/data/content.js */}
+      {openImage && (
+        <ImageDrawer
+          src={publicFile(openImage.image)}
+          alt={openImage.imageAlt || ""}
+          title={openImage.title}
+          onClose={() => setOpenImage(null)}
+        />
+      )}
     </Section>
   );
 }
