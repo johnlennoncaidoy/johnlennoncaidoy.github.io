@@ -52,7 +52,7 @@ function Suite({ group, index, run, offset, isPhone }) {
   );
 
   return (
-    <div className={learning ? "col-span-full border-t border-dashed border-line pt-5" : ""}>
+    <div className={learning ? "mt-2 border-t border-dashed border-line pt-4" : "mb-4 break-inside-avoid sm:mb-5"}>
       {isPhone ? (
         // Phones: the title is a button that folds the chips
         <button type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}
@@ -64,7 +64,7 @@ function Suite({ group, index, run, offset, isPhone }) {
       )}
 
       {showChips && (
-        <ul id={listId} aria-label={group.title} className="m-0 mt-2.5 flex list-none flex-wrap gap-1.5 p-0">
+        <ul id={listId} aria-label={group.title} className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
           {group.items.map((item, i) => (
             <li
               key={`${run}-${item}`}
@@ -109,22 +109,31 @@ export function Skills({ number }) {
       number={number}
       title="Skills"
       tone="panel"
+      compact
       note="Written as a test run. Pass means I've used it at work or in my studies. In progress means I'm learning it."
     >
       <Reveal className="rounded-[4px] border border-line bg-plate font-mono">
-        <div className="flex items-center justify-between gap-3 border-b border-line px-[18px] py-1.5 text-xs text-dim">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-1.5 text-xs sm:px-5 text-dim">
           <span aria-hidden="true">$ run-tests --suite skills</span>
           <button type="button" onClick={() => setRun(run + 1)} disabled={running}
             className="min-h-9 cursor-pointer rounded-[4px] border border-line bg-transparent px-2.5 font-mono text-xs text-ink transition-colors hover:border-accent disabled:cursor-default disabled:opacity-50">
             {running ? "Running…" : "▶ Run tests"}
           </button>
         </div>
-        <div className="grid gap-x-8 gap-y-4 p-[18px] sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-y-7 sm:p-[22px]">
-          {SKILL_GROUPS.map((group, gi) => (
+        <div className="p-4 sm:px-5 sm:py-[18px]">
+          {/* Groups flow into columns like a newspaper (CSS columns), so a
+              short group sits under another instead of leaving a gap. */}
+          <div className="sm:columns-[240px] sm:gap-x-7">
+            {SKILL_GROUPS.map((group, gi) => !group.exploring && (
+              <Suite key={group.title} group={group} index={gi} run={run} offset={offsets[gi]} isPhone={isPhone} />
+            ))}
+          </div>
+          {/* "Learning now" runs full width underneath */}
+          {SKILL_GROUPS.map((group, gi) => group.exploring && (
             <Suite key={group.title} group={group} index={gi} run={run} offset={offsets[gi]} isPhone={isPhone} />
           ))}
         </div>
-        <p aria-live="polite" className="m-0 border-t border-line px-[22px] py-3 text-[12.5px] text-dim">
+        <p aria-live="polite" className="m-0 border-t border-line px-4 py-2.5 text-[12.5px] text-dim sm:px-5">
           {running ? <span>Running {total} tests…</span> : <>
           <span className="text-pass">Tests: {passed} passed</span>, <span className="text-warn">{inProgress} in progress</span>, {passed + inProgress} total
           </>}
