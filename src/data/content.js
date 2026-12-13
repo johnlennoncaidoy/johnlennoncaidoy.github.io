@@ -350,8 +350,8 @@ export const EXPERIENCE = [
    WORKFLOW: the stages of a production issue, from report to closure.
              Each stage: name, short summary, and the activities in it.
    INCIDENTS: SIMULATED examples (not real incidents, systems or people).
-             They show how I work, using made-up details only.
-             tabs: the parts shown for each incident, in order.
+             They show how I work, using made-up details only. Each one
+             is told stage by stage, following WORKFLOW.
    Keep these generic: no real system names, member data or business rules.
    --------------------------------------------------------------------- */
 export const WORKFLOW = [
@@ -411,35 +411,43 @@ export const WORKFLOW = [
   },
 ];
 
-export const INCIDENT_TABS = ["Description", "Impact", "Investigation", "Validation", "Resolution"];
-
+/* Each incident walks through the six WORKFLOW stages, in the same order:
+   stages[0] = Issue reported, [1] = Initial assessment, [2] = Investigation,
+   [3] = Validation, [4] = Resolution, [5] = Closure.
+   An entry can be one sentence (text) or a list of short lines. */
 export const INCIDENTS = [
   {
     id: "login",
     title: "Members can't log in to the portal",
     severity: "High",
     app: "Member portal (fictional)",
-    Description:
+    stages: [
       "Right after a release, several members report \"invalid credentials\" on the member portal, even with the correct password. The mobile app still works.",
-    Impact: [
-      "Members can't view their benefits or send requests online",
-      "Calls and tickets to support go up quickly",
-      "Several departments report the same issue at the same time",
-    ],
-    Investigation: [
-      "Reproduced it with a test account on two browsers: web fails, mobile app works",
-      "Datadog RUM showed login errors starting right after the release time",
-      "Shared the timeline and failing requests with developers, who traced it to a configuration change in the release",
-    ],
-    Validation: [
-      "Tested the fix in the test environment: login, logout and password reset",
-      "Regression-tested pages that need a signed-in member",
-      "Confirmed with two departments using their test accounts",
-    ],
-    Resolution: [
-      "Fix released the same day and monitored on the dashboards afterwards",
-      "Affected departments informed, tickets updated and closed",
-      "Added a login check to the post-release test list",
+      [
+        "Reproduced it with a test account: web login fails, mobile app works",
+        "Members can't view benefits or send requests online, and calls to support go up",
+        "Several departments affected at once, so it's set to high priority and escalated",
+      ],
+      [
+        "Datadog RUM showed login errors starting right after the release time",
+        "Tried two browsers and cleared sessions to rule out the user's side",
+        "Shared the timeline and failing requests with developers, who traced it to a configuration change in the release",
+      ],
+      [
+        "Tested the fix in the test environment: login, logout and password reset",
+        "Regression-tested pages that need a signed-in member",
+        "Confirmed with two departments using their test accounts",
+      ],
+      [
+        "Fix released the same day",
+        "Watched the dashboards afterwards: login errors back to normal",
+        "Updated the affected departments",
+      ],
+      [
+        "Tickets closed after the departments confirmed",
+        "Cause and fix documented for the team",
+        "Added a login check to the post-release test list",
+      ],
     ],
   },
   {
@@ -447,24 +455,30 @@ export const INCIDENTS = [
     title: "A member's details look wrong",
     severity: "Medium",
     app: "Member portal (fictional)",
-    Description:
+    stages: [
       "A member sees a misspelled name and an old address in the portal, while the details in the core system are correct.",
-    Impact: [
-      "The member loses trust and may print a document with wrong details",
-      "Other records updated around the same time may be affected too",
-    ],
-    Investigation: [
-      "Compared the portal record with the core system (read-only)",
-      "Found the portal still showed the version from before a recent update",
-      "Checked other records updated the same day: a handful had the same delay",
-    ],
-    Validation: [
-      "Developers re-ran the update for the affected records in the test environment first",
-      "Checked each affected record against the core system",
-    ],
-    Resolution: [
-      "Records refreshed in production and confirmed with the member's department",
-      "Raised an enhancement request for an alert when updates don't come through",
+      [
+        "Confirmed the mismatch by comparing the portal with the core system (read-only)",
+        "One member reported it, but records updated the same day might be affected too",
+        "Medium priority: no service blocked, but wrong details erode trust",
+      ],
+      [
+        "Found the portal still showed the version from before a recent update",
+        "Checked other records updated the same day: a handful had the same delay",
+        "Shared the list with developers to find why the update didn't come through",
+      ],
+      [
+        "Developers re-ran the update for the affected records in the test environment first",
+        "Checked each affected record against the core system",
+      ],
+      [
+        "Records refreshed in production",
+        "Confirmed the corrected details with the member's department",
+      ],
+      [
+        "Ticket closed and documented",
+        "Raised an enhancement request for an alert when updates don't come through",
+      ],
     ],
   },
   {
@@ -472,23 +486,28 @@ export const INCIDENTS = [
     title: "A newly enrolled dependent has no coverage",
     severity: "High",
     app: "HR portal (fictional)",
-    Description:
+    stages: [
       "An employee enrolled their newborn through the HR portal, but the dependent doesn't show up as covered in the mobile app.",
-    Impact: [
-      "The family can't use the dependent's coverage until it's fixed",
-      "Time-sensitive: dependent enrollment has a one-business-day turnaround",
-    ],
-    Investigation: [
-      "Traced the request: submitted correctly, but stuck waiting for an approval step",
-      "Found the approver didn't get a notification for this request type",
-    ],
-    Validation: [
-      "Request approved and checked in the mobile app with a test view",
-      "Tested the notification for the same request type in the test environment",
-    ],
-    Resolution: [
-      "Coverage visible within the turnaround time; employee updated",
-      "Notification fix scheduled, plus a status label so employees can see pending steps",
+      [
+        "The family can't use the dependent's coverage until it's fixed",
+        "Time-sensitive: dependent enrollment has a one-business-day turnaround, so it's high priority",
+      ],
+      [
+        "Traced the request: submitted correctly, but stuck waiting for an approval step",
+        "Found the approver didn't get a notification for this request type",
+      ],
+      [
+        "Once approved, checked that coverage shows in the mobile app",
+        "Tested the notification for this request type in the test environment",
+      ],
+      [
+        "Coverage visible within the turnaround time",
+        "Employee updated that the dependent is now covered",
+      ],
+      [
+        "Ticket closed and documented",
+        "Notification fix scheduled, plus a status label so employees can see pending steps",
+      ],
     ],
   },
 ];
