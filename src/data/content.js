@@ -87,6 +87,23 @@ export const WELCOME = {
    3. QUICK FACTS  —  the row of small boxes for recruiters
    countTo: optional. If set, that number animates (counts up) on load.
    --------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------
+   1d. 60-SECOND SUMMARY  —  the compact card behind the hero button
+   One screen for busy recruiters. Keep every line true and short.
+   --------------------------------------------------------------------- */
+export const QUICK_VIEW = {
+  title: "Lennon in 60 seconds",
+  lead: "Production Support and Quality Analyst with three years of Java development behind me, working toward AI engineering.",
+  rows: [
+    { label: "Now",       value: "Production Support & Quality Analyst, iCare (since March 2026). Support four applications; raised 800+ tickets through testing and go-live." },
+    { label: "Before",    value: "Application Systems Engineer, Fujitsu (2022 – 2025). Java, Spring Boot and PL/SQL on an enterprise system." },
+    { label: "Strengths", value: "QA and testing (SIT, UAT, regression), production support, business analysis, process improvement" },
+    { label: "Tools",     value: "Datadog, GitLab, Oracle SQL Developer, ticketing systems, AI-assisted development" },
+    { label: "Next",      value: "AI engineering: learning machine learning and generative AI" },
+    { label: "Based in",  value: "Manila, Philippines" },
+  ],
+};
+
 export const QUICK_FACTS = [
   { label: "Current role",     value: "Support & QA Analyst, iCare" },
   { label: "Java development", value: "3 years at Fujitsu", countTo: 3 },
@@ -231,23 +248,20 @@ export const FOCUS = {
 
 /* ---------------------------------------------------------------------
    6. SKILLS  —  grouped, with no levels or percentages on purpose
+   Each group is shown as a box of small "chips" with one PASS count.
    exploring: true  = shown with dashed chips, meaning "learning, not yet professional".
    --------------------------------------------------------------------- */
 export const SKILL_GROUPS = [
-  { title: "Languages",            note: "Programming languages",  items: ["Java", "PL/SQL", "JavaScript", "C++", "PHP"] },
-  { title: "Backend and build",    note: "Java ecosystem",          items: ["Spring Boot", "Spring MVC", "Maven"] },
-  { title: "Frontend",             note: "Frameworks and styling",  items: ["HTML", "CSS", "Tailwind CSS", "Laravel"] },
-  { title: "Software engineering", note: "How I build and maintain",
-    items: ["OOP", "MVC", "Reusable components", "Application maintenance", "System enhancements", "Technical documentation"] },
+  { title: "Development",          note: "Fujitsu and my studies",
+    items: ["Java", "PL/SQL", "Spring Boot", "Spring MVC", "Maven", "JavaScript", "HTML", "CSS", "Tailwind CSS", "PHP", "Laravel", "C++", "OOP", "MVC", "Reusable components"] },
   { title: "Quality assurance",    note: "Testing at iCare",
     items: ["System integration testing (SIT)", "UAT", "Functional testing", "Regression testing", "Power testing", "Defect reporting", "Fix verification"] },
   { title: "Production support",   note: "Live systems",
-    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Multi-department support", "Client-facing issue resolution", "Application monitoring", "Incident investigation"] },
+    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Incident investigation", "Application monitoring", "Multi-department support", "Client-facing issue resolution", "Application maintenance", "System enhancements"] },
   { title: "Business analysis",    note: "Requirements and workflows",
-    items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication"] },
-  { title: "Tools",                note: "Daily workflow",
-    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "VS Code", "Eclipse", "Oracle SQL Developer", "Datadog (dashboards, RUM, Bits AI)", "AI-assisted development (Claude Code)"] },
-  { title: "Data",                 note: "From my data roles",      items: ["Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
+    items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication", "Technical documentation"] },
+  { title: "Tools and data",       note: "Daily workflow",
+    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "Datadog (dashboards, RUM, Bits AI)", "Oracle SQL Developer", "VS Code", "Eclipse", "AI-assisted development (Claude Code)", "Microsoft Excel", "Statistical data analysis", "Data interpretation"] },
   { title: "Learning now", exploring: true,
     note: "Where I'm heading. Learning, not yet professional experience",
     items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation", "Continuous testing", "React"] },
@@ -292,7 +306,7 @@ export const EXPERIENCE = [
       { title: "Cross-functional coordination", text: "Work with users, departments and technical teams to clarify issues and requirements and keep everyone updated." },
       { title: "MAP production support lead", text: "Recently took the lead on production support for the Member Portal Association (MAP) app." },
     ],
-    focus: [],
+    focus: ["Production support", "Ticket management", "SIT", "UAT", "Quality assurance", "Datadog monitoring", "Business analysis"],
     todo: "",
   },
   {
@@ -341,6 +355,202 @@ export const EXPERIENCE = [
       { title: "Accuracy checks", text: "Checked entries against source documents to catch errors." },
     ],
     todo: "",
+  },
+];
+
+
+/* ---------------------------------------------------------------------
+   7b. PLAYBOOK  —  "How I handle issues" (interactive section)
+   WORKFLOW: the stages of a production issue, from report to closure.
+             Each stage: name, short summary, and the activities in it.
+   INCIDENTS: SIMULATED examples (not real incidents, systems or people).
+             They show how I work, using made-up details only. Each one
+             is told stage by stage, following WORKFLOW.
+   Keep these generic: no real system names, member data or business rules.
+   --------------------------------------------------------------------- */
+export const WORKFLOW = [
+  {
+    name: "Issue reported",
+    summary: "A user or department reports a problem and a ticket is created.",
+    activities: [
+      "Create the ticket with clear steps, screenshots, time and who is affected",
+      "Acknowledge the reporter so they know it's being handled",
+      "Check for duplicate or related tickets",
+    ],
+  },
+  {
+    name: "Initial assessment",
+    summary: "Confirm the issue is real and decide how urgent it is.",
+    activities: [
+      "Reproduce the issue with a test account or the reporter's steps",
+      "Check how many users and which apps are affected",
+      "Set priority by impact, and escalate right away if it's critical",
+    ],
+  },
+  {
+    name: "Investigation",
+    summary: "Find where and why it happens, together with the technical team.",
+    activities: [
+      "Check monitoring in Datadog: dashboards, errors and real-user sessions (RUM)",
+      "Narrow it down to a screen, a step or a recent change",
+      "Share findings with developers and agree on a fix",
+    ],
+  },
+  {
+    name: "Validation",
+    summary: "Test the fix before it reaches users.",
+    activities: [
+      "Verify the fix in the test environment with the original steps",
+      "Run regression tests on related features so nothing else breaks",
+      "Confirm the expected result with the business owner when needed",
+    ],
+  },
+  {
+    name: "Resolution",
+    summary: "The fix goes live and is watched closely.",
+    activities: [
+      "Coordinate the release timing with the technical team",
+      "Monitor the app after release for new errors",
+      "Update the affected users and departments",
+    ],
+  },
+  {
+    name: "Closure",
+    summary: "Close the loop and prevent it from happening again.",
+    activities: [
+      "Confirm with the reporter that it works, then close the ticket",
+      "Document the cause and the fix for the team",
+      "Raise an enhancement request if a process or screen invites the same error",
+    ],
+  },
+];
+
+/* Each incident walks through the six WORKFLOW stages, in the same order:
+   stages[0] = Issue reported, [1] = Initial assessment, [2] = Investigation,
+   [3] = Validation, [4] = Resolution, [5] = Closure.
+   An entry can be one sentence (text) or a list of short lines.
+   log: the ticket's activity log, one short line per stage (made-up times).
+   TICKET_STATUS: the ticket's status at each stage. */
+export const TICKET_STATUS = ["New", "Triaged", "Investigating", "Testing", "Resolved", "Closed"];
+
+export const INCIDENTS = [
+  {
+    id: "login",
+    title: "Members can't log in to the portal",
+    severity: "High",
+    app: "Member portal (fictional)",
+    log: [
+      "09:05 · Opened from 3 department reports",
+      "09:20 · Reproduced, set to High, escalated",
+      "10:10 · Login errors traced to release config",
+      "13:30 · Fix verified in test, regression passed",
+      "15:00 · Fix released, dashboards normal",
+      "Next day · Closed after confirmation",
+    ],
+    stages: [
+      "Right after a release, several members report \"invalid credentials\" on the member portal, even with the correct password. The mobile app still works.",
+      [
+        "Reproduced it with a test account: web login fails, mobile app works",
+        "Members can't view benefits or send requests online, and calls to support go up",
+        "Several departments affected at once, so it's set to high priority and escalated",
+      ],
+      [
+        "Datadog RUM showed login errors starting right after the release time",
+        "Tried two browsers and cleared sessions to rule out the user's side",
+        "Shared the timeline and failing requests with developers, who traced it to a configuration change in the release",
+      ],
+      [
+        "Tested the fix in the test environment: login, logout and password reset",
+        "Regression-tested pages that need a signed-in member",
+        "Confirmed with two departments using their test accounts",
+      ],
+      [
+        "Fix released the same day",
+        "Watched the dashboards afterwards: login errors back to normal",
+        "Updated the affected departments",
+      ],
+      [
+        "Tickets closed after the departments confirmed",
+        "Cause and fix documented for the team",
+        "Added a login check to the post-release test list",
+      ],
+    ],
+  },
+  {
+    id: "member-info",
+    title: "A member's details look wrong",
+    severity: "Medium",
+    app: "Member portal (fictional)",
+    log: [
+      "10:40 · Opened from a member's report",
+      "11:00 · Mismatch confirmed, set to Medium",
+      "13:15 · Delayed update found, 5 records affected",
+      "Next day · Records re-checked in test",
+      "Next day · Records refreshed in production",
+      "Day 3 · Closed, enhancement request raised",
+    ],
+    stages: [
+      "A member sees a misspelled name and an old address in the portal, while the details in the core system are correct.",
+      [
+        "Confirmed the mismatch by comparing the portal with the core system (read-only)",
+        "One member reported it, but records updated the same day might be affected too",
+        "Medium priority: no service blocked, but wrong details erode trust",
+      ],
+      [
+        "Found the portal still showed the version from before a recent update",
+        "Checked other records updated the same day: a handful had the same delay",
+        "Shared the list with developers to find why the update didn't come through",
+      ],
+      [
+        "Developers re-ran the update for the affected records in the test environment first",
+        "Checked each affected record against the core system",
+      ],
+      [
+        "Records refreshed in production",
+        "Confirmed the corrected details with the member's department",
+      ],
+      [
+        "Ticket closed and documented",
+        "Raised an enhancement request for an alert when updates don't come through",
+      ],
+    ],
+  },
+  {
+    id: "dependent",
+    title: "A newly enrolled dependent has no coverage",
+    severity: "High",
+    app: "HR portal (fictional)",
+    log: [
+      "08:50 · Opened from an employee's report",
+      "09:00 · Set to High (1-day turnaround)",
+      "09:40 · Request stuck at an approval step",
+      "11:30 · Coverage checked in the mobile app",
+      "11:45 · Coverage active, employee updated",
+      "Same day · Closed, notification fix scheduled",
+    ],
+    stages: [
+      "An employee enrolled their newborn through the HR portal, but the dependent doesn't show up as covered in the mobile app.",
+      [
+        "The family can't use the dependent's coverage until it's fixed",
+        "Time-sensitive: dependent enrollment has a one-business-day turnaround, so it's high priority",
+      ],
+      [
+        "Traced the request: submitted correctly, but stuck waiting for an approval step",
+        "Found the approver didn't get a notification for this request type",
+      ],
+      [
+        "Once approved, checked that coverage shows in the mobile app",
+        "Tested the notification for this request type in the test environment",
+      ],
+      [
+        "Coverage visible within the turnaround time",
+        "Employee updated that the dependent is now covered",
+      ],
+      [
+        "Ticket closed and documented",
+        "Notification fix scheduled, plus a status label so employees can see pending steps",
+      ],
+    ],
   },
 ];
 

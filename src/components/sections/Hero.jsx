@@ -12,6 +12,8 @@ import { RoleCycler } from "../ui/RoleCycler";
 import { Reveal } from "../ui/Reveal";
 import { TextLink } from "../ui/TextLink";
 import { Terminal } from "../fun/Terminal";
+import { QuickView } from "../overlays/QuickView";
+import { useCallback, useState } from "react";
 
 /* Your photo, with a solid accent block offset behind it.
    On phones it sits below the intro, so your name is read first. */
@@ -66,6 +68,8 @@ function QuickFact({ fact }) {
 }
 
 export function Hero({ welcomeOpen }) {
+  const [quickOpen, setQuickOpen] = useState(false); // the "60-second summary" window
+  const closeQuick = useCallback(() => setQuickOpen(false), []);
   return (
     <header id="top" className="relative page-x pt-[clamp(48px,7vw,96px)] pb-[clamp(64px,9vw,120px)]">
       <div className="mx-auto max-w-[1200px]">
@@ -99,6 +103,11 @@ export function Hero({ welcomeOpen }) {
               {PROFILE.cvFile && (
                 <TextLink href={publicFile(PROFILE.cvFile)} download arrow="↓">Download CV</TextLink>
               )}
+              {/* Opens a compact one-screen summary (QuickView.jsx) */}
+              <button type="button" onClick={() => setQuickOpen(true)} aria-haspopup="dialog"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono text-[13px] text-dim transition-colors hover:text-ink">
+                <span aria-hidden="true" className="text-accent">⏱</span> 60-second summary
+              </button>
             </div>
           </div>
           <Portrait />
@@ -109,6 +118,7 @@ export function Hero({ welcomeOpen }) {
         </Reveal>
 
         <Terminal paused={welcomeOpen} />
+        {quickOpen && <QuickView onClose={closeQuick} />}
       </div>
     </header>
   );

@@ -26,6 +26,7 @@ const NAV_ITEMS = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
+  { id: "playbook", label: "Playbook" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -172,14 +173,16 @@ export function SideNav({ onOpenSettings }) {
           </div>
         </div>
 
-        <ul className="relative m-0 flex list-none gap-1 p-0 md:flex-col">
+        <ul className="relative m-0 flex list-none gap-1 p-0 [--step:48px] max-[380px]:gap-0 max-[380px]:[--step:40px] md:flex-col">
           {/* Sliding marker behind the active item: 48px per item
               (44px item + 4px gap), down on desktop and sideways on phones.
+              Very narrow phones (380px or less) use 40px items with no gap
+              (--step), so all six sections fit in the bar.
               On desktop it is as wide as the rail, so it stretches too. */}
           <span
             aria-hidden="true"
             style={{ "--i": Math.max(index, 0) }}
-            className={`absolute top-0 left-0 h-11 w-11 rounded-full bg-accent transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] max-md:translate-x-[calc(var(--i)*48px)] md:w-full md:translate-y-[calc(var(--i)*48px)] ${
+            className={`absolute top-0 left-0 h-11 w-11 rounded-full bg-accent transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] max-[380px]:size-10 max-md:translate-x-[calc(var(--i)*var(--step))] md:w-full md:translate-y-[calc(var(--i)*48px)] ${
               index < 0 ? "scale-50 opacity-0" : "opacity-100"
             }`}
           />
@@ -193,13 +196,13 @@ export function SideNav({ onOpenSettings }) {
                   onClick={(e) => goTo(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
                   aria-label={item.label}
-                  className={`relative flex h-11 min-w-11 items-center justify-end overflow-hidden rounded-full no-underline transition-colors duration-300 md:flex-row ${
+                  className={`relative flex h-11 min-w-11 items-center max-[380px]:h-10 max-[380px]:min-w-10 justify-end overflow-hidden rounded-full no-underline transition-colors duration-300 md:flex-row ${
                     isActive ? "text-on-accent" : "text-dim hover:bg-line/60 hover:text-ink"
                   }`}
                 >
                   <span className="max-md:hidden"><RailLabel delay={60 + i * 40}>{item.label}</RailLabel></span>
                   {/* Key changes when this item becomes active, so the spin replays */}
-                  <span className="grid size-11 shrink-0 place-items-center">
+                  <span className="grid size-11 shrink-0 place-items-center max-[380px]:size-10">
                     <span key={isActive ? `on-${active}` : "off"} className={isActive ? "animate-spin-in" : ""}>
                       <Icon className="size-[19px]" />
                     </span>
@@ -222,7 +225,7 @@ export function SideNav({ onOpenSettings }) {
           aria-expanded={menuOpen}
           aria-controls="nav-panel"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-ink md:hidden"
+          className="grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-ink max-[380px]:size-10 md:hidden"
         >
           {menuOpen ? <NavIcons.close className="size-[20px]" /> : <NavIcons.menu className="size-[20px]" />}
         </button>

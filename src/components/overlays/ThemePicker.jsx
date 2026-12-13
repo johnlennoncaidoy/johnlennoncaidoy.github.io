@@ -5,7 +5,9 @@
    drawing of the page in that theme: its colours, texture, heading font
    and highlight style ("I find the bug").
    - Click / tap a card to switch (with the ripple animation from that card).
-     The chosen card gets a ring and a "✓ Selected" label.
+     The chosen card gets a ring and a round ✓ badge. Every card uses the
+     same 1px border + 2px ring and the same label row height, so long names
+     (like "Graphite and coral") look the same as short ones.
    - Arrow keys move between themes (it's a radio group).
    ===================================================================== */
 import { useRef } from "react";
@@ -21,7 +23,7 @@ function ThemeCard({ theme, selected, onSelect }) {
       tabIndex={selected ? 0 : -1}
       data-id={theme.id}
       onClick={(e) => onSelect(theme.id, e.currentTarget)}
-      className={`group block w-full cursor-pointer overflow-hidden rounded-md border bg-panel p-0 text-left text-sm font-medium text-ink transition duration-200 hover:-translate-y-0.5 ${
+      className={`group block w-full cursor-pointer overflow-hidden rounded-md border bg-panel p-0 text-left text-sm font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5 ${
         selected ? "border-accent ring-2 ring-accent" : "border-line hover:border-dim"
       }`}
     >
@@ -44,14 +46,17 @@ function ThemeCard({ theme, selected, onSelect }) {
           <i className="h-3 flex-1 rounded-[2px] border border-line bg-panel" />
         </span>
       </span>
-      <span className="flex justify-between gap-2 border-t border-line px-3 py-2">
-        <span>{theme.name}</span>
+      {/* Label row: same height on every card (room for a name on 2 lines on
+          small phones), and centred so the badge never stretches */}
+      <span className="flex min-h-12 items-center justify-between gap-2 border-t border-line px-3 py-1.5">
+        <span className="min-w-0 leading-tight">{theme.name}</span>
         {selected ? (
-          <em className="shrink-0 rounded-full bg-accent px-2 py-px text-xs font-semibold whitespace-nowrap text-on-accent not-italic">
-            ✓<span className="max-sm:sr-only"> Selected</span>
+          <em className="grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[11px] leading-none font-bold text-on-accent not-italic">
+            <span aria-hidden="true">✓</span>
+            <span className="sr-only">Selected</span>
           </em>
         ) : (
-          <em className="text-xs text-dim not-italic">{theme.id === DEFAULT_THEME_ID ? "Default" : ""}</em>
+          <em className="shrink-0 text-xs text-dim not-italic">{theme.id === DEFAULT_THEME_ID ? "Default" : ""}</em>
         )}
       </span>
     </button>

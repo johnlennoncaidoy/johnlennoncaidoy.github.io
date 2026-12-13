@@ -10,7 +10,8 @@
      previous / next arrows. Click a job, a dot or an arrow to go there.
 
    Phones and tablets:
-     Each job is a full card in the timeline, always fully visible.
+     Each job is a card in the timeline. Tap "Show responsibilities" to
+     open its details (all start closed, to keep the page short).
      A row of numbered chips above shows how many roles there are;
      tapping one scrolls to that card.
 
@@ -22,6 +23,7 @@ import { useScrollProgress } from "../../hooks/useScrollProgress";
 import { Section } from "../layout/Section";
 import { Placeholder, ValueOr } from "../ui/Placeholder";
 import { Reveal } from "../ui/Reveal";
+import { CountUp } from "../ui/CountUp";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -55,6 +57,15 @@ function Focus({ job }) {
   );
 }
 
+/* A stat like "800+", "~180" or "≤1 day": the number part counts up once
+   when it scrolls into view; the symbols and words around it stay put. */
+function StatValue({ value }) {
+  const match = String(value).match(/^(\D*)(\d+)(.*)$/);
+  if (!match) return value;
+  const [, before, number, after] = match;
+  return <>{before}<CountUp to={Number(number)} />{after}</>;
+}
+
 /* Big numbers for a job (stats in content.js). Shown at the top. */
 export function Stats({ stats, className = "" }) {
   if (!stats?.length) return null;
@@ -63,7 +74,7 @@ export function Stats({ stats, className = "" }) {
       {stats.map((stat) => (
         <div key={stat.label} className="flex items-baseline gap-3 bg-panel px-3 py-2.5 sm:block sm:py-3">
           <dt className="sr-only">{stat.label}</dt>
-          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent-2">{stat.value}</dd>
+          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
           <dd className="m-0 text-xs leading-snug text-dim sm:mt-1.5" aria-hidden="true">{stat.label}</dd>
         </div>
       ))}
@@ -97,6 +108,45 @@ function JobDetails({ job, big = false }) {
       <Stats stats={job.stats} className="mt-5" />
       <Highlights job={job} />
       <Focus job={job} />
+    </>
+  );
+}
+
+/* Phones / tablets: a job card that opens and closes.
+   The role, company and dates always show; "Show responsibilities" reveals
+   the numbers, highlights and focus labels. All start closed. */
+function PhoneJob({ job, index }) {
+  const [open, setOpen] = useState(false);
+  const detailsId = `job-details-${index}`;
+  const hasMore = job.stats?.length || job.highlights?.length || job.focus?.length;
+  return (
+    <>
+      <Meta job={job} />
+      <h3 className={job.current ? "text-[clamp(26px,3vw,32px)]" : "text-[26px]"}>{job.role}</h3>
+      <p className="mt-1 mb-0 font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
+      {job.note && <p className="mt-1 mb-0 text-sm text-dim italic">{job.note}</p>}
+      {hasMore ? (
+        <>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={detailsId}
+            onClick={() => setOpen(!open)}
+            className="mt-3 inline-flex min-h-10 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 font-mono text-xs text-accent"
+          >
+            {open ? "Hide responsibilities" : "Show responsibilities"}
+            <span aria-hidden="true" className={`inline-block transition-transform duration-300 ${open ? "rotate-180" : ""}`}>▾</span>
+          </button>
+          {/* The grid-rows trick animates the height smoothly from 0 to auto */}
+          <div id={detailsId} className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+            <div className="min-h-0 overflow-hidden" inert={!open}>
+              <Stats stats={job.stats} className="mt-3" />
+              <Highlights job={job} />
+              <Focus job={job} />
+            </div>
+          </div>
+        </>
+      ) : null}
     </>
   );
 }
@@ -161,28 +211,43 @@ export function Experience({ number }) {
   const [reached, setReached] = useState(-1);    // furthest job the line has reached
   const itemRefs = useRef([]);
 
-  // As each job crosses the middle of the screen, select it and mark it reached
+  // While you scroll, the job whose entry has reached the middle of the
+  // screen is selected (and marked "reached" on the line).
+  // We measure on every scroll (once per frame) instead of waiting for an
+  // entry to cross a thin line in the middle: a fast scroll could jump
+  // right over that line and skip a job (the old bug: 02 and 03 only
+  // showed after a click).
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const i = Number(entry.target.dataset.index);
-          setSelected(i);
-          setReached((r) => Math.max(r, i));
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    itemRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const middle = window.innerHeight * 0.5;
+      let current = -1;
+      itemRefs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= middle) current = i;
+      });
+      if (current < 0) return; // the timeline hasn't reached the middle yet
+      setSelected((old) => (old === current ? old : current));
+      setReached((r) => Math.max(r, current));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const job = EXPERIENCE[selected];
   const total = EXPERIENCE.length;
 
   // Go to job i: scroll its timeline entry to the middle of the screen.
-  // The observer above then selects it, so the panel, the line and the
+  // The scroll check above then selects it, so the panel, the line and the
   // markers all stay in step with the page (no jumping back on scroll).
   const goToJob = (i) => {
     setSelected(i);
@@ -229,7 +294,7 @@ export function Experience({ number }) {
 
               {/* Phones / tablets: the full card, always readable */}
               <Reveal className={`lg:hidden ${item.current ? "rounded-lg border border-accent/50 bg-panel p-5 sm:p-6" : ""}`}>
-                <JobDetails job={item} />
+                <PhoneJob job={item} index={i} />
               </Reveal>
 
               {/* Wide screens: a compact entry. Click to show its details. */}

@@ -45,7 +45,7 @@ export function Focus() {
         </span>
         <div className="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <p className="m-0 font-display text-[clamp(32px,3.4vw,42px)] leading-none whitespace-nowrap">
+            <p className="m-0 font-display text-[clamp(32px,3.4vw,42px)] leading-none text-balance">
               {goal.title}<span className="text-accent">.</span>
             </p>
             <p className="m-0 mt-3 max-w-[30em] text-soft">{goal.text}</p>

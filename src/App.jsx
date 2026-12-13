@@ -27,6 +27,7 @@ import { Work } from "./components/sections/Work";
 import { About } from "./components/sections/About";
 import { Skills } from "./components/sections/Skills";
 import { Experience } from "./components/sections/Experience";
+import { Playbook } from "./components/sections/Playbook";
 import { Contact } from "./components/sections/Contact";
 import { Welcome } from "./components/overlays/Welcome";
 import { Settings } from "./components/overlays/Settings";
@@ -55,7 +56,7 @@ export default function App() {
     function onKey(e) {
       if (e.key !== "t" && e.key !== "T") return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      if (windowOpenRef.current) return;
+      if (windowOpenRef.current || document.body.classList.contains("no-scroll")) return; // a window is open
       if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
       const index = THEMES.findIndex((t) => t.id === themeRef.current);
       switchTheme(THEMES[(index + 1) % THEMES.length].id, null, "wipe");
@@ -112,7 +113,8 @@ export default function App() {
         <About number="02" />
         <Skills number="03" />
         <Experience number="04" />
-        <Contact number="05" />
+        <Playbook number="05" />
+        <Contact number="06" />
       </main>
 
       <Footer />
