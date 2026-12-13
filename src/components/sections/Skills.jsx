@@ -1,45 +1,91 @@
 /* =====================================================================
    Skills.jsx  —  SKILLS, WRITTEN AS A TEST RUN
    =====================================================================
-   Each group in SKILL_GROUPS is a test suite. Used at work = PASS.
-   Groups marked exploring = IN PROGRESS (learning, not yet professional).
-   The summary line at the bottom is counted automatically.
-   "▶ Run tests" replays the run: each line ticks in one after another,
+   Each group in SKILL_GROUPS is a test suite, shown as a box of small
+   "chips" (one chip per skill) with ONE pass count for the whole group.
+   Used at work = PASS (✓, solid chip).
+   Groups marked exploring = IN PROGRESS (○, dashed chip: learning, not yet
+   professional). The summary line at the bottom is counted automatically.
+
+   "▶ Run tests" replays the run: each chip ticks in one after another,
    then the summary appears. (Visitors who prefer less motion see it at once.)
+
+   On phones each group folds (tap its title to open it), with the first
+   two open, so the section stays about one screen tall. On bigger screens
+   every group is always open.
    ===================================================================== */
 import { useEffect, useState } from "react";
 import { SKILL_GROUPS } from "../../data/content";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { Section } from "../layout/Section";
 import { Reveal } from "../ui/Reveal";
 
-const STEP_MS = 22; // delay between lines during a run
+const STEP_MS = 22;        // delay between chips during a run
+const OPEN_ON_PHONE = 2;   // how many groups start open on phones
 
-function Suite({ group, run, offset }) {
-  const wide = group.exploring;
+/* The "7/7 PASS" (or "6 IN PROGRESS") count for a group */
+function Count({ group }) {
+  const n = group.items.length;
+  return group.exploring
+    ? <span className="shrink-0 text-[11px] text-warn">{n} IN PROGRESS</span>
+    : <span className="shrink-0 text-[11px] text-pass">{n}/{n} PASS</span>;
+}
+
+/* One group: title + count, then its chips */
+function Suite({ group, index, run, offset, isPhone }) {
+  const learning = group.exploring;
+  const [open, setOpen] = useState(index < OPEN_ON_PHONE);
+  const showChips = !isPhone || open;
+  const listId = `skills-${index}`;
+
+  const titleRow = (
+    <>
+      <span className="min-w-0">
+        <span className="text-[13px] font-semibold text-ink">
+          <span aria-hidden="true" className={`mr-1.5 inline-block text-dim transition-transform ${isPhone && open ? "rotate-90" : ""}`}>▸</span>
+          {group.title}
+        </span>
+        <span className="mt-0.5 block font-sans text-xs text-dim">{group.note}</span>
+      </span>
+      <Count group={group} />
+    </>
+  );
+
   return (
-    <div className={wide ? "col-span-full border-t border-dashed border-line pt-5" : ""}>
-      <p className="mb-2.5 text-[13px] font-semibold text-ink">
-        ▸ {group.title}
-        <span className="mt-0.5 block font-sans text-xs font-normal text-dim">{group.note}</span>
-      </p>
-      <ul className={`m-0 grid list-none gap-[5px] p-0 ${wide ? "gap-x-9 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]" : ""}`}>
-        {group.items.map((item, i) => (
-          <li
-            key={`${run}-${item}`}
-            style={run ? { animationDelay: `${(offset + i) * STEP_MS}ms` } : undefined}
-            className={`${run ? "animate-test" : ""} grid grid-cols-[1.3em_minmax(0,1fr)_auto] items-baseline gap-1.5 text-[13px] text-soft`}
-          >
-            <span className={wide ? "text-warn" : "text-pass"}>{wide ? "○" : "✓"}</span>
-            <span>{item}</span>
-            <span className="text-[11px] text-dim">{wide ? "IN PROGRESS" : "PASS"}</span>
-          </li>
-        ))}
-      </ul>
+    <div className={learning ? "col-span-full border-t border-dashed border-line pt-5" : ""}>
+      {isPhone ? (
+        // Phones: the title is a button that folds the chips
+        <button type="button" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(!open)}
+          className="flex min-h-11 w-full cursor-pointer items-start justify-between gap-3 border-0 bg-transparent p-0 text-left font-mono">
+          {titleRow}
+        </button>
+      ) : (
+        <p className="m-0 flex items-start justify-between gap-3">{titleRow}</p>
+      )}
+
+      {showChips && (
+        <ul id={listId} aria-label={group.title} className="m-0 mt-2.5 flex list-none flex-wrap gap-1.5 p-0">
+          {group.items.map((item, i) => (
+            <li
+              key={`${run}-${item}`}
+              style={run ? { animationDelay: `${(offset + i) * STEP_MS}ms` } : undefined}
+              className={`${run ? "animate-test" : ""} inline-flex max-w-full items-baseline gap-1.5 rounded-[4px] border px-2 py-1 text-[12.5px] leading-snug text-soft ${
+                learning ? "border-dashed border-line" : "border-line bg-panel"
+              }`}
+            >
+              <span aria-hidden="true" className={`text-[11px] ${learning ? "text-warn" : "text-pass"}`}>{learning ? "○" : "✓"}</span>
+              {item}
+              <span className="sr-only">{learning ? ": in progress" : ": pass"}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
 
 export function Skills({ number }) {
+  const isPhone = useMediaQuery("(max-width: 639px)");
   const [run, setRun] = useState(0);         // how many times "Run tests" was pressed
   const [running, setRunning] = useState(false);
   const passed = SKILL_GROUPS.filter((g) => !g.exploring).reduce((n, g) => n + g.items.length, 0);
@@ -73,8 +119,10 @@ export function Skills({ number }) {
             {running ? "Running…" : "▶ Run tests"}
           </button>
         </div>
-        <div className="grid gap-x-9 gap-y-7 p-[18px] sm:grid-cols-2 sm:p-[22px] lg:grid-cols-3">
-          {SKILL_GROUPS.map((group, gi) => <Suite key={group.title} group={group} run={run} offset={offsets[gi]} />)}
+        <div className="grid gap-x-8 gap-y-4 p-[18px] sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-y-7 sm:p-[22px]">
+          {SKILL_GROUPS.map((group, gi) => (
+            <Suite key={group.title} group={group} index={gi} run={run} offset={offsets[gi]} isPhone={isPhone} />
+          ))}
         </div>
         <p aria-live="polite" className="m-0 border-t border-line px-[22px] py-3 text-[12.5px] text-dim">
           {running ? <span>Running {total} tests…</span> : <>

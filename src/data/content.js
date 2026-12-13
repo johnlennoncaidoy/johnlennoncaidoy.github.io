@@ -248,23 +248,20 @@ export const FOCUS = {
 
 /* ---------------------------------------------------------------------
    6. SKILLS  —  grouped, with no levels or percentages on purpose
+   Each group is shown as a box of small "chips" with one PASS count.
    exploring: true  = shown with dashed chips, meaning "learning, not yet professional".
    --------------------------------------------------------------------- */
 export const SKILL_GROUPS = [
-  { title: "Languages",            note: "Programming languages",  items: ["Java", "PL/SQL", "JavaScript", "C++", "PHP"] },
-  { title: "Backend and build",    note: "Java ecosystem",          items: ["Spring Boot", "Spring MVC", "Maven"] },
-  { title: "Frontend",             note: "Frameworks and styling",  items: ["HTML", "CSS", "Tailwind CSS", "Laravel"] },
-  { title: "Software engineering", note: "How I build and maintain",
-    items: ["OOP", "MVC", "Reusable components", "Application maintenance", "System enhancements", "Technical documentation"] },
+  { title: "Development",          note: "Fujitsu and my studies",
+    items: ["Java", "PL/SQL", "Spring Boot", "Spring MVC", "Maven", "JavaScript", "HTML", "CSS", "Tailwind CSS", "PHP", "Laravel", "C++", "OOP", "MVC", "Reusable components"] },
   { title: "Quality assurance",    note: "Testing at iCare",
     items: ["System integration testing (SIT)", "UAT", "Functional testing", "Regression testing", "Power testing", "Defect reporting", "Fix verification"] },
   { title: "Production support",   note: "Live systems",
-    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Multi-department support", "Client-facing issue resolution", "Application monitoring", "Incident investigation"] },
+    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Incident investigation", "Application monitoring", "Multi-department support", "Client-facing issue resolution", "Application maintenance", "System enhancements"] },
   { title: "Business analysis",    note: "Requirements and workflows",
-    items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication"] },
-  { title: "Tools",                note: "Daily workflow",
-    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "VS Code", "Eclipse", "Oracle SQL Developer", "Datadog (dashboards, RUM, Bits AI)", "AI-assisted development (Claude Code)"] },
-  { title: "Data",                 note: "From my data roles",      items: ["Statistical data analysis", "Data interpretation", "Microsoft Excel"] },
+    items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication", "Technical documentation"] },
+  { title: "Tools and data",       note: "Daily workflow",
+    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "Datadog (dashboards, RUM, Bits AI)", "Oracle SQL Developer", "VS Code", "Eclipse", "AI-assisted development (Claude Code)", "Microsoft Excel", "Statistical data analysis", "Data interpretation"] },
   { title: "Learning now", exploring: true,
     note: "Where I'm heading. Learning, not yet professional experience",
     items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation", "Continuous testing", "React"] },
