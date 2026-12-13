@@ -211,28 +211,43 @@ export function Experience({ number }) {
   const [reached, setReached] = useState(-1);    // furthest job the line has reached
   const itemRefs = useRef([]);
 
-  // As each job crosses the middle of the screen, select it and mark it reached
+  // While you scroll, the job whose entry has reached the middle of the
+  // screen is selected (and marked "reached" on the line).
+  // We measure on every scroll (once per frame) instead of waiting for an
+  // entry to cross a thin line in the middle: a fast scroll could jump
+  // right over that line and skip a job (the old bug: 02 and 03 only
+  // showed after a click).
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const i = Number(entry.target.dataset.index);
-          setSelected(i);
-          setReached((r) => Math.max(r, i));
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    itemRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const middle = window.innerHeight * 0.5;
+      let current = -1;
+      itemRefs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= middle) current = i;
+      });
+      if (current < 0) return; // the timeline hasn't reached the middle yet
+      setSelected((old) => (old === current ? old : current));
+      setReached((r) => Math.max(r, current));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const job = EXPERIENCE[selected];
   const total = EXPERIENCE.length;
 
   // Go to job i: scroll its timeline entry to the middle of the screen.
-  // The observer above then selects it, so the panel, the line and the
+  // The scroll check above then selects it, so the panel, the line and the
   // markers all stay in step with the page (no jumping back on scroll).
   const goToJob = (i) => {
     setSelected(i);
