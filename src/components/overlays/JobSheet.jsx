@@ -83,7 +83,7 @@ export function JobSheet({ job, children, onClose }) {
       className={`fixed inset-0 z-25 flex items-end bg-black/60 transition-opacity duration-[320ms] ${shown ? "opacity-100" : "opacity-0"}`}
     >
       <div
-        className={`max-h-[88svh] w-full overflow-y-auto overscroll-contain rounded-t-2xl border-t border-accent/50 bg-panel pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_rgba(0,0,0,0.35)] ${
+        className={`max-h-[88svh] w-full overflow-x-hidden overflow-y-auto overscroll-contain rounded-t-2xl border-t border-accent/50 bg-panel pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_rgba(0,0,0,0.35)] ${
           !dragging ? "transition-transform duration-[320ms] ease-[cubic-bezier(.2,.8,.2,1)]" : ""
         }`}
         style={{ transform: shown ? `translateY(${drag}px)` : "translateY(105%)" }}
@@ -100,10 +100,8 @@ export function JobSheet({ job, children, onClose }) {
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <h3 className="text-[21px] leading-tight">{job.role}</h3>
-              <p className="mt-0.5 mb-0 text-[13px] text-dim">
-                {job.company}
-                {job.period ? ` · ${job.period}` : ""}
-              </p>
+              <p className="mt-0.5 mb-0 text-[13px] text-dim">{job.company}</p>
+              {job.period && <p className="m-0 font-mono text-[11px] text-accent">{job.period}</p>}
             </div>
             <button
               ref={closeRef}

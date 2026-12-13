@@ -70,20 +70,6 @@ function StatValue({ value }) {
 /* Big numbers for a job (stats in content.js). Shown at the top. */
 export function Stats({ stats, className = "", compact = false }) {
   if (!stats?.length) return null;
-  // strip (phone sheet): one row of small chips you can swipe sideways
-  if (compact === "strip") {
-    return (
-      <dl className={`-mx-5 my-0 flex gap-1.5 overflow-x-auto px-5 [scrollbar-width:none] ${className}`}>
-        {stats.map((stat) => (
-          <div key={stat.label} className="flex shrink-0 items-baseline gap-1.5 rounded-lg border border-line px-2.5 py-1.5">
-            <dt className="sr-only">{stat.label}</dt>
-            <dd className="m-0 font-display text-[18px] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
-            <dd className="m-0 text-[11px] whitespace-nowrap text-dim" aria-hidden="true">{stat.label}</dd>
-          </div>
-        ))}
-      </dl>
-    );
-  }
   // compact: always 2 small tiles per row, number above label
   if (compact) {
     return (
@@ -91,7 +77,7 @@ export function Stats({ stats, className = "", compact = false }) {
         {stats.map((stat) => (
           <div key={stat.label} className="bg-panel px-2.5 py-2">
             <dt className="sr-only">{stat.label}</dt>
-            <dd className="m-0 font-display text-[20px] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
+            <dd className="m-0 font-display text-[20px] leading-none text-accent-2 tabular-nums"><StatValue value={stat.value} /></dd>
             <dd className="m-0 mt-1 text-[11px] leading-snug text-dim" aria-hidden="true">{stat.label}</dd>
           </div>
         ))}
@@ -193,7 +179,7 @@ function PhoneJob({ job }) {
 
           {open && (
             <JobSheet job={job} onClose={() => setOpen(false)}>
-              <Stats stats={job.stats} compact="strip" className="mt-1" />
+              <Stats stats={job.stats} compact className="mt-1" />
               {job.highlights?.length ? <SheetLabel>What I do</SheetLabel> : null}
               <Highlights job={job} compact />
               {job.focus?.length ? <SheetLabel>Skills</SheetLabel> : null}
