@@ -137,10 +137,10 @@
    for the floating navigation (src/components/layout/SideNav.jsx). */
 .page-x { padding-inline: max(5vw, 20px); }
 @media (min-width: 768px) { .page-x { padding-right: max(5vw, 104px); } }
-/* Desktop: roomier side margins, so the content doesn't stretch across the
-   whole screen (the content itself is capped at 1100px wide). Phones and
-   tablets keep the smaller margins above. */
-@media (min-width: 1024px) { .page-x { padding-left: max(8vw, 64px); padding-right: max(8vw, 112px); } }
+/* Desktop: the content is capped at 1360px wide and centred, so very wide
+   screens get even margins without the content stretching edge to edge.
+   (The right side keeps room for the sidebar rail.) */
+@media (min-width: 1024px) { .page-x { padding-left: max(5vw, 56px); padding-right: max(5vw, 112px); } }
 
 /* Highlighter under words in the pitch. Sweeps in once the page loads. */
 .highlight {

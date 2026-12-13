@@ -7,7 +7,7 @@ export function Header() {
   return (
     <>
       <div className="page-x">
-        <div className="mx-auto flex min-h-16 max-w-[1100px] items-center justify-between gap-4">
+        <div className="mx-auto flex min-h-16 max-w-[1360px] items-center justify-between gap-4">
           <a href="#top" className="group inline-flex min-h-11 items-center gap-2 font-display text-[22px] font-medium tracking-[-0.01em] no-underline">
             Hi there!
             <span

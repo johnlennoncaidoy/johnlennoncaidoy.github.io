@@ -257,7 +257,7 @@ export function Experience({ number }) {
   };
 
   return (
-    <Section id="experience" number={number} title="Experience" note="Most recent first, from where I am now back to my first job.">
+    <Section id="experience" number={number} title="Experience" compact note="Most recent first, from where I am now back to my first job.">
       {/* Phones / tablets: a row of numbered chips, so visitors see straight
           away how many roles there are. Tapping one scrolls to that card. */}
       <nav aria-label="Jump to a role" className="mb-8 flex flex-wrap items-center gap-2 lg:hidden">
@@ -277,7 +277,7 @@ export function Experience({ number }) {
         ))}
       </nav>
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+      <div className="lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
         {/* ---------- Timeline ---------- */}
         <ol ref={listRef} className="relative m-0 list-none py-0 pr-0 pl-10 sm:pl-12">
           <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px bg-line" />
@@ -322,7 +322,7 @@ export function Experience({ number }) {
             <article
               key={selected}
               aria-live="polite"
-              className={`animate-panel-in max-h-[calc(80vh-10rem)] overflow-y-auto overscroll-contain rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
+              className={`animate-panel-in max-h-[calc(100vh-12rem)] overflow-y-auto overscroll-contain rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
             >
               <p className="mb-4 font-mono text-[11px] tracking-[0.08em] text-dim uppercase">
                 Role {pad(selected + 1)} of {pad(total)}
