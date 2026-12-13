@@ -89,12 +89,19 @@ export function ImageDrawer({ src, alt, title, onClose }) {
             </span>
           </button>
         </div>
-        {/* Full-size image, scaled down only if the screen is smaller */}
-        <img
-          src={src}
-          alt={alt}
-          className="mx-auto block h-auto max-h-[calc(100svh-110px)] w-auto max-w-full rounded-lg border border-line object-contain"
-        />
+        {/* Computers and tablets: the whole image, scaled down only if the
+            screen is smaller.
+            Phones: the image is shown much bigger (about 2.4× the screen
+            width) inside a box you can swipe around in, so it really is
+            larger than the thumbnail. */}
+        <div className="overflow-hidden rounded-lg border border-line max-sm:overflow-auto max-sm:overscroll-contain">
+          <img
+            src={src}
+            alt={alt}
+            className="mx-auto block h-auto max-h-[calc(100svh-110px)] w-auto max-w-full object-contain max-sm:max-h-none max-sm:w-[240%] max-sm:max-w-none"
+          />
+        </div>
+        <p className="mt-2 mb-0 text-center text-xs text-dim sm:hidden">Swipe to look around · pinch to zoom</p>
       </div>
     </div>
   );

@@ -45,7 +45,7 @@ function ProjectEntry({ project, index, onOpenImage }) {
             // so the drawer can open smoothly the very first time
             onPointerEnter={() => { const img = new Image(); img.src = publicFile(project.image); img.decode().catch(() => {}); }}
             aria-label={`Enlarge screenshot: ${project.title}`}
-            className="group/thumb relative mb-5 block w-full max-w-[22rem] cursor-zoom-in overflow-hidden rounded-lg border border-line bg-transparent p-0 transition-colors hover:border-accent"
+            className="group/thumb relative mb-5 block w-full max-w-[15rem] cursor-zoom-in sm:max-w-[22rem] overflow-hidden rounded-lg border border-line bg-transparent p-0 transition-colors hover:border-accent"
           >
             <img
               src={publicFile(project.image)}
