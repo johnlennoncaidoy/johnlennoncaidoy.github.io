@@ -24,11 +24,25 @@ export function ImageDrawer({ src, alt, title, onClose }) {
   const closeRef = useRef(null);
   const [shown, setShown] = useState(false); // false = drawer is up, out of view
 
-  // Slide in on the next frame (so the browser sees the "before" position)
+  // Before sliding in, let the browser fully prepare ("decode") the big
+  // image. Without this, the first opening stuttered: the browser was busy
+  // decoding the image while the drawer was moving. The second time it was
+  // smooth because the image was already prepared.
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setShown(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    let cancelled = false;
+    let frame = 0;
+    const start = () => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => setShown(true)); // next frame, so the "before" position is seen
+    };
+    const img = new Image();
+    img.src = src;
+    img.decode().then(start, start); // if decoding fails, open anyway
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [src]);
 
   // Slide out, THEN tell the parent to remove the drawer
   const close = useCallback(() => {
@@ -58,15 +72,21 @@ export function ImageDrawer({ src, alt, title, onClose }) {
     >
       {/* The drawer: pinned to the top, slides down into view */}
       <div
-        className={`mx-auto w-full max-w-[1200px] rounded-b-xl border border-t-0 border-line bg-bg px-[clamp(12px,2.5vw,28px)] pt-3 pb-[clamp(12px,2.5vw,28px)] shadow-2xl transition-transform duration-[320ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+        className={`mx-auto w-full max-w-[1200px] rounded-b-xl border border-t-0 border-line bg-bg px-[clamp(12px,2.5vw,28px)] pt-3 pb-[clamp(12px,2.5vw,28px)] shadow-2xl transition-transform duration-[320ms] will-change-transform ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
           shown ? "translate-y-0" : "-translate-y-full"
         }`}
       >
         <div className="mb-3 flex items-center justify-between gap-3">
           <p className="m-0 min-w-0 truncate text-sm font-semibold text-ink">{title}</p>
+          {/* Close: a round accent button whose × turns on hover, plus an
+              "Esc" hint on computers */}
           <button ref={closeRef} type="button" aria-label="Close screenshot" onClick={close}
-            className="size-11 shrink-0 cursor-pointer rounded-[4px] border border-line bg-transparent text-[22px] text-ink hover:border-dim">
-            ×
+            className="group/close inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-0 bg-accent py-1.5 pr-1.5 pl-4 text-sm font-semibold text-on-accent shadow-lg transition hover:brightness-110 active:scale-95">
+            Close
+            <kbd className="rounded border border-current/30 px-1.5 font-mono text-[10px] font-normal opacity-75 max-md:hidden">Esc</kbd>
+            <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-on-accent/15 transition-transform duration-300 group-hover/close:rotate-90">
+              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </span>
           </button>
         </div>
         {/* Full-size image, scaled down only if the screen is smaller */}

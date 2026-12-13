@@ -41,6 +41,9 @@ function ProjectEntry({ project, index, onOpenImage }) {
           <button
             type="button"
             onClick={() => onOpenImage(project)}
+            // Start preparing the big image as soon as the pointer is over it,
+            // so the drawer can open smoothly the very first time
+            onPointerEnter={() => { const img = new Image(); img.src = publicFile(project.image); img.decode().catch(() => {}); }}
             aria-label={`Enlarge screenshot: ${project.title}`}
             className="group/thumb relative mb-5 block w-full max-w-[22rem] cursor-zoom-in overflow-hidden rounded-lg border border-line bg-transparent p-0 transition-colors hover:border-accent"
           >
