@@ -14,6 +14,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { notify, supabase } from "../../lib/supabase";
 import { PROFILE } from "../../data/content";
+import { friendlyError } from "../../lib/errors";
 
 export function useVisitorChat(open) {
   const [status, setStatus] = useState(supabase ? "idle" : "offline"); // idle | loading | ready | owner | error | offline
@@ -53,7 +54,7 @@ export function useVisitorChat(open) {
       }
       setStatus("ready");
     } catch (e) {
-      setError(e.message || "Couldn't connect to the chat.");
+      setError(friendlyError(e, "connect")); // plain words, real reason in the console
       setStatus("error");
     }
   }, []);
@@ -115,7 +116,7 @@ export function useVisitorChat(open) {
       setMessages((list) => (list.some((m) => m.id === msg.id) ? list : [...list, msg]));
       return true;
     } catch (e) {
-      setError(e.message || "Message not sent. Please try again.");
+      setError(friendlyError(e, "send"));
       return false;
     }
   }, [conversation]);

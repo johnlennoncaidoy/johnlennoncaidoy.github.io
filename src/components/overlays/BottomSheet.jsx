@@ -22,11 +22,15 @@
    ===================================================================== */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 const SLIDE_MS = 320; // keep in step with duration-[320ms] below
 
 export function BottomSheet({ title, subtitle, meta, children, onClose }) {
   const closeRef = useRef(null);
+  // Keep Tab inside this pop-up; give focus back to the opener on close
+  const trapRef = useRef(null);
+  useFocusTrap(trapRef);
   const [shown, setShown] = useState(false); // false = sheet is below the screen
   const [drag, setDrag] = useState(0);       // how far it's being dragged down (px)
   const startY = useRef(null);
@@ -78,6 +82,7 @@ export function BottomSheet({ title, subtitle, meta, children, onClose }) {
 
   return createPortal(
     <div
+      ref={trapRef}
       role="dialog"
       aria-modal="true"
       aria-label={`${title}: details`}

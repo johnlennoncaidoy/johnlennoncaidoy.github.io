@@ -25,6 +25,7 @@
    ===================================================================== */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { publicFile } from "../../lib/browser";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 const SLIDE_MS = 320; // keep in step with duration-[320ms] below
 
@@ -38,6 +39,9 @@ function decode(src) {
 
 export function ImageDrawer({ project, position, onClose }) {
   const closeRef = useRef(null);
+  // Keep Tab inside this pop-up; give focus back to the opener on close
+  const trapRef = useRef(null);
+  useFocusTrap(trapRef);
   const [shown, setShown] = useState(false);      // false = drawer is up, out of view
   const [view, setView] = useState("desktop");    // "desktop" or "mobile"
 
@@ -93,6 +97,7 @@ export function ImageDrawer({ project, position, onClose }) {
 
   return (
     <div
+      ref={trapRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Screenshot: ${project.title}`}

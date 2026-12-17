@@ -11,12 +11,16 @@
 import { useEffect, useRef } from "react";
 import { CONTACT, PROFILE, QUICK_VIEW } from "../../data/content";
 import { publicFile } from "../../lib/browser";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 const link = (type) => CONTACT.links.find((l) => l.type === type && l.value);
 const linkedIn = CONTACT.links.find((l) => l.label === "LinkedIn" && l.value);
 
 export function QuickView({ onClose }) {
   const closeRef = useRef(null);
+  // Keep Tab inside this pop-up; give focus back to the opener on close
+  const trapRef = useRef(null);
+  useFocusTrap(trapRef);
 
   // Focus the close button, stop the page scrolling, Escape closes
   useEffect(() => {
@@ -36,6 +40,7 @@ export function QuickView({ onClose }) {
 
   return (
     <div
+      ref={trapRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-title"

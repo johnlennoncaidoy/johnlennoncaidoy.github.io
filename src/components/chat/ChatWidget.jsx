@@ -15,8 +15,15 @@ import { CONTACT, PROFILE } from "../../data/content";
 import { formatTime, setTitleBadge } from "../../lib/supabase";
 import { useVisitorChat } from "./useVisitorChat";
 
-// A simple "looks like an email" check: something@something.something
-const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+// "Looks like a real email" check: name@domain.com
+//   - one @, no spaces
+//   - the domain is made of dot-separated parts with nothing empty between
+//     dots (so "test@test..com" and "x@y.z." fail)
+//   - it ends in 2+ letters, like .com or .ph (so "a@b.c" fails)
+// The database checks the same rule (supabase/stricter-email.sql).
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[A-Za-z]{2,}$/;
+const MAX_LENGTH = 2000;           // longest message the database accepts
+const COUNTER_FROM = MAX_LENGTH - 200; // show "1,850 / 2,000" from here on
 const EMAIL = CONTACT.links.find((l) => l.type === "email")?.value;
 
 function ChatIcon(props) {
@@ -151,6 +158,7 @@ export function ChatWidget({ hidden }) {
           {chat.status === "error" && (
             <p className="m-0 text-sm text-soft">
               {chat.error} <button type="button" onClick={chat.retry} className="cursor-pointer border-0 bg-transparent p-0 text-ink underline">Try again</button>
+              {EMAIL && <> or email me at <a className="text-ink underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
             </p>
           )}
           {chat.status === "ready" && (
@@ -186,7 +194,12 @@ export function ChatWidget({ hidden }) {
                 </p>
               </div>
             )}
-            {chat.error && <p role="alert" className="mt-0 mb-2 text-xs text-warn">{chat.error}</p>}
+            {chat.error && (
+              <p role="alert" className="mt-0 mb-2 text-xs text-warn">
+                {chat.error}
+                {EMAIL && <> You can also email <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+              </p>
+            )}
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}
@@ -194,7 +207,8 @@ export function ChatWidget({ hidden }) {
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) onSubmit(e); }}
                 rows={1}
-                maxLength={2000}
+                maxLength={MAX_LENGTH}
+                aria-describedby={text.length >= COUNTER_FROM ? "chat-counter" : undefined}
                 placeholder="Write a message…"
                 aria-label="Message"
                 className="max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-line bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-dim [field-sizing:content]"
@@ -204,6 +218,14 @@ export function ChatWidget({ hidden }) {
                 <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z" /></svg>
               </button>
             </div>
+            {/* Character counter: only appears near the limit, so it never
+                clutters short messages. Turns orange at the limit. */}
+            {text.length >= COUNTER_FROM && (
+              <p id="chat-counter" aria-live="polite" className={`mt-1.5 mb-0 text-right font-mono text-[11px] ${text.length >= MAX_LENGTH ? "text-warn" : "text-dim"}`}>
+                {text.length.toLocaleString()} / {MAX_LENGTH.toLocaleString()}
+                {text.length >= MAX_LENGTH && " · limit reached"}
+              </p>
+            )}
           </form>
         )}
       </section>

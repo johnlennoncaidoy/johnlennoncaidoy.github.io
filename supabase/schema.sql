@@ -159,7 +159,7 @@ create policy "visitor starts own conversation" on public.conversations
     visitor_id = auth.uid() and not public.is_owner()
       -- name and email are required (the widget checks too, but this is the real guard)
       and char_length(btrim(coalesce(visitor_name, ''))) >= 2
-      and visitor_email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+      and visitor_email ~* '^[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[a-z]{2,}$'
   );
 
 drop policy if exists "visitor updates own details" on public.conversations;
@@ -168,7 +168,7 @@ create policy "visitor updates own details" on public.conversations
     visitor_id = auth.uid()
       -- name and email are required (the widget checks too, but this is the real guard)
       and char_length(btrim(coalesce(visitor_name, ''))) >= 2
-      and visitor_email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+      and visitor_email ~* '^[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[a-z]{2,}$'
   );
 
 drop policy if exists "read messages in own conversation" on public.messages;

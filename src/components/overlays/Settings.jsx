@@ -15,9 +15,13 @@ import { useEffect, useRef, useState } from "react";
 import { THEMES } from "../../data/themes";
 import { findTheme } from "../../hooks/useTheme";
 import { ThemePicker } from "./ThemePicker";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 export function Settings({ themeId, onTry, onApply, onCancel }) {
   const closeRef = useRef(null);
+  // Keep Tab inside this pop-up; give focus back to the opener on close
+  const trapRef = useRef(null);
+  useFocusTrap(trapRef);
   const [startId] = useState(themeId); // the theme when the window opened
   const changed = themeId !== startId;
   const cancel = () => onCancel(startId);
@@ -46,6 +50,7 @@ export function Settings({ themeId, onTry, onApply, onCancel }) {
 
   return (
     <div
+      ref={trapRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-title"

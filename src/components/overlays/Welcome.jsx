@@ -2,25 +2,49 @@
    Welcome.jsx  —  THE FIRST-VISIT INTRO SCREEN
    =====================================================================
    Shown once per device (App.jsx remembers it). Introduces you and lets
-   the visitor pick a theme before entering. Words: WELCOME in content.js.
+   the visitor pick a theme before entering. "Get started", "Skip intro"
+   or the Escape key all close it. Words: WELCOME in content.js.
    ===================================================================== */
 import { useEffect, useRef } from "react";
 import { PROFILE, WELCOME } from "../../data/content";
 import { Button } from "../ui/Button";
 import { ThemePicker } from "./ThemePicker";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 export function Welcome({ themeId, onThemeChange, onClose }) {
   const boxRef = useRef(null);
+  // Keep Tab inside this pop-up; give focus back to the opener on close
+  const trapRef = useRef(null);
+  useFocusTrap(trapRef);
 
   // Put keyboard focus on the selected theme when the screen opens
   useEffect(() => {
     boxRef.current?.querySelector('[aria-checked="true"]')?.focus();
   }, []);
 
+  // Escape skips the intro, same as "Get started" (keeps the chosen theme)
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="welcome-title" className="fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-bg">
+    <div ref={trapRef} role="dialog" aria-modal="true" aria-labelledby="welcome-title" className="fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-bg">
       <div ref={boxRef} className="mx-auto grid max-w-[1000px] gap-6 px-[max(5vw,20px)] pt-[clamp(32px,7vh,80px)] pb-[max(32px,env(safe-area-inset-bottom))]">
-        <div className="font-display text-[22px] font-medium">{PROFILE.fullName}</div>
+        {/* Name on the left, a small "Skip intro" on the right for visitors
+            who want to go straight to the site (on a phone the main button
+            sits far down the screen) */}
+        <div className="flex items-center justify-between gap-4">
+          <div className="font-display text-[22px] font-medium">{PROFILE.fullName}</div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-10 shrink-0 cursor-pointer rounded-full border border-line bg-transparent px-3.5 font-mono text-xs text-dim transition-colors hover:border-ink/40 hover:text-ink"
+          >
+            Skip intro <span aria-hidden="true">→</span>
+          </button>
+        </div>
         <h1 id="welcome-title" className="text-[clamp(44px,6.5vw,72px)]">
           Welcome, I'm <b className="font-normal text-accent italic">{PROFILE.name}</b>.
         </h1>

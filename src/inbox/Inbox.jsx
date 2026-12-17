@@ -14,6 +14,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "../hooks/useTheme";
 import { formatTime, notify, setTitleBadge, supabase } from "../lib/supabase";
+import { friendlyError } from "../lib/errors";
 
 const BASE_TITLE = "Inbox · Portfolio chat";
 
@@ -30,7 +31,7 @@ function SignIn({ onSignedIn }) {
     setError("");
     const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (signInError) return setError(signInError.message);
+    if (signInError) return setError(friendlyError(signInError, "signin"));
     onSignedIn();
   }
 
@@ -67,7 +68,7 @@ function Conversations({ onSignOut }) {
       supabase.from("conversations").select("*").order("last_message_at", { ascending: false }),
       supabase.from("messages").select("*").order("created_at"),
     ]);
-    if (e1 || e2) return setError((e1 || e2).message);
+    if (e1 || e2) return setError(friendlyError(e1 || e2, "load"));
     setConversations(convs || []);
     setMessages(msgs || []);
   }, []);
@@ -122,7 +123,7 @@ function Conversations({ onSignOut }) {
     if (!text || !selectedId) return;
     setError("");
     const { data, error: sendError } = await supabase.from("messages").insert({ conversation_id: selectedId, body: text }).select().single();
-    if (sendError) return setError(sendError.message);
+    if (sendError) return setError(friendlyError(sendError, "send"));
     setReply("");
     setMessages((list) => (list.some((m) => m.id === data.id) ? list : [...list, data]));
   }

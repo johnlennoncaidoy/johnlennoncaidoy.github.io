@@ -26,6 +26,7 @@ import { Reveal } from "../ui/Reveal";
 import { CountUp } from "../ui/CountUp";
 import { BottomSheet } from "../overlays/BottomSheet";
 import { SideRail } from "../ui/SideRail";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -144,6 +145,12 @@ function SheetLabel({ children }) {
    numbers, "What I do" points and skill labels (overlays/BottomSheet.jsx). */
 function PhoneJob({ job }) {
   const [open, setOpen] = useState(false);
+  // If the screen becomes wide (phone rotated, window resized), close the
+  // sheet: wide screens show the details in their own panel instead.
+  const isWide = useMediaQuery("(min-width: 1024px)");
+  useEffect(() => {
+    if (isWide) setOpen(false); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [isWide]);
   const hasMore = job.stats?.length || job.highlights?.length || job.focus?.length;
   return (
     <div
