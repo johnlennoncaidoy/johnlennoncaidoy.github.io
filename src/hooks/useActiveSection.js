@@ -49,6 +49,7 @@ export function useActiveSection(ids) {
   const [active, setActive] = useState("");
   const lockedTo = useRef("");        // section we're scrolling to, if any
   const pickRef = useRef(() => {});   // lets scrollToId re-run the normal check
+  const activeRef = useRef("");       // same value as "active", readable without re-rendering
 
   useEffect(() => {
     const visible = new Set();
@@ -56,7 +57,10 @@ export function useActiveSection(ids) {
     const pick = () => {
       if (lockedTo.current) return; // a click-scroll is in progress
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setActive(atBottom ? ids[ids.length - 1] : ids.find((id) => visible.has(id)) || "");
+      const next = atBottom ? ids[ids.length - 1] : ids.find((id) => visible.has(id)) || "";
+      if (next === activeRef.current) return; // unchanged: no React update at all
+      activeRef.current = next;
+      setActive(next);
     };
     pickRef.current = pick;
 
@@ -73,10 +77,19 @@ export function useActiveSection(ids) {
       if (el) observer.observe(el);
     });
 
-    window.addEventListener("scroll", pick, { passive: true });
+    // PERFORMANCE: the scroll check runs at most once per frame. Running it
+    // on every scroll event (several per frame) forced the browser to
+    // re-measure the whole page each time (reading scrollHeight), which
+    // was the biggest cost while scrolling.
+    let frame = 0;
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; pick(); });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", pick);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
     };
   }, [ids]);
 
@@ -84,6 +97,7 @@ export function useActiveSection(ids) {
     const el = document.getElementById(id);
     if (!el) return;
     lockedTo.current = id;
+    activeRef.current = id;
     setActive(id);
 
     const smooth = !prefersReducedMotion();

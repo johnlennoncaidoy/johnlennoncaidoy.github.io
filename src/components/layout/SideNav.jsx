@@ -86,7 +86,7 @@ export function SideNav({ sections: NAV_ITEMS, onOpenSettings }) {
           The key makes React redraw it on every change, replaying the animation. */}
       <p
         aria-live="polite"
-        className={`m-0 flex items-baseline gap-1.5 rounded-full border border-line bg-panel/90 px-3 py-1 font-mono text-[0.6875rem] leading-none tracking-[0.08em] text-dim uppercase shadow-[0_4px_16px_rgb(0_0_0/0.12)] backdrop-blur-md transition-opacity duration-300 md:flex-col md:items-end md:gap-1 md:rounded-xl md:px-2.5 md:py-1.5 md:text-[0.625rem] md:tracking-[0.06em] ${
+        className={`m-0 flex items-baseline gap-1.5 rounded-full border border-line bg-panel/95 px-3 py-1 font-mono text-[0.6875rem] leading-none tracking-[0.08em] text-dim uppercase shadow-[0_4px_16px_rgb(0_0_0/0.12)] transition-opacity duration-300 md:flex-col md:items-end md:gap-1 md:rounded-xl md:px-2.5 md:py-1.5 md:text-[0.625rem] md:tracking-[0.06em] ${
           current && !menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -138,7 +138,11 @@ export function SideNav({ sections: NAV_ITEMS, onOpenSettings }) {
       </div>
 
       {/* ---------- The rail (vertical on desktop, a bar on phones) ---------- */}
-      <div className="group/rail flex items-center gap-1 rounded-[26px] border border-line bg-panel/90 p-1 shadow-[0_8px_30px_rgb(0_0_0/0.18)] backdrop-blur-md transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:w-[54px] md:flex-col md:items-stretch md:hover:w-[188px] md:has-[:focus-visible]:w-[188px]">
+      {/* Performance: the rail and the section label above stay on screen
+          while you scroll, so a backdrop blur behind them had to be redrawn
+          on EVERY scroll frame. They use a 95% solid background instead,
+          which looks the same (Liquid Glass themes still add their blur). */}
+      <div className="group/rail flex items-center gap-1 rounded-[26px] border border-line bg-panel/95 p-1 shadow-[0_8px_30px_rgb(0_0_0/0.18)] transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:w-[54px] md:flex-col md:items-stretch md:hover:w-[188px] md:has-[:focus-visible]:w-[188px]">
         {/* Desktop: "Back to top" arrow at the top of the rail.
             It folds open once you've scrolled past the first screen and folds
             away at the top. "inert" stops it being clicked or tabbed to while

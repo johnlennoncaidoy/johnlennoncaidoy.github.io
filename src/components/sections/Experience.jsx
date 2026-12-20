@@ -239,7 +239,7 @@ function StepButton({ label, disabled, onClick, children }) {
 }
 
 export function Experience({ number }) {
-  const [listRef, progress] = useScrollProgress();
+  const [listRef, lineRef] = useScrollProgress(); // lineRef: the timeline line it fills
   const [selected, setSelected] = useState(0);   // which job the panel shows
   const [reached, setReached] = useState(-1);    // furthest job the line has reached
   const itemRefs = useRef([]);
@@ -314,7 +314,7 @@ export function Experience({ number }) {
         {/* ---------- Timeline ---------- */}
         <ol ref={listRef} className="relative m-0 list-none py-0 pr-0 pl-10 sm:pl-12">
           <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px bg-line" />
-          <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px origin-top bg-linear-to-b from-accent to-accent-2" style={{ transform: `scaleY(${progress})` }} />
+          <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 w-px origin-top bg-linear-to-b from-accent to-accent-2" ref={lineRef} style={{ transform: "scaleY(0)" }} />
 
           {EXPERIENCE.map((item, i) => (
             <li
@@ -352,10 +352,15 @@ export function Experience({ number }) {
         {/* ---------- Sticky details panel (wide screens) ---------- */}
         <div className="hidden lg:block">
           <div className="sticky top-24">
+            {/* No "overscroll-contain" here on purpose: it stopped the PAGE
+                from scrolling while the mouse was over this panel (even
+                when the panel had nothing to scroll), which made scrolling
+                through Experience feel stuck. Long details still scroll
+                inside the panel, then the page carries on. */}
             <article
               key={selected}
               aria-live="polite"
-              className={`animate-panel-in max-h-[calc(100vh-12rem)] overflow-y-auto overscroll-contain rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
+              className={`animate-panel-in max-h-[calc(100vh-12rem)] overflow-y-auto rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
             >
               <p className="mb-4 font-mono text-[0.6875rem] tracking-[0.08em] text-dim uppercase">
                 Role {pad(selected + 1)} of {pad(total)}
