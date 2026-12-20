@@ -24,6 +24,27 @@ import { prefersReducedMotion } from "../lib/browser";
 // (24px, or more in Recruiter mode so the summary bar doesn't cover it)
 const landingOffset = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 24;
 
+/* For 2 seconds after landing, keep the section where it landed if the page
+   above it changes height (for example a picture finishing loading), so its
+   heading never ends up under the Recruiter summary bar. Stops at once if
+   the visitor scrolls, taps or presses a key themselves. */
+function holdInPlace(el) {
+  if (!("ResizeObserver" in window)) return;
+  const stop = () => {
+    observer.disconnect();
+    clearTimeout(timer);
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((type) => window.removeEventListener(type, stop));
+  };
+  const observer = new ResizeObserver(() => {
+    const off = el.getBoundingClientRect().top - landingOffset();
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (Math.abs(off) > 4 && !atBottom) window.scrollBy({ top: off, behavior: "auto" });
+  });
+  observer.observe(document.body);
+  const timer = setTimeout(stop, 2000);
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((type) => window.addEventListener(type, stop, { passive: true }));
+}
+
 export function useActiveSection(ids) {
   const [active, setActive] = useState("");
   const lockedTo = useRef("");        // section we're scrolling to, if any
@@ -79,6 +100,7 @@ export function useActiveSection(ids) {
       if (Math.abs(off) > 4 && !atBottom) window.scrollBy({ top: off, behavior: "auto" }); // nudge into place
       lockedTo.current = "";
       requestAnimationFrame(() => pickRef.current());
+      holdInPlace(el);
     };
     const onScroll = () => {
       clearTimeout(quietTimer);
