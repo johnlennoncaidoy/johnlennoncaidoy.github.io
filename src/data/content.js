@@ -124,7 +124,7 @@ export const QUICK_FACTS = [
 export const ACHIEVEMENTS = [
   { value: "4",    label: "enterprise applications supported in production", source: "iCare" },
   { value: "800+", label: "testing and implementation tickets raised",        source: "iCare" },
-  { value: "~180", label: "of 300+ go-live tickets handled in the first month", source: "iCare" },
+  { value: "~180", label: "of 300+ tickets raised in the first go-live month", source: "iCare" },
   { value: "3 yrs", label: "Java and Spring Boot development",                 source: "Fujitsu" },
 ];
 
@@ -145,7 +145,7 @@ export const CASE_STUDIES = [
       "Tested the system for about two months of SIT before go-live, then supported go-live and post-launch: " +
       "creating, validating and investigating tickets, coordinating fixes with technical teams and verifying them.",
     result:
-      "Raised 800+ tickets across testing and implementation and handled about 180 of the 300+ tickets in the first " +
+      "Raised 800+ tickets across testing and implementation, and approximately 180 of the 300+ tickets in the first " +
       "go-live month. Now supporting four applications in production.",
     tools: ["SIT", "UAT", "Regression testing", "Ticketing system", "Datadog"],
   },
@@ -172,7 +172,7 @@ export const CASE_STUDIES = [
       "Developed and maintained application features in Java, Spring Boot and PL/SQL, used GitLab for source control, " +
       "handled deployments manually and documented system functionality for handover.",
     result:
-      "More than three years of enhancement and maintenance work on a live enterprise system, delivered to the client's requirements and quality standards.",
+      "Three years and five months of enhancement and maintenance work on a live enterprise system (March 2022 to August 2025), delivered to the client's requirements and quality standards.",
     tools: ["Java", "Spring Boot", "PL/SQL", "GitLab", "Technical documentation"],
   },
 ];
