@@ -8,37 +8,23 @@
      2. "Apply" keeps it, closes the window and shows the ✓ PASS note.
      3. "Cancel", ×, Escape or a click on the dark backdrop put back the
         theme you had when you opened the window.
-   The Liquid Glass effect switch works the same way: tried live, kept by
-   Apply, put back by Cancel.
    On phones it slides up from the bottom as a sheet, with the bar pinned
    to the bottom. It never reopens the welcome screen.
    ===================================================================== */
 import { useEffect, useRef, useState } from "react";
-import { GLASS_VARIANTS, THEMES } from "../../data/themes";
+import { THEMES } from "../../data/themes";
 import { findTheme } from "../../hooks/useTheme";
 import { ThemePicker } from "./ThemePicker";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 
-/* The name shown in the bar, e.g. "Forest + Liquid Glass (Dark neon)" */
-function lookName(theme, fx) {
-  if (theme.glass || !fx.on) return theme.name;
-  return `${theme.name} + Liquid Glass (${GLASS_VARIANTS.find((v) => v.key === fx.variant).name})`;
-}
-
-export function Settings({ themeId, glassFx, onTry, onTryGlassFx, onApply, onCancel }) {
+export function Settings({ themeId, onTry, onApply, onCancel }) {
   const closeRef = useRef(null);
   // Keep Tab inside this pop-up; give focus back to the opener on close
   const trapRef = useRef(null);
   useFocusTrap(trapRef);
   const [startId] = useState(themeId); // the theme when the window opened
-  const [startFx] = useState(glassFx); // and the glass effect
-  const current = findTheme(themeId);
-  const original = findTheme(startId);
-  const currentName = lookName(current, glassFx);
-  const originalName = lookName(original, startFx);
-  // "Changed" means the page looks different from when the window opened
-  const changed = currentName !== originalName || glassFx.buttons !== startFx.buttons;
-  const cancel = () => onCancel(startId, startFx);
+  const changed = themeId !== startId;
+  const cancel = () => onCancel(startId);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -58,6 +44,9 @@ export function Settings({ themeId, glassFx, onTry, onTryGlassFx, onApply, onCan
     const others = THEMES.filter((t) => t.id !== themeId);
     onTry(others[Math.floor(Math.random() * others.length)].id, event.currentTarget);
   }
+
+  const current = findTheme(themeId);
+  const original = findTheme(startId);
 
   return (
     <div
@@ -87,16 +76,16 @@ export function Settings({ themeId, glassFx, onTry, onTryGlassFx, onApply, onCan
               <span aria-hidden="true" className="inline-block transition-transform duration-500">🎲</span> Surprise me
             </button>
           </div>
-          <ThemePicker themeId={themeId} onChange={onTry} glassFx={glassFx} onGlassFx={onTryGlassFx} showTip />
+          <ThemePicker themeId={themeId} onChange={onTry} />
         </div>
 
         {/* Action bar: always visible at the bottom of the window */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-line bg-panel px-[clamp(16px,3vw,32px)] py-3.5 max-md:pb-[max(14px,env(safe-area-inset-bottom))]">
           <p aria-live="polite" className="m-0 min-w-0 text-sm text-soft">
             {changed ? (
-              <>Trying <b className="font-semibold text-ink">{currentName}</b>. Apply to keep it, or cancel to go back to {originalName}.</>
+              <>Trying <b className="font-semibold text-ink">{current.name}</b>. Apply to keep it, or cancel to go back to {original.name}.</>
             ) : (
-              <>Current theme: <b className="font-semibold text-ink">{currentName}</b></>
+              <>Current theme: <b className="font-semibold text-ink">{current.name}</b></>
             )}
           </p>
           <div className="flex gap-2 max-md:w-full">

@@ -10,14 +10,8 @@
      - animates the switch: a circle "ripple" from where you clicked, or a
        diagonal "wipe" (used by the T keyboard shortcut)
 
-   It also remembers the Liquid Glass EFFECT: glass that can be added on
-   top of any normal theme ({ on: true/false, variant: "apple" | "neon" |
-   "tech" | "premium" }). The Liquid Glass THEMES (ids 21-28) are glass by
-   themselves, so the effect switch only matters for the other themes.
-
    Use it like:
-     const { themeId, changeTheme, glassFx, changeGlassFx } = useTheme();
-     changeGlassFx({ on: true, variant: "neon" }, { from: switchElement })
+     const { themeId, changeTheme } = useTheme();
      changeTheme(11, { from: buttonElement })   // ripple from that button
      changeTheme(11, { effect: "wipe" })        // diagonal wipe
      changeTheme(11, { effect: "none" })        // instant (used by Cancel)
@@ -29,13 +23,10 @@
    ===================================================================== */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { DEFAULT_THEME_ID, GLASS_BUTTONS, GLASS_VARIANTS, THEMES, THEME_KEYS } from "../data/themes";
+import { DEFAULT_THEME_ID, THEMES, THEME_KEYS } from "../data/themes";
 import { storage } from "../lib/browser";
 
 const THEME_STORAGE_KEY = "portfolio.theme";
-const GLASS_FX_STORAGE_KEY = "portfolio.glassEffect"; // e.g. "on:neon:apple" (on/off : variation : button style)
-const GLASS_KEYS = GLASS_VARIANTS.map((v) => v.key);
-const BUTTON_KEYS = GLASS_BUTTONS.map((b) => b.key);
 const SERIF = '"Newsreader", Georgia, "Times New Roman", serif'; // same as --font-display in index.css
 
 /* Finds a theme by id, falling back to the default theme. */
@@ -53,65 +44,25 @@ export function themeVars(theme) {
   return vars;
 }
 
-/* The saved glass effect, e.g. "on:neon:apple" ->
-   { on: true, variant: "neon", buttons: "apple" }. The button style is
-   used by the Liquid Glass themes too. Anything unknown falls back to
-   "off, Apple-inspired, standard buttons". */
-function readGlassFx() {
-  const [state, variant, buttons] = (storage.get(GLASS_FX_STORAGE_KEY) || "").split(":");
-  return {
-    on: state === "on",
-    variant: GLASS_KEYS.includes(variant) ? variant : GLASS_KEYS[0],
-    buttons: BUTTON_KEYS.includes(buttons) ? buttons : "standard",
-  };
-}
-
-/* A hex colour with transparency: ("#1f2229", 0.72) -> "#1f2229b8" */
-function seeThrough(hex, alpha) {
-  return hex + Math.round(alpha * 255).toString(16).padStart(2, "0");
-}
-
-/* Which glass (if any) is on the page: a Liquid Glass theme brings its own;
-   a normal theme gets the effect's variation, made from its own colours. */
-function glassFor(theme, fx) {
-  if (theme.glass) {
-    return { variant: theme.glass, panel: theme.glassPanel, plate: theme.glassPlate, line: theme.glassLine, art: 1 };
-  }
-  if (!fx.on) return null;
-  const [, , , , , , panel, line, , plate] = theme.colors;
-  return {
-    variant: fx.variant,
-    // The theme's own panel colours, made partly see-through
-    panel: seeThrough(panel, theme.mode === "dark" ? 0.72 : 0.7),
-    plate: seeThrough(plate, 0.65),
-    line: seeThrough(line, 0.85),
-    art: theme.glassArt ?? 0.4, // softer art, so faint text stays readable (see themes.js)
-  };
-}
-
-/* Puts a theme (plus the glass effect, if on) on the page */
-function applyTheme(theme, fx) {
+/* Puts a theme on the page */
+function applyTheme(theme) {
   const root = document.documentElement;
   Object.entries(themeVars(theme)).forEach(([key, value]) => root.style.setProperty(key, value));
   root.style.colorScheme = theme.mode;
   root.dataset.texture = theme.texture || "none";
   root.dataset.highlight = theme.highlight || "marker";
-  // Liquid Glass: which variation, plus its see-through colours. Without
-  // glass these are removed, so the page goes back to solid panels.
-  const glass = glassFor(theme, fx);
-  if (glass) {
-    root.dataset.glass = glass.variant;
-    root.dataset.glassArt = `${glass.variant}-${theme.mode}`; // background art, see index.css
-    root.style.setProperty("--glass-panel", glass.panel);
-    root.style.setProperty("--glass-plate", glass.plate);
-    root.style.setProperty("--glass-line", glass.line);
-    root.style.setProperty("--glass-art-strength", String(glass.art));
-    root.dataset.glassButtons = fx.buttons; // the visitor's button style, see index.css
+  // Liquid Glass: which variation, plus its see-through colours. Other
+  // themes remove these, so the page goes back to solid panels.
+  if (theme.glass) {
+    root.dataset.glass = theme.glass;
+    root.dataset.glassArt = `${theme.glass}-${theme.mode}`; // background art, see index.css
+    root.style.setProperty("--glass-panel", theme.glassPanel);
+    root.style.setProperty("--glass-plate", theme.glassPlate);
+    root.style.setProperty("--glass-line", theme.glassLine);
   } else {
     delete root.dataset.glass;
     delete root.dataset.glassArt;
-    delete root.dataset.glassButtons;
-    ["--glass-panel", "--glass-plate", "--glass-line", "--glass-art-strength"].forEach((key) => root.style.removeProperty(key));
+    ["--glass-panel", "--glass-plate", "--glass-line"].forEach((key) => root.style.removeProperty(key));
   }
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme.colors[0]);
 }
@@ -139,27 +90,22 @@ function prepareReveal(effect, from) {
 
 export function useTheme() {
   const [themeId, setThemeId] = useState(() => findTheme(Number(storage.get(THEME_STORAGE_KEY))).id);
-  const [glassFx, setGlassFx] = useState(readGlassFx);
 
   // useLayoutEffect (not useEffect) so the colours change in the same frame
   // as the React update; the animation needs that.
   useLayoutEffect(() => {
-    applyTheme(findTheme(themeId), glassFx);
-  }, [themeId, glassFx]);
+    applyTheme(findTheme(themeId));
+  }, [themeId]);
 
-  // Remember the choices on this device
+  // Remember the choice on this device
   useEffect(() => {
     storage.set(THEME_STORAGE_KEY, String(themeId));
   }, [themeId]);
-  useEffect(() => {
-    storage.set(GLASS_FX_STORAGE_KEY, `${glassFx.on ? "on" : "off"}:${glassFx.variant}:${glassFx.buttons}`);
-  }, [glassFx]);
 
   // The animation that is playing right now (if any)
   const runningRef = useRef(null);
 
-  /* Runs update() (a state change) with the switch animation */
-  const animateSwitch = useCallback((update, { from = null, effect = "ripple" } = {}) => {
+  const changeTheme = useCallback((id, { from = null, effect = "ripple" } = {}) => {
     const animate =
       typeof document.startViewTransition === "function" &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -178,12 +124,12 @@ export function useTheme() {
     if (busy) busy.skipTransition();
 
     if (!animate || effect === "none" || busy) {
-      flushSync(update);
+      flushSync(() => setThemeId(id));
       fadesBackOn();
       return;
     }
     prepareReveal(effect, from);
-    const transition = document.startViewTransition(() => flushSync(update));
+    const transition = document.startViewTransition(() => flushSync(() => setThemeId(id)));
     runningRef.current = transition;
     transition.finished.finally(() => {
       root.classList.remove("vt-ripple", "vt-wipe");
@@ -192,8 +138,5 @@ export function useTheme() {
     });
   }, []);
 
-  const changeTheme = useCallback((id, options) => animateSwitch(() => setThemeId(id), options), [animateSwitch]);
-  const changeGlassFx = useCallback((fx, options) => animateSwitch(() => setGlassFx(fx), options), [animateSwitch]);
-
-  return { themeId, changeTheme, glassFx, changeGlassFx };
+  return { themeId, changeTheme };
 }

@@ -19,12 +19,6 @@
                 glassLine are the see-through versions used everywhere else.
                 Background art and blur strength live in index.css
                 (section "Liquid Glass").
-     glassArt:  (normal themes only) how strong the Liquid Glass background
-                art may be when the glass EFFECT is added on top of this
-                theme, from 0 to 1. Worked out per theme so faint text still
-                passes the 4.5:1 readability check over the brightest part
-                of every variation's art (Wireframe's faint text is close to
-                the limit already, so it gets almost no art).
 
    Every colour pair is checked for readability (WCAG AA, 4.5:1 or more).
 
@@ -52,21 +46,21 @@ export const THEME_KEYS = [
 
 // mode: "dark" or "light" tells the browser how to draw scrollbars and form controls.
 export const THEMES = [
-  { id: 3,  name: "Charcoal",           mode: "dark", glassArt: .4,  highlight: "marker",
+  { id: 3,  name: "Charcoal",           mode: "dark",  highlight: "marker",
     colors: ["#16181d", "#f5f6f8", "#c9ced6", "#8b929e", "#4fd1c5", "#f0b76b", "#1f2229", "#2f343d", "#0f1714", "#111318"] },
-  { id: 11, name: "Wireframe",          mode: "light", glassArt: .1, highlight: "marker", texture: "grid",
+  { id: 11, name: "Wireframe",          mode: "light", highlight: "marker", texture: "grid",
     colors: ["#f7f9fc", "#0f2747", "#34507a", "#5a7196", "#1f5fd1", "#b45309", "#ffffff", "#cfdaec", "#ffffff", "#eef3fa"] },
-  { id: 12, name: "Terminal",           mode: "dark", glassArt: .6,  highlight: "block",  texture: "scanlines", font: "mono",
+  { id: 12, name: "Terminal",           mode: "dark",  highlight: "block",  texture: "scanlines", font: "mono",
     colors: ["#0a0f0b", "#d4f5d6", "#a6d9aa", "#76a97b", "#4ade80", "#facc15", "#101912", "#21382a", "#04110a", "#060a07"] },
-  { id: 13, name: "Bug report",         mode: "light", glassArt: .35, highlight: "pen",    texture: "paper",
+  { id: 13, name: "Bug report",         mode: "light", highlight: "pen",    texture: "paper",
     colors: ["#f6f1e6", "#1c1a17", "#45403a", "#665f55", "#c62828", "#1d55a3", "#fffdf8", "#e0d6c3", "#ffffff", "#eee6d6"] },
-  { id: 4,  name: "Night shift",        mode: "dark", glassArt: .6,  highlight: "marker",
+  { id: 4,  name: "Night shift",        mode: "dark",  highlight: "marker",
     colors: ["#0b1433", "#ffffff", "#c8d1ea", "#929fc6", "#f5b942", "#8fb0ff", "#121d45", "#2a3672", "#1a1405", "#08102a"] },
-  { id: 6,  name: "Forest",             mode: "dark", glassArt: .6,  highlight: "marker",
+  { id: 6,  name: "Forest",             mode: "dark",  highlight: "marker",
     colors: ["#0f1f17", "#f2f7f3", "#c7d9cd", "#8aa596", "#7ddc9b", "#e9c46a", "#16291f", "#2a4a37", "#0f1f17", "#0b1711"] },
-  { id: 8,  name: "Graphite and coral", mode: "dark", glassArt: .5,  highlight: "marker",
+  { id: 8,  name: "Graphite and coral", mode: "dark",  highlight: "marker",
     colors: ["#0e0e10", "#ffffff", "#d0d0d4", "#8e8e96", "#ff6b4a", "#7dd3fc", "#18181b", "#2a2a2f", "#0e0e10", "#0a0a0c"] },
-  { id: 2,  name: "Clean white",        mode: "light", glassArt: .55, highlight: "marker",
+  { id: 2,  name: "Clean white",        mode: "light", highlight: "marker",
     colors: ["#ffffff", "#111827", "#374151", "#626a77", "#2457d6", "#c2410c", "#f3f5f9", "#e2e6ee", "#ffffff", "#eef2fb"] },
 
   /* ---------- Liquid Glass: 4 variations, each in dark and light ----------
@@ -105,18 +99,6 @@ export const GLASS_VARIANTS = [
   { key: "neon",    name: "Dark neon" },
   { key: "tech",    name: "Technical glass" },
   { key: "premium", name: "Premium gradient" },
-];
-
-/* Button styles a visitor can pick while Liquid Glass is on (see index.css,
-   "Glass buttons"). "standard" keeps the normal buttons. */
-export const GLASS_BUTTONS = [
-  { key: "standard", name: "Standard" },
-  { key: "clear",    name: "Clear pill" },
-  { key: "bezel",    name: "Glass bezel" },
-  { key: "gel",      name: "Gel" },
-  { key: "frost",    name: "Frosted outlines" },
-  { key: "lens",     name: "Liquid lens" },
-  { key: "apple",    name: "Apple glass" },
 ];
 
 /* The theme for a glass variation in a mode, e.g. findGlassTheme("neon", "light") */

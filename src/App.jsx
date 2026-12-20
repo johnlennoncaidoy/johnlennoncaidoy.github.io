@@ -37,7 +37,7 @@ import { ChatWidget } from "./components/chat/ChatWidget";
 const WELCOME_STORAGE_KEY = "portfolio.welcomed";
 
 export default function App() {
-  const { themeId, changeTheme, glassFx, changeGlassFx } = useTheme();
+  const { themeId, changeTheme } = useTheme();
   const [toast, setToast] = useState(null);
 
   // Switch theme with an animation, then show the "PASS" toast.
@@ -91,12 +91,10 @@ export default function App() {
     setSettingsOpen(false);
     setToast({ theme: findTheme(themeRef.current), key: Date.now() });
   }, []);
-  const tryGlassFx = useCallback((fx, from) => changeGlassFx(fx, { from }), [changeGlassFx]);
-  const cancelTheme = useCallback((originalId, originalFx) => {
+  const cancelTheme = useCallback((originalId) => {
     changeTheme(originalId, { effect: "none" });
-    changeGlassFx(originalFx, { effect: "none" });
     setSettingsOpen(false);
-  }, [changeTheme, changeGlassFx]);
+  }, [changeTheme]);
 
   // On the welcome screen: same ripple, but no toast (it's a first visit)
   const changeThemeQuiet = useCallback((id, from) => changeTheme(id, { from }), [changeTheme]);
@@ -128,9 +126,7 @@ export default function App() {
       {settingsOpen && (
         <Settings
           themeId={themeId}
-          glassFx={glassFx}
           onTry={tryTheme}
-          onTryGlassFx={tryGlassFx}
           onApply={applyTheme}
           onCancel={cancelTheme}
         />
