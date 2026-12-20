@@ -349,22 +349,67 @@ html[data-glass="premium"] { --glass-blur: 18px; }
 
   /* 3. Signature touches (small on purpose) */
   /* Apple-inspired: a thin bright top edge, like light catching glass */
-  html[data-glass="apple"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark) {
+  html[data-glass="apple"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark, a, button) {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 10px 30px -12px rgb(0 0 0 / 0.30);
   }
-  /* Dark neon: a soft glow in the accent colour (coral in the glass
-     themes) on the main buttons only (dark mode) */
-  html[data-glass-art="neon-dark"] :is(a, button).bg-accent {
-    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
-  }
   /* Premium gradient: deeper, softer shadows that lift the layers */
-  html[data-glass="premium"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark) {
+  html[data-glass="premium"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark, a, button) {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 18px 40px -16px rgb(0 0 0 / 0.40);
   }
   /* Technical: square corners read more "engineered" */
   html[data-glass="tech"] :is(.rounded-lg, .rounded-xl):is([class*="bg-panel"], [class*="bg-plate"]) {
     border-radius: 6px;
   }
+}
+
+/* 4. Glass buttons (all variations, glass themes and the glass effect)
+   - Main buttons (See my work, Apply, Send...) become see-through glass
+     tinted with the accent colour: the page shows through, blurred, with
+     a shine across the top and a bright rim. Their text switches to the
+     main text colour (--ink), which stays readable on the light tint
+     (checked: 6:1 or more in every theme, 4.5:1 or more on hover).
+   - Outlined buttons (Cancel, Surprise me, filters, close ×...) become
+     frosted: the see-through panel colour plus the blur.
+   Small dots and swatches that use bg-accent are left alone. */
+html[data-glass] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) {
+  background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.30) 0%, rgb(255 255 255 / 0.05) 28%, rgb(255 255 255 / 0) 40%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / 0.08) 100%);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 45%, rgb(255 255 255 / 0.35));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(0 0 0 / 0.15),
+    inset 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 10px 26px -12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+html[data-glass] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]):hover {
+  background-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--ink);
+}
+html[data-glass] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]) {
+  background-color: var(--panel);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-glass] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]) {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  }
+  html[data-glass] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  }
+  /* A light top edge on every glass panel (Apple and Premium have their own) */
+  html:is([data-glass="neon"], [data-glass="tech"]) :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark, a, button) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+}
+/* Dark neon keeps its stronger coral glow on main buttons (dark mode) */
+html[data-glass-art="neon-dark"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 18px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 0 22px color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 /* "Reduce transparency" is on: solid panels again, no blur, no art */
@@ -379,6 +424,10 @@ html[data-glass="premium"] { --glass-blur: 18px; }
     backdrop-filter: none !important;
   }
   html[data-glass-art] body::before { display: none; }
+  /* Glass buttons: the same tint, but solid */
+  html[data-glass] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) {
+    background-color: color-mix(in srgb, var(--accent) 28%, var(--bg));
+  }
 }
 
 

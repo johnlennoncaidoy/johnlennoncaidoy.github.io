@@ -75,8 +75,8 @@ function glassFor(theme, fx) {
   return {
     variant: fx.variant,
     // The theme's own panel colours, made partly see-through
-    panel: seeThrough(panel, theme.mode === "dark" ? 0.72 : 0.7),
-    plate: seeThrough(plate, 0.65),
+    panel: seeThrough(panel, 0.55),
+    plate: seeThrough(plate, 0.6),
     line: seeThrough(line, 0.85),
     art: theme.glassArt ?? 0.4, // softer art, so faint text stays readable (see themes.js)
   };
