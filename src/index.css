@@ -248,8 +248,14 @@ html.vt-wipe::view-transition-new(root)   { animation: vt-wipe 380ms cubic-bezie
 
 
 /* ---------------------------------------------------------------------
-   4c. LIQUID GLASS THEMES  (themes with glass: "apple" | "neon" | "tech" | "premium")
+   4c. LIQUID GLASS  (themes with glass: "apple" | "neon" | "tech" | "premium",
+       and the glass EFFECT added on top of a normal theme)
    ---------------------------------------------------------------------
+   Both set the same data-glass / data-glass-art attributes on <html>
+   (see useTheme.js), so everything below works for both. With the effect,
+   the see-through colours are made from the theme's own colours, and the
+   art is softer (--glass-art-strength, per theme in themes.js).
+
    How it works, in three layers:
      1. Background art: a soft, fixed picture behind the whole page
         (coral / slate light, or a grid + hexagons for Technical). It's
@@ -315,6 +321,7 @@ html[data-glass-art] body::before {
   z-index: -1;
   pointer-events: none;
   background: var(--glass-art);
+  opacity: var(--glass-art-strength, 1);
 }
 .glass-preview { background-image: var(--glass-art); }
 
@@ -345,9 +352,10 @@ html[data-glass="premium"] { --glass-blur: 18px; }
   html[data-glass="apple"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark) {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 10px 30px -12px rgb(0 0 0 / 0.30);
   }
-  /* Dark neon: a soft coral glow on the main buttons only (dark mode) */
+  /* Dark neon: a soft glow in the accent colour (coral in the glass
+     themes) on the main buttons only (dark mode) */
   html[data-glass-art="neon-dark"] :is(a, button).bg-accent {
-    box-shadow: 0 0 18px rgb(255 107 74 / 0.45);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
   }
   /* Premium gradient: deeper, softer shadows that lift the layers */
   html[data-glass="premium"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark) {
