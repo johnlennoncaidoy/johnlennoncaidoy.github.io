@@ -5,7 +5,7 @@
      1. Tap a theme card (or "Surprise me"): the page switches to it right
         away so you can see it, and the bar at the bottom says which theme
         you're trying.
-     2. "Apply" keeps it, closes the window and shows the ✓ PASS note.
+     2. "Apply" (shown once anything changed) keeps it, closes the window and shows the ✓ PASS note.
      3. "Cancel", ×, Escape or a click on the dark backdrop put back the
         theme you had when you opened the window.
    The 4 visitor preferences (Preferences.jsx) sit at the top and work the
@@ -104,7 +104,7 @@ export function Settings({ themeId, prefs, onTryPrefs, onTry, onApply, onCancel 
             </button>
             <button type="button" onClick={() => onApply(prefs)}
               className="min-h-11 cursor-pointer rounded-[4px] border-0 bg-accent px-5 text-sm font-semibold text-on-accent transition hover:opacity-90 max-md:flex-1">
-              {!changed ? "Done" : prefsChanged ? "Apply" : "Apply theme"}
+              {changed ? "Apply" : "Done"}
             </button>
           </div>
         </div>

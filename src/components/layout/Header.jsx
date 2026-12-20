@@ -28,11 +28,14 @@ export function Header({ recruiter = false, onToggleRecruiter }) {
                 aria-pressed={recruiter}
                 onClick={onToggleRecruiter}
                 title={recruiter ? "Back to the normal layout" : "Experience, skills and CV first, fewer moving parts"}
-                className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors ${
-                  recruiter ? "border-accent bg-accent text-on-accent" : "border-line bg-transparent text-ink hover:border-dim"
+                // Same small mono caps as the job title beside it. Active: the
+                // dot turns accent and the outline and text get stronger.
+                // The ::after keeps a 44px tap area around the small pill.
+                className={`relative inline-flex min-h-8 cursor-pointer items-center gap-2 rounded-full border bg-transparent px-3 font-mono text-[0.6875rem] tracking-[0.08em] uppercase transition-colors after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[""] ${
+                  recruiter ? "border-accent text-ink" : "border-line text-dim hover:border-dim hover:text-ink"
                 }`}
               >
-                <span aria-hidden="true" className={`size-2 rounded-full ${recruiter ? "bg-on-accent" : "bg-dim"}`} />
+                <span aria-hidden="true" className={`size-1.5 rounded-full ${recruiter ? "bg-accent shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_25%,transparent)]" : "border border-dim"}`} />
                 Recruiter mode
               </button>
             )}
