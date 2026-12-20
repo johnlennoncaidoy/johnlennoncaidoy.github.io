@@ -37,7 +37,7 @@ export function Settings({ themeId, glassFx, onTry, onTryGlassFx, onApply, onCan
   const currentName = lookName(current, glassFx);
   const originalName = lookName(original, startFx);
   // "Changed" means the page looks different from when the window opened
-  const changed = currentName !== originalName;
+  const changed = currentName !== originalName || glassFx.buttons !== startFx.buttons;
   const cancel = () => onCancel(startId, startFx);
 
   useEffect(() => {

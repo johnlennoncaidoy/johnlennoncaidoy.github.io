@@ -107,6 +107,18 @@ export const GLASS_VARIANTS = [
   { key: "premium", name: "Premium gradient" },
 ];
 
+/* Button styles a visitor can pick while Liquid Glass is on (see index.css,
+   "Glass buttons"). "standard" keeps the normal buttons. */
+export const GLASS_BUTTONS = [
+  { key: "standard", name: "Standard" },
+  { key: "clear",    name: "Clear pill" },
+  { key: "bezel",    name: "Glass bezel" },
+  { key: "gel",      name: "Gel" },
+  { key: "frost",    name: "Frosted outlines" },
+  { key: "lens",     name: "Liquid lens" },
+  { key: "apple",    name: "Apple glass" },
+];
+
 /* The theme for a glass variation in a mode, e.g. findGlassTheme("neon", "light") */
 export const findGlassTheme = (key, mode) => THEMES.find((t) => t.glass === key && t.mode === mode);
 

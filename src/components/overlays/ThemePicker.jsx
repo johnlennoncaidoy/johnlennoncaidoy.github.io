@@ -23,7 +23,7 @@
    ===================================================================== */
 import { useRef, useState } from "react";
 import { storage } from "../../lib/browser";
-import { DEFAULT_THEME_ID, GLASS_VARIANTS, THEMES, findGlassTheme } from "../../data/themes";
+import { DEFAULT_THEME_ID, GLASS_BUTTONS, GLASS_VARIANTS, THEMES, findGlassTheme } from "../../data/themes";
 import { themeVars } from "../../hooks/useTheme";
 
 function ThemeCard({ theme, selected, focusable, onSelect }) {
@@ -77,6 +77,38 @@ function ThemeCard({ theme, selected, focusable, onSelect }) {
 }
 
 const CLASSIC = THEMES.filter((t) => !t.glass);
+
+/* "Button style": how buttons look while Liquid Glass is on. The chips
+   are outlined buttons themselves, so they already show the chosen style. */
+function GlassButtons({ fx, onChange, glassOn }) {
+  return (
+    <div className="mb-5">
+      <p id="glass-btn-label" className="m-0 text-[15px] font-semibold">Button style</p>
+      <p className="mt-0 mb-2.5 text-sm text-dim">
+        {glassOn ? "Pick how buttons look with Liquid Glass." : "Shows when Liquid Glass is on (a glass theme or the glass effect)."}
+      </p>
+      <div role="group" aria-labelledby="glass-btn-label" className="flex flex-wrap gap-2">
+        {GLASS_BUTTONS.map((b) => {
+          const active = fx.buttons === b.key;
+          return (
+            <button
+              key={b.key}
+              type="button"
+              aria-pressed={active}
+              onClick={(e) => onChange({ ...fx, buttons: b.key }, e.currentTarget)}
+              className={`min-h-9 cursor-pointer rounded-full border border-line bg-transparent px-3 text-sm transition-colors ${
+                active ? "font-semibold text-ink ring-2 ring-accent" : "text-soft hover:border-dim hover:text-ink"
+              }`}
+            >
+              {active && <span aria-hidden="true" className="mr-1 text-accent">✓</span>}
+              {b.name}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 const TIP_STORAGE_KEY = "portfolio.glassTip"; // "hidden" once closed
 
 /* The "Glass effect" on / off switch plus its 4 variation buttons */
@@ -123,7 +155,7 @@ function GlassEffect({ fx, onChange, themeName, themeIsGlass }) {
               key={v.key}
               type="button"
               aria-pressed={active}
-              onClick={(e) => onChange({ on: true, variant: v.key }, e.currentTarget)}
+              onClick={(e) => onChange({ ...fx, on: true, variant: v.key }, e.currentTarget)}
               className={`min-h-9 cursor-pointer rounded-full border px-3 text-sm transition-colors ${
                 active ? "border-accent bg-accent font-medium text-on-accent" : "border-line bg-transparent text-soft hover:border-dim hover:text-ink"
               }`}
@@ -214,6 +246,7 @@ export function ThemePicker({ themeId, onChange, glassFx, onGlassFx, showTip = f
       {onGlassFx && (
         <GlassEffect fx={glassFx} onChange={onGlassFx} themeName={current?.name} themeIsGlass={Boolean(current?.glass)} />
       )}
+      {onGlassFx && <GlassButtons fx={glassFx} onChange={onGlassFx} glassOn={Boolean(current?.glass) || glassFx.on} />}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <p className="m-0 text-[15px] font-semibold">Full glass themes <span className="font-normal text-dim">(slate and coral)</span></p>
         <div role="group" aria-label="Liquid Glass mode" className="inline-flex rounded-full border border-line p-0.5">

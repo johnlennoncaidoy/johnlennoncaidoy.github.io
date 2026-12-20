@@ -367,6 +367,108 @@ html[data-glass="premium"] { --glass-blur: 18px; }
   }
 }
 
+/* 4. Glass BUTTON STYLES (the visitor picks one under "Button style" in
+   the Themes window; saved with the glass effect). Only used while Liquid
+   Glass is on: useTheme.js sets data-glass-buttons on <html> then.
+   "Main" buttons = solid ones (See my work, Apply, Send...).
+   "Outlined" buttons = Cancel, Surprise me, filters, close ×...
+   Text is always either the theme's main text colour on a light glass
+   tint, or the theme's own "text on accent" pair, so it stays 4.5:1+.
+   Light themes are matched with html[style*="color-scheme: light"]
+   (useTheme.js writes the mode there). */
+
+/* clear: clear glass pills, no colour fill (closest to iOS) */
+:is(html[data-glass-buttons="clear"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="clear"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) {
+  border-radius: 999px;
+  border-color: rgb(255 255 255 / 0.35);
+  background-color: rgb(255 255 255 / 0.12);
+  background-image: none;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 8px 24px -10px rgb(0 0 0 / 0.45);
+}
+:is(html[data-glass-buttons="clear"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"])) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 color-mix(in srgb, var(--accent) 70%, transparent), 0 8px 24px -10px rgb(0 0 0 / 0.45); }
+:is(html[style*="color-scheme: light"][data-glass-buttons="clear"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[style*="color-scheme: light"][data-glass-buttons="clear"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) { background-color: rgb(255 255 255 / 0.5); border-color: rgb(255 255 255 / 0.85); }
+
+/* bezel: solid accent button inside a see-through glass frame */
+html[data-glass-buttons="bezel"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 5px rgb(255 255 255 / 0.14), 0 0 0 6px rgb(255 255 255 / 0.32), 0 12px 26px -12px rgb(0 0 0 / 0.5);
+}
+html[style*="color-scheme: light"][data-glass-buttons="bezel"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) { box-shadow: 0 0 0 5px rgb(255 255 255 / 0.6), 0 0 0 6px rgb(15 23 42 / 0.10), 0 12px 26px -14px rgb(15 23 42 / 0.35); }
+html[data-glass-buttons="bezel"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]):hover { filter: brightness(1.06); }
+html[data-glass-buttons="bezel"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]) { background-color: rgb(255 255 255 / 0.07); border-color: rgb(255 255 255 / 0.25); }
+html[style*="color-scheme: light"][data-glass-buttons="bezel"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]) { background-color: rgb(255 255 255 / 0.45); border-color: rgb(15 23 42 / 0.14); }
+
+/* gel: glossy accent pill. The shine stops above the text. */
+html[data-glass-buttons="gel"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) {
+  border-radius: 999px;
+  background-color: var(--accent);
+  border-color: rgb(255 255 255 / 0.35);
+  color: var(--on-accent);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.05) 28%, rgb(255 255 255 / 0) 40%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -2px 6px rgb(0 0 0 / 0.18), 0 10px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+html[data-glass-buttons="gel"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]) { border-radius: 999px; background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), transparent 45%); }
+
+/* frost: main buttons as they are today, outlined ones frosted */
+html[data-glass-buttons="frost"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]) { background-color: rgb(255 255 255 / 0.10); border-color: rgb(255 255 255 / 0.28); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
+html[style*="color-scheme: light"][data-glass-buttons="frost"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]) { background-color: rgb(255 255 255 / 0.5); border-color: rgb(255 255 255 / 0.9); box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgb(15 23 42 / 0.3); }
+
+/* lens: thick clear glass, light on the top edge, accent glow along the
+   bottom, and a light sweep across it on hover */
+:is(html[data-glass-buttons="lens"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="lens"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) {
+  border-radius: 14px;
+  border-color: rgb(255 255 255 / 0.18);
+  background-color: rgb(255 255 255 / 0.08);
+  background-image: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  transition: background-position 0.6s ease, transform 0.15s;
+  box-shadow: inset 0 10px 18px -12px rgb(255 255 255 / 0.7), inset 0 -10px 18px -14px color-mix(in srgb, var(--accent) 80%, transparent), 0 10px 26px -14px rgb(0 0 0 / 0.55);
+}
+:is(html[data-glass-buttons="lens"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="lens"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])):hover { background-position: 0 0; }
+:is(html[style*="color-scheme: light"][data-glass-buttons="lens"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[style*="color-scheme: light"][data-glass-buttons="lens"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) { background-color: rgb(255 255 255 / 0.4); border-color: rgb(255 255 255 / 0.9); }
+
+/* apple: Apple-style Liquid Glass capsules. Bright rim on two corners,
+   a faint accent tint on main buttons, a springy grow when pressed. In
+   Chrome / Edge the glass also bends what's behind it (SVG filter
+   #lg-refract in index.html); other browsers get the blur only. */
+:is(html[data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="apple"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) {
+  border-radius: 999px;
+  border-color: rgb(255 255 255 / 0.4);
+  background-color: rgb(255 255 255 / 0.06);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.18), transparent 40%, transparent 65%, rgb(255 255 255 / 0.10));
+  color: var(--ink);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+  box-shadow: inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.75), inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.55), inset 0 0 16px rgb(255 255 255 / 0.12), 0 6px 18px -6px rgb(0 0 0 / 0.45);
+}
+html[data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) { background-color: color-mix(in srgb, var(--accent) 20%, rgb(255 255 255 / 0.06)); }
+:is(html[style*="color-scheme: light"][data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[style*="color-scheme: light"][data-glass-buttons="apple"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) { background-color: rgb(255 255 255 / 0.3); border-color: rgb(255 255 255 / 0.9); box-shadow: inset 1.5px 1.5px 1px -0.5px #fff, inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.9), inset 0 0 16px rgb(255 255 255 / 0.5), 0 6px 18px -8px rgb(15 23 42 / 0.35); }
+html[style*="color-scheme: light"][data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) { background-color: color-mix(in srgb, var(--accent) 16%, rgb(255 255 255 / 0.3)); }
+:is(html[data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="apple"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])):active { transform: scale(1.06); }
+
+/* Glass styles keep their look on hover (instead of the normal hover colours) */
+:is(html[data-glass-buttons="clear"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="lens"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"])):hover { color: var(--ink); border-color: rgb(255 255 255 / 0.5); }
+
+/* Blur behind the see-through styles */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(html[data-glass-buttons="clear"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="clear"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]), html[data-glass-buttons="bezel"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]), html[data-glass-buttons="frost"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]), html[data-glass-buttons="lens"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="lens"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) {
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+  }
+  :is(html[data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="apple"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) {
+    -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.1);
+    backdrop-filter: blur(3px) saturate(180%) brightness(1.1);
+  }
+}
+@supports (backdrop-filter: url(#lg-refract)) {
+  :is(html[data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="apple"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) { backdrop-filter: url(#lg-refract) blur(1.5px) saturate(180%) brightness(1.1); }
+}
+
 /* "Reduce transparency" is on: solid panels again, no blur, no art */
 @media (prefers-reduced-transparency: reduce) {
   html[data-glass] body {
@@ -379,6 +481,15 @@ html[data-glass="premium"] { --glass-blur: 18px; }
     backdrop-filter: none !important;
   }
   html[data-glass-art] body::before { display: none; }
+  /* Glass button styles: same look, but on the solid panel colour */
+  :is(html[data-glass-buttons="clear"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="clear"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]), html[data-glass-buttons="lens"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]), html[data-glass-buttons="lens"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]), html[data-glass-buttons="apple"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]), html[data-glass-buttons="bezel"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"]), html[data-glass-buttons="frost"] :is(a, button).border.border-line:is(.bg-transparent, [class*="bg-panel"])) { background-color: var(--panel); }
+  html[data-glass-buttons="apple"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) { background-color: color-mix(in srgb, var(--accent) 20%, var(--panel)); }
+  html[data-glass-buttons="bezel"] :is(a, button):is(.bg-ink, .bg-accent):not(.size-1\.5, .size-3, [role="switch"]) { box-shadow: 0 0 0 5px var(--plate), 0 0 0 6px var(--line); }
+}
+
+/* Reduce motion: no press bounce or light sweep */
+@media (prefers-reduced-motion: reduce) {
+  html[data-glass-buttons] :is(a, button):active { transform: none; }
 }
 
 

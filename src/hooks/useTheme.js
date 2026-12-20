@@ -29,12 +29,13 @@
    ===================================================================== */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { DEFAULT_THEME_ID, GLASS_VARIANTS, THEMES, THEME_KEYS } from "../data/themes";
+import { DEFAULT_THEME_ID, GLASS_BUTTONS, GLASS_VARIANTS, THEMES, THEME_KEYS } from "../data/themes";
 import { storage } from "../lib/browser";
 
 const THEME_STORAGE_KEY = "portfolio.theme";
-const GLASS_FX_STORAGE_KEY = "portfolio.glassEffect"; // e.g. "on:neon" or "off:apple"
+const GLASS_FX_STORAGE_KEY = "portfolio.glassEffect"; // e.g. "on:neon:apple" (on/off : variation : button style)
 const GLASS_KEYS = GLASS_VARIANTS.map((v) => v.key);
+const BUTTON_KEYS = GLASS_BUTTONS.map((b) => b.key);
 const SERIF = '"Newsreader", Georgia, "Times New Roman", serif'; // same as --font-display in index.css
 
 /* Finds a theme by id, falling back to the default theme. */
@@ -52,11 +53,17 @@ export function themeVars(theme) {
   return vars;
 }
 
-/* The saved glass effect, e.g. "on:neon" -> { on: true, variant: "neon" }.
-   Anything unknown falls back to "off, Apple-inspired". */
+/* The saved glass effect, e.g. "on:neon:apple" ->
+   { on: true, variant: "neon", buttons: "apple" }. The button style is
+   used by the Liquid Glass themes too. Anything unknown falls back to
+   "off, Apple-inspired, standard buttons". */
 function readGlassFx() {
-  const [state, variant] = (storage.get(GLASS_FX_STORAGE_KEY) || "").split(":");
-  return { on: state === "on", variant: GLASS_KEYS.includes(variant) ? variant : GLASS_KEYS[0] };
+  const [state, variant, buttons] = (storage.get(GLASS_FX_STORAGE_KEY) || "").split(":");
+  return {
+    on: state === "on",
+    variant: GLASS_KEYS.includes(variant) ? variant : GLASS_KEYS[0],
+    buttons: BUTTON_KEYS.includes(buttons) ? buttons : "standard",
+  };
 }
 
 /* A hex colour with transparency: ("#1f2229", 0.72) -> "#1f2229b8" */
@@ -99,9 +106,11 @@ function applyTheme(theme, fx) {
     root.style.setProperty("--glass-plate", glass.plate);
     root.style.setProperty("--glass-line", glass.line);
     root.style.setProperty("--glass-art-strength", String(glass.art));
+    root.dataset.glassButtons = fx.buttons; // the visitor's button style, see index.css
   } else {
     delete root.dataset.glass;
     delete root.dataset.glassArt;
+    delete root.dataset.glassButtons;
     ["--glass-panel", "--glass-plate", "--glass-line", "--glass-art-strength"].forEach((key) => root.style.removeProperty(key));
   }
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme.colors[0]);
@@ -143,7 +152,7 @@ export function useTheme() {
     storage.set(THEME_STORAGE_KEY, String(themeId));
   }, [themeId]);
   useEffect(() => {
-    storage.set(GLASS_FX_STORAGE_KEY, `${glassFx.on ? "on" : "off"}:${glassFx.variant}`);
+    storage.set(GLASS_FX_STORAGE_KEY, `${glassFx.on ? "on" : "off"}:${glassFx.variant}:${glassFx.buttons}`);
   }, [glassFx]);
 
   // The animation that is playing right now (if any)
