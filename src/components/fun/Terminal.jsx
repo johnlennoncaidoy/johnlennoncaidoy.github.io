@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { TERMINAL_LINES } from "../../data/content";
 import { useInView } from "../../hooks/useInView";
-import { prefersReducedMotion } from "../../lib/browser";
+import { isRecruiterMode, prefersReducedMotion } from "../../lib/browser";
 
 const TYPING_SPEED_MS = 22; // time per letter
 const LINE_PAUSE_MS = 280;  // pause between lines
@@ -34,6 +34,11 @@ export function Terminal({ paused }) {
 
   useEffect(() => {
     if (!inView || paused || pos.line >= TERMINAL_LINES.length) return;
+    // Recruiter mode or "Animations: Reduced": show the whole text at once
+    if (isRecruiterMode() || prefersReducedMotion()) {
+      setPos({ line: TERMINAL_LINES.length, letters: 0 }); // eslint-disable-line react-hooks/set-state-in-effect
+      return;
+    }
     const current = TERMINAL_LINES[pos.line];
     const lineDone = pos.letters >= current.text.length;
     const timer = setTimeout(
@@ -48,7 +53,7 @@ export function Terminal({ paused }) {
       <div aria-hidden="true" className="border-b border-line px-4 py-2.5 font-mono text-xs text-dim">
         ~/lennon $ cat intro.log
       </div>
-      <pre className="m-0 min-h-[9.8em] whitespace-pre-wrap px-4 pt-3.5 pb-4 font-mono text-[13px] leading-[1.75] text-soft [overflow-wrap:anywhere]">
+      <pre className="m-0 min-h-[9.8em] whitespace-pre-wrap px-4 pt-3.5 pb-4 font-mono text-[0.8125rem] leading-[1.75] text-soft [overflow-wrap:anywhere]">
         {TERMINAL_LINES.slice(0, pos.line).map((line, i) => <Line key={i} line={line} text={line.text} />)}
         {pos.line < TERMINAL_LINES.length && (
           <Line line={TERMINAL_LINES[pos.line]} text={TERMINAL_LINES[pos.line].text.slice(0, pos.letters)} />

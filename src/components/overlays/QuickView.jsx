@@ -52,21 +52,21 @@ export function QuickView({ onClose }) {
           <div className="flex items-center gap-3">
             <img src={publicFile(PROFILE.photo)} alt="" className="size-12 rounded-full object-cover object-[50%_20%]" />
             <div>
-              <h2 id="quick-title" className="text-[26px]">{QUICK_VIEW.title}</h2>
+              <h2 id="quick-title" className="text-[1.625rem]">{QUICK_VIEW.title}</h2>
               <p className="m-0 text-xs text-dim">{PROFILE.fullName}</p>
             </div>
           </div>
           <button ref={closeRef} type="button" aria-label="Close summary" onClick={onClose}
-            className="size-11 shrink-0 cursor-pointer rounded-[4px] border border-line bg-transparent text-[22px] text-ink">×</button>
+            className="size-11 shrink-0 cursor-pointer rounded-[4px] border border-line bg-transparent text-[1.375rem] text-ink">×</button>
         </div>
 
-        <p className="mt-4 mb-4 text-[15px] text-soft">{QUICK_VIEW.lead}</p>
+        <p className="mt-4 mb-4 text-[0.9375rem] text-soft">{QUICK_VIEW.lead}</p>
 
         <dl className="m-0 grid border-t border-line">
           {QUICK_VIEW.rows.map((row) => (
             <div key={row.label} className="grid gap-x-4 gap-y-0.5 border-b border-line py-2.5 sm:grid-cols-[6.5em_minmax(0,1fr)]">
-              <dt className="font-mono text-[11px] tracking-[0.06em] text-dim uppercase sm:pt-[3px]">{row.label}</dt>
-              <dd className="m-0 text-[14.5px] text-soft">{row.value}</dd>
+              <dt className="font-mono text-[0.6875rem] tracking-[0.06em] text-dim uppercase sm:pt-[3px]">{row.label}</dt>
+              <dd className="m-0 text-[0.90625rem] text-soft">{row.value}</dd>
             </div>
           ))}
         </dl>

@@ -38,10 +38,10 @@ function ThemeCard({ theme, selected, focusable, onSelect }) {
         className={`flex aspect-[16/10] flex-col bg-bg px-3 py-2.5 text-ink tex-${theme.texture || "none"} ${theme.glass ? "glass-preview" : ""}`}
       >
         <span className="h-1.5 w-full rounded-[2px] border border-line bg-panel" />
-        <span className="mt-2 font-display text-[22px] leading-none tracking-[-0.03em]">
+        <span className="mt-2 font-display text-[1.375rem] leading-none tracking-[-0.03em]">
           Lennon<span className="text-accent">.</span>
         </span>
-        <span className="mt-1.5 font-display text-[11px] text-soft italic">
+        <span className="mt-1.5 font-display text-[0.6875rem] text-soft italic">
           I find the <mark className={`hl-${theme.highlight || "marker"} text-inherit`}>bug</mark>
         </span>
         <span className="mt-auto flex items-center gap-1.5">
@@ -55,7 +55,7 @@ function ThemeCard({ theme, selected, focusable, onSelect }) {
       <span className="flex min-h-12 items-center justify-between gap-2 border-t border-line px-3 py-1.5">
         <span className="min-w-0 leading-tight">{theme.short || theme.name}</span>
         {selected ? (
-          <em className="grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[11px] leading-none font-bold text-on-accent not-italic">
+          <em className="grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[0.6875rem] leading-none font-bold text-on-accent not-italic">
             <span aria-hidden="true">✓</span>
             <span className="sr-only">Selected</span>
           </em>
@@ -112,7 +112,7 @@ export function ThemePicker({ themeId, onChange }) {
       {/* ---------- Liquid Glass group ---------- */}
       <div className="mt-6 mb-3 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-5">
         <div>
-          <h3 className="m-0 text-[22px]">Liquid Glass</h3>
+          <h3 className="m-0 text-[1.375rem]">Liquid Glass</h3>
           <p className="m-0 text-sm text-dim">Frosted, see-through panels in slate and coral. Four variations.</p>
         </div>
         <div role="group" aria-label="Liquid Glass mode" className="inline-flex rounded-full border border-line p-0.5">

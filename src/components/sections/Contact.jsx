@@ -32,7 +32,7 @@ function ContactValue({ link }) {
 export function Contact({ number }) {
   return (
     <Section id="contact" number={number} title={CONTACT.heading} tone="accent">
-      <p className="max-w-[30em] font-display text-[clamp(22px,2.3vw,28px)] leading-[1.4]">{CONTACT.text}</p>
+      <p className="max-w-[30em] font-display text-[clamp(1.375rem,2.3vw,1.75rem)] leading-[1.4]">{CONTACT.text}</p>
       <Reveal as="ul" className="mt-8 mb-0 list-none border-t border-line p-0">
         {CONTACT.links.map((link) => (
           <li key={link.label} className="grid min-h-15 items-center border-b border-line py-2.5 sm:grid-cols-[8em_minmax(0,1fr)] sm:gap-4 sm:py-0">

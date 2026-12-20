@@ -29,7 +29,7 @@ function Portrait() {
           <i className="size-2.5 rounded-full bg-[#ef6b6b]" />
           <i className="size-2.5 rounded-full bg-warn" />
           <i className="size-2.5 rounded-full bg-pass" />
-          <span className="ml-auto font-mono text-[11px] text-dim">lennon.jpg</span>
+          <span className="ml-auto font-mono text-[0.6875rem] text-dim">lennon.jpg</span>
         </div>
         <picture className="block">
           {PROFILE.photoWebp && <source srcSet={publicFile(PROFILE.photoWebp)} type="image/webp" />}
@@ -77,8 +77,8 @@ function QuickFact({ fact }) {
   }
   return (
     <div className="border-line py-5 pr-3 max-lg:[&:nth-child(n+3)]:border-t lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0 max-lg:even:border-l max-lg:even:pl-4">
-      <dt className="font-mono text-[11.5px] tracking-[0.06em] text-dim uppercase">{fact.label}</dt>
-      <dd className="m-0 mt-1.5 font-display text-[clamp(20px,2.2vw,26px)] leading-tight">{value}</dd>
+      <dt className="font-mono text-[0.71875rem] tracking-[0.06em] text-dim uppercase">{fact.label}</dt>
+      <dd className="m-0 mt-1.5 font-display text-[clamp(1.25rem,2.2vw,1.625rem)] leading-tight">{value}</dd>
     </div>
   );
 }
@@ -99,15 +99,15 @@ export function Hero({ welcomeOpen }) {
                 {PROFILE.availability}
               </p>
             )}
-            <p className="relative z-[5] mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[15px]">
+            <p className="relative z-[5] mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[0.9375rem]">
               <span className="font-medium text-ink">{PROFILE.fullName}</span>
               <span aria-hidden="true" className="text-line max-sm:hidden">/</span>
               <RoleCycler roles={PROFILE.roles} className="text-dim max-sm:basis-full" />
             </p>
-            <h1 className="text-[clamp(64px,12vw,156px)] leading-[0.9] tracking-[-0.035em] [animation-delay:60ms]">
+            <h1 className="text-[clamp(4rem,12vw,9.75rem)] leading-[0.9] tracking-[-0.035em] [animation-delay:60ms]">
               {PROFILE.name}<span className="text-accent">.</span>
             </h1>
-            <p className="my-5 max-w-[18em] font-display text-[clamp(24px,3vw,36px)] leading-[1.2] italic [animation-delay:120ms]">
+            <p className="my-5 max-w-[18em] font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.2] italic [animation-delay:120ms]">
               {splitStars(PROFILE.pitch).map((part, i) =>
                 part.mark ? <mark key={i} className="highlight text-inherit">{part.text}</mark> : part.text
               )}
@@ -121,7 +121,7 @@ export function Hero({ welcomeOpen }) {
               )}
               {/* Opens a compact one-screen summary (QuickView.jsx) */}
               <button type="button" onClick={() => setQuickOpen(true)} aria-haspopup="dialog"
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono text-[13px] text-dim transition-colors hover:text-ink">
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono text-[0.8125rem] text-dim transition-colors hover:text-ink">
                 <span aria-hidden="true" className="text-accent">⏱</span> 60-second summary
               </button>
             </div>

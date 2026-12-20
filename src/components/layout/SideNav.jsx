@@ -14,21 +14,14 @@
      and its icon spins in. The small label above the rail changes too.
    - Clicking any item scrolls smoothly to its section.
 
-   To add, remove or rename items, edit NAV_ITEMS below. Each id must
-   match a section id in App.jsx, and each needs an icon in navIcons.jsx.
+   The items come from data/sections.js (the same list App.jsx uses to
+   draw the sections, so the order always matches the page, also in
+   Recruiter mode). Each id needs an icon in navIcons.jsx.
    ===================================================================== */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import { NavIcons } from "./navIcons";
 
-const NAV_ITEMS = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "playbook", label: "Playbook" },
-  { id: "contact", label: "Contact" },
-];
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -47,8 +40,8 @@ function RailLabel({ children, delay }) {
   );
 }
 
-export function SideNav({ onOpenSettings }) {
-  const ids = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
+export function SideNav({ sections: NAV_ITEMS, onOpenSettings }) {
+  const ids = useMemo(() => NAV_ITEMS.map((item) => item.id), [NAV_ITEMS]);
   const { active, scrollToId } = useActiveSection(ids);
   // Clicking an item: stop the browser's own jump, then scroll smoothly
   const goTo = (event, id) => { event.preventDefault(); scrollToId(id); };
@@ -93,7 +86,7 @@ export function SideNav({ onOpenSettings }) {
           The key makes React redraw it on every change, replaying the animation. */}
       <p
         aria-live="polite"
-        className={`m-0 flex items-baseline gap-1.5 rounded-full border border-line bg-panel/90 px-3 py-1 font-mono text-[11px] leading-none tracking-[0.08em] text-dim uppercase shadow-[0_4px_16px_rgb(0_0_0/0.12)] backdrop-blur-md transition-opacity duration-300 md:flex-col md:items-end md:gap-1 md:rounded-xl md:px-2.5 md:py-1.5 md:text-[10px] md:tracking-[0.06em] ${
+        className={`m-0 flex items-baseline gap-1.5 rounded-full border border-line bg-panel/90 px-3 py-1 font-mono text-[0.6875rem] leading-none tracking-[0.08em] text-dim uppercase shadow-[0_4px_16px_rgb(0_0_0/0.12)] backdrop-blur-md transition-opacity duration-300 md:flex-col md:items-end md:gap-1 md:rounded-xl md:px-2.5 md:py-1.5 md:text-[0.625rem] md:tracking-[0.06em] ${
           current && !menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -123,23 +116,23 @@ export function SideNav({ onOpenSettings }) {
                   href={`#${item.id}`}
                   onClick={(e) => { setMenuOpen(false); goTo(e, item.id); }}
                   aria-current={isActive ? "location" : undefined}
-                  className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-[15px] font-medium no-underline ${
+                  className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-[0.9375rem] font-medium no-underline ${
                     isActive ? "bg-accent text-on-accent" : "text-ink active:bg-line/60"
                   }`}
                 >
                   <Icon className="size-[19px]" />
                   <span className="flex-1">{item.label}</span>
-                  <span className="font-mono text-[11px] opacity-70">{pad(i + 1)}</span>
+                  <span className="font-mono text-[0.6875rem] opacity-70">{pad(i + 1)}</span>
                 </a>
               </li>
             );
           })}
         </ul>
         <div className="mx-3 my-2 h-px bg-ink/25" />
-        {!atTop && <button type="button" onClick={toTop} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
+        {!atTop && <button type="button" onClick={toTop} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[0.9375rem] font-medium text-ink active:bg-line/60">
           <NavIcons.top className="size-[19px]" /> Back to top
         </button>}
-        <button type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[15px] font-medium text-ink active:bg-line/60">
+        <button type="button" onClick={() => { setMenuOpen(false); onOpenSettings(); }} className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-0 bg-transparent px-3 text-left text-[0.9375rem] font-medium text-ink active:bg-line/60">
           <NavIcons.themes className="size-[19px]" /> Themes
         </button>
       </div>

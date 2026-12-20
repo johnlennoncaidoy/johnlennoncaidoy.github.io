@@ -56,6 +56,10 @@
 }
 
 @theme {
+  /* Spacing in pixels (Tailwind's default is 0.25rem, which is 4px at the
+     normal text size). Pinned so the "Text size" preference makes only the
+     text bigger or smaller, not every gap and padding. */
+  --spacing: 4px;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -111,7 +115,7 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.65 var(--font-sans);
+    font: 1rem/1.65 var(--font-sans); /* rem, so the Text size preference scales it */
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -375,9 +379,40 @@ html[data-glass="premium"] { --glass-blur: 18px; }
 
 
 /* ---------------------------------------------------------------------
+   4d. VISITOR PREFERENCES  (Themes & preferences window, usePreferences.js)
+   Each one is a data attribute on <html>; with the defaults there is no
+   attribute, so none of this applies and the page looks as before.
+   --------------------------------------------------------------------- */
+
+/* Text size. All text sizes are in rem, so changing the root size scales
+   the text. Spacing is pinned in px (--spacing above), so it doesn't grow. */
+html[data-text="small"] { font-size: 90%; }
+html[data-text="large"] { font-size: 115%; }
+
+/* Spacing: Compact. Sections get less space above and below, and every
+   gap, margin and padding inside the page is about 15% smaller (Tailwind
+   spacing is a multiple of --spacing). Buttons, links and form fields keep
+   the normal spacing, so they stay easy to tap. */
+html[data-density="compact"] main section[data-section="normal"] { padding-block: clamp(36px, 4.5vw, 62px); }
+html[data-density="compact"] main section[data-section="compact"] { padding-block: clamp(28px, 3.2vw, 46px); }
+html[data-density="compact"] main { --spacing: 3.4px; }
+html[data-density="compact"] main :is(a, button, input, select, textarea) { --spacing: 4px; }
+
+/* Recruiter mode: the tool strip stands still (same list, not hidden), and
+   menu jumps stop below the summary bar (RecruiterBar.jsx, 56px tall) */
+html[data-recruiter="on"] .animate-ticker { animation-play-state: paused; }
+html[data-recruiter="on"] { scroll-padding-top: 80px; }
+
+/* ---------------------------------------------------------------------
    5. REDUCE MOTION
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* The same when the visitor picks Animations: Reduced (usePreferences.js) */
+html[data-motion="reduce"] { scroll-behavior: auto; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
 }

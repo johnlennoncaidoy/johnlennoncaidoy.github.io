@@ -20,7 +20,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../lib/browser";
 
-const LANDING_OFFSET = 24; // matches scroll-padding-top in index.css
+// Where a section lands: the page's scroll-padding-top from index.css
+// (24px, or more in Recruiter mode so the summary bar doesn't cover it)
+const landingOffset = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 24;
 
 export function useActiveSection(ids) {
   const [active, setActive] = useState("");
@@ -72,7 +74,7 @@ export function useActiveSection(ids) {
     const startedAt = performance.now();
     const settle = () => {
       window.removeEventListener("scroll", onScroll);
-      const off = el.getBoundingClientRect().top - LANDING_OFFSET;
+      const off = el.getBoundingClientRect().top - landingOffset();
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (Math.abs(off) > 4 && !atBottom) window.scrollBy({ top: off, behavior: "auto" }); // nudge into place
       lockedTo.current = "";

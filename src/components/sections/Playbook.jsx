@@ -41,7 +41,7 @@ function useTabKeys(count, selected, onSelect) {
 /* Small "SIMULATED" label, used on every incident */
 function SimulatedBadge() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-dim px-2.5 py-0.5 font-mono text-[11px] tracking-[0.08em] text-soft uppercase">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-dim px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.08em] text-soft uppercase">
       Simulated
     </span>
   );
@@ -52,7 +52,7 @@ function Bullets({ items }) {
   return (
     <ul className="m-0 grid list-none gap-2.5 p-0">
       {items.map((line) => (
-        <li key={line} className="grid grid-cols-[10px_minmax(0,1fr)] gap-x-3 text-[15px] text-soft">
+        <li key={line} className="grid grid-cols-[10px_minmax(0,1fr)] gap-x-3 text-[0.9375rem] text-soft">
           <span aria-hidden="true" className="mt-[9px] size-1.5 rounded-full bg-accent" />
           {line}
         </li>
@@ -66,7 +66,7 @@ function TicketLog({ incident, stage }) {
   return (
     <ol className="m-0 grid list-none gap-2 p-0">
       {incident.log.slice(0, stage + 1).map((line, i) => (
-        <li key={line} className={`grid grid-cols-[12px_minmax(0,1fr)] gap-x-2 font-mono text-[11.5px] leading-snug ${
+        <li key={line} className={`grid grid-cols-[12px_minmax(0,1fr)] gap-x-2 font-mono text-[0.71875rem] leading-snug ${
           i === stage ? "animate-test text-ink" : "text-dim"
         }`}>
           <span aria-hidden="true" className={`mt-[5px] size-1.5 rounded-full ${i === stage ? "bg-accent" : "bg-line"}`} />
@@ -80,7 +80,7 @@ function TicketLog({ incident, stage }) {
 function StatusChip({ stage }) {
   const closed = stage === TICKET_STATUS.length - 1;
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] tracking-[0.06em] uppercase ${
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.06em] uppercase ${
       closed ? "border border-accent text-accent" : "bg-accent text-on-accent"
     }`}>
       {closed ? "✓ " : ""}{TICKET_STATUS[stage]}
@@ -131,11 +131,11 @@ export function Playbook({ number }) {
                   active ? "border-accent bg-panel" : "border-line bg-transparent hover:border-dim"
                 }`}
               >
-                <span className="flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] uppercase">
+                <span className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.06em] uppercase">
                   <span className={`size-2 rounded-full ${item.severity === "High" ? "bg-accent" : "bg-warn"}`} aria-hidden="true" />
                   <span className="text-dim">INC-{pad(i + 1)} · {item.severity}</span>
                 </span>
-                <span className={`mt-1 block text-[15px] leading-snug font-medium ${active ? "text-ink" : "text-soft"}`}>{item.title}</span>
+                <span className={`mt-1 block text-[0.9375rem] leading-snug font-medium ${active ? "text-ink" : "text-soft"}`}>{item.title}</span>
               </button>
             );
           })}
@@ -171,7 +171,7 @@ export function Playbook({ number }) {
                 }`}>
                   {done ? "✓" : pad(i + 1)}
                 </span>
-                <span className={`text-[13.5px] leading-tight font-medium ${active ? "text-ink" : "text-soft"}`}>{item.name}</span>
+                <span className={`text-[0.84375rem] leading-tight font-medium ${active ? "text-ink" : "text-soft"}`}>{item.name}</span>
               </button>
             );
           })}
@@ -186,13 +186,13 @@ export function Playbook({ number }) {
           className="mt-5 grid animate-panel-in gap-6 rounded-xl border border-line bg-panel p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_230px]"
         >
           <div className="min-w-0">
-          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[11px] tracking-[0.06em] text-dim uppercase">
+          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[0.6875rem] tracking-[0.06em] text-dim uppercase">
             <span className="lg:hidden"><StatusChip stage={stage} /></span>
             INC-{pad(pick + 1)} · {incident.app} · Stage {pad(stage + 1)} of {pad(WORKFLOW.length)}
           </p>
-          <h3 className="mt-1.5 mb-1 text-[24px]">{step.name}</h3>
+          <h3 className="mt-1.5 mb-1 text-[1.5rem]">{step.name}</h3>
           <p className="mt-0 mb-4 text-sm text-dim italic">{step.summary}</p>
-          {typeof detail === "string" ? <p className="m-0 text-[15px] text-soft">{detail}</p> : <Bullets items={detail} />}
+          {typeof detail === "string" ? <p className="m-0 text-[0.9375rem] text-soft">{detail}</p> : <Bullets items={detail} />}
 
           {/* My usual checklist for this stage, folded away to keep it short */}
           <details className="group mt-5 border-t border-line pt-3">
@@ -232,11 +232,11 @@ export function Playbook({ number }) {
               <span className="font-mono text-xs text-ink">INC-{pad(pick + 1)}</span>
               <StatusChip stage={stage} />
             </div>
-            <dl className="mt-3 mb-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-[11px]">
+            <dl className="mt-3 mb-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-mono text-[0.6875rem]">
               <dt className="text-dim">Priority</dt><dd className="m-0 text-soft">{incident.severity}</dd>
               <dt className="text-dim">App</dt><dd className="m-0 text-soft">{incident.app.replace(" (fictional)", "")}</dd>
             </dl>
-            <p className="mt-0 mb-2 font-mono text-[11px] tracking-[0.06em] text-dim uppercase">Activity</p>
+            <p className="mt-0 mb-2 font-mono text-[0.6875rem] tracking-[0.06em] text-dim uppercase">Activity</p>
             <TicketLog incident={incident} stage={stage} />
           </aside>
         </article>

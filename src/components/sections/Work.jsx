@@ -25,12 +25,12 @@ function ProjectEntry({ project, index, onOpenImage }) {
       delay={(index % 4) * 70}
       className="group grid gap-1 border-t border-line py-8 first:border-t-0 first:pt-0 sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-4"
     >
-      <span className="mb-2 font-display text-[34px] leading-none text-accent transition-transform duration-300 group-hover:translate-x-1.5 sm:mb-0 sm:text-[44px]">
+      <span className="mb-2 font-display text-[2.125rem] leading-none text-accent transition-transform duration-300 group-hover:translate-x-1.5 sm:mb-0 sm:text-[2.75rem]">
         {String(index + 1).padStart(2, "0")}
       </span>
       <div>
-        <p className="mb-1.5 text-[13px] text-dim">{project.owner}</p>
-        <h3 className={`mb-3 transition-colors group-hover:text-accent ${featured ? "text-[clamp(32px,3.6vw,44px)]" : "text-[26px] leading-[1.2]"}`}>
+        <p className="mb-1.5 text-[0.8125rem] text-dim">{project.owner}</p>
+        <h3 className={`mb-3 transition-colors group-hover:text-accent ${featured ? "text-[clamp(2rem,3.6vw,2.75rem)]" : "text-[1.625rem] leading-[1.2]"}`}>
           {project.title}
         </h3>
         {/* Optional big numbers (stats) and screenshot (image) from content.js */}
@@ -55,17 +55,17 @@ function ProjectEntry({ project, index, onOpenImage }) {
               height="800"
               className="block h-auto w-full transition-transform duration-300 group-hover/thumb:scale-[1.03]"
             />
-            <span aria-hidden="true" className="absolute right-2 bottom-2 rounded-full border border-line bg-bg/90 px-2.5 py-1 font-mono text-[11px] text-ink">
+            <span aria-hidden="true" className="absolute right-2 bottom-2 rounded-full border border-line bg-bg/90 px-2.5 py-1 font-mono text-[0.6875rem] text-ink">
               ⤢ Enlarge
             </span>
           </button>
         )}
-        <p className="mb-4 max-w-[40em] text-[15px] text-soft">
+        <p className="mb-4 max-w-[40em] text-[0.9375rem] text-soft">
           <span className="mr-1.5 font-semibold text-ink">My part</span>
           {project.myPart}
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <ul className="m-0 flex list-none flex-wrap p-0 font-mono text-[13px] text-dim">
+          <ul className="m-0 flex list-none flex-wrap p-0 font-mono text-[0.8125rem] text-dim">
             {project.tags.map((tag) => (
               <li key={tag} className="[&+&]:before:mx-2 [&+&]:before:text-line [&+&]:before:content-['/']">{tag}</li>
             ))}

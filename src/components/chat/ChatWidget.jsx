@@ -39,12 +39,12 @@ function Bubble({ msg, showSeen }) {
   const mine = !msg.from_owner;
   return (
     <li className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
-      <p className={`m-0 max-w-[85%] rounded-2xl px-3.5 py-2 text-[14px] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere] ${
+      <p className={`m-0 max-w-[85%] rounded-2xl px-3.5 py-2 text-[0.875rem] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere] ${
         mine ? "rounded-br-md bg-accent text-on-accent" : "rounded-bl-md bg-line/70 text-ink"
       }`}>
         {msg.body}
       </p>
-      <span className="mt-1 px-1 text-[11px] text-dim">
+      <span className="mt-1 px-1 text-[0.6875rem] text-dim">
         {formatTime(msg.created_at)}
         {mine && showSeen && msg.read_at && " · Seen"}
       </span>
@@ -133,7 +133,7 @@ export function ChatWidget({ hidden }) {
         <header className="flex items-center gap-3 border-b border-line bg-panel px-4 py-3">
           <img src={import.meta.env.BASE_URL + PROFILE.photo} alt="" className="size-9 rounded-full object-cover object-top" />
           <div className="min-w-0 flex-1">
-            <p className="m-0 text-[15px] font-semibold leading-tight">Chat with {PROFILE.name}</p>
+            <p className="m-0 text-[0.9375rem] font-semibold leading-tight">Chat with {PROFILE.name}</p>
             <p className="m-0 text-xs text-dim">Usually replies within a day</p>
           </div>
           <button type="button" aria-label="Close chat" onClick={() => setOpen(false)} className="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-transparent text-xl text-dim hover:bg-line/60 hover:text-ink">
@@ -163,7 +163,7 @@ export function ChatWidget({ hidden }) {
           )}
           {chat.status === "ready" && (
             <>
-              <p className="mt-0 mb-4 rounded-xl bg-panel px-3.5 py-2.5 text-[13px] text-soft">
+              <p className="mt-0 mb-4 rounded-xl bg-panel px-3.5 py-2.5 text-[0.8125rem] text-soft">
                 Hi! 👋 Leave a message and I'll reply here. Your conversation is saved in this browser, so you can come back to it.
               </p>
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
@@ -187,7 +187,7 @@ export function ChatWidget({ hidden }) {
                     className={`min-w-0 rounded-lg border bg-bg px-3 py-2 text-sm text-ink placeholder:text-dim ${triedSend && !emailOk ? "border-warn" : "border-line"}`} />
                 </div>
                 <p role={triedSend && (!nameOk || !emailOk) ? "alert" : undefined}
-                  className={`mt-1.5 mb-0 text-[11px] ${triedSend && (!nameOk || !emailOk) ? "text-warn" : "text-dim"}`}>
+                  className={`mt-1.5 mb-0 text-[0.6875rem] ${triedSend && (!nameOk || !emailOk) ? "text-warn" : "text-dim"}`}>
                   {triedSend && !nameOk ? "Please add your name."
                     : triedSend && !emailOk ? "Please add a valid email."
                     : "Name and email are required, so I can reply by email too."}
@@ -221,7 +221,7 @@ export function ChatWidget({ hidden }) {
             {/* Character counter: only appears near the limit, so it never
                 clutters short messages. Turns orange at the limit. */}
             {text.length >= COUNTER_FROM && (
-              <p id="chat-counter" aria-live="polite" className={`mt-1.5 mb-0 text-right font-mono text-[11px] ${text.length >= MAX_LENGTH ? "text-warn" : "text-dim"}`}>
+              <p id="chat-counter" aria-live="polite" className={`mt-1.5 mb-0 text-right font-mono text-[0.6875rem] ${text.length >= MAX_LENGTH ? "text-warn" : "text-dim"}`}>
                 {text.length.toLocaleString()} / {MAX_LENGTH.toLocaleString()}
                 {text.length >= MAX_LENGTH && " · limit reached"}
               </p>
@@ -244,7 +244,7 @@ export function ChatWidget({ hidden }) {
           {open ? <span className="text-2xl leading-none">×</span> : <ChatIcon className="size-6" />}
         </span>
         {chat.unread > 0 && !open && (
-          <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-[#ef4444] px-1.5 text-[11px] font-semibold leading-5 text-white">
+          <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-[#ef4444] px-1.5 text-[0.6875rem] font-semibold leading-5 text-white">
             {chat.unread}
           </span>
         )}

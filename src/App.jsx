@@ -1,9 +1,9 @@
 /* =====================================================================
    App.jsx  —  PUTS THE WHOLE PAGE TOGETHER
    =====================================================================
-   The order of the components below is the order on the page.
-   To move a section, move its line. To hide one, delete its line.
-   Section numbers (01, 02, ...) are set here, so keep them in order.
+   The main sections, their order and numbers (01, 02, ...) come from
+   data/sections.js, the same list the side navigation uses. In Recruiter
+   mode that list puts Experience and Skills first.
 
    It also keeps track of three things ("state"):
      themeId       which colour theme is on (saved, see useTheme)
@@ -11,13 +11,18 @@
      settingsOpen  whether the Themes window is open
      toast         the "$ theme apply ..." note after a theme switch
 
+     prefs         the visitor's preferences (see usePreferences)
+
    Keyboard: press T anywhere (outside text boxes) to cycle themes.
    ===================================================================== */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PROFILE } from "./data/content";
 import { findTheme, useTheme } from "./hooks/useTheme";
 import { THEMES } from "./data/themes";
 import { storage } from "./lib/browser";
+import { usePreferences } from "./hooks/usePreferences";
+import { orderedSections } from "./data/sections";
+import { RecruiterBar } from "./components/sections/RecruiterBar";
 import { Header } from "./components/layout/Header";
 import { SideNav } from "./components/layout/SideNav";
 import { Footer } from "./components/layout/Footer";
@@ -36,16 +41,25 @@ import { ChatWidget } from "./components/chat/ChatWidget";
 
 const WELCOME_STORAGE_KEY = "portfolio.welcomed";
 
+// Which component draws each section id (see data/sections.js)
+const SECTION_COMPONENTS = { work: Work, about: About, skills: Skills, experience: Experience, playbook: Playbook, contact: Contact };
+
 export default function App() {
   const { themeId, changeTheme } = useTheme();
+  const { prefs, saved: savedPrefs, tryPrefs, savePrefs, restorePrefs } = usePreferences();
+  const sections = useMemo(() => orderedSections(prefs.recruiter), [prefs.recruiter]);
   const [toast, setToast] = useState(null);
+  // Recruiter mode skips the "theme apply" note (one less distraction)
+  const showToast = useCallback((theme) => {
+    if (document.documentElement.dataset.recruiter !== "on") setToast({ theme, key: Date.now() });
+  }, []);
 
   // Switch theme with an animation, then show the "PASS" toast.
   // from = the element that was clicked (the ripple starts there).
   const switchTheme = useCallback((id, from = null, effect = "ripple") => {
     changeTheme(id, { from, effect });
-    setToast({ theme: findTheme(id), key: Date.now() });
-  }, [changeTheme]);
+    showToast(findTheme(id));
+  }, [changeTheme, showToast]);
 
   // T cycles to the next theme with the diagonal wipe (not while a window is open).
   // Refs keep the latest values without re-adding the listener.
@@ -87,34 +101,40 @@ export default function App() {
   // Themes window: try a theme (live, with the ripple), Apply keeps it and
   // shows the PASS note, Cancel puts back the theme from before (no animation).
   const tryTheme = useCallback((id, from) => changeTheme(id, { from }), [changeTheme]);
-  const applyTheme = useCallback(() => {
+  // Apply also keeps the preferences tried in the window; Cancel puts back
+  // the saved ones.
+  const applyTheme = useCallback((pendingPrefs) => {
+    savePrefs(pendingPrefs);
     setSettingsOpen(false);
-    setToast({ theme: findTheme(themeRef.current), key: Date.now() });
-  }, []);
+    showToast(findTheme(themeRef.current));
+  }, [savePrefs, showToast]);
   const cancelTheme = useCallback((originalId) => {
     changeTheme(originalId, { effect: "none" });
+    restorePrefs(savedPrefs);
     setSettingsOpen(false);
-  }, [changeTheme]);
+  }, [changeTheme, restorePrefs, savedPrefs]);
+  // The Recruiter mode pill in the header: switch and keep straight away
+  const toggleRecruiter = useCallback(() => savePrefs({ ...savedPrefs, recruiter: !savedPrefs.recruiter }), [savePrefs, savedPrefs]);
 
   // On the welcome screen: same ripple, but no toast (it's a first visit)
   const changeThemeQuiet = useCallback((id, from) => changeTheme(id, { from }), [changeTheme]);
 
   return (
     <>
-      <Header />
+      <Header recruiter={prefs.recruiter} onToggleRecruiter={toggleRecruiter} />
       <SideNav
+        sections={sections}
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
       <main>
         <Hero welcomeOpen={welcomeOpen} />
+        {prefs.recruiter && <RecruiterBar />}
         <Ticker />
-        <Work number="01" />
-        <About number="02" />
-        <Skills number="03" />
-        <Experience number="04" />
-        <Playbook number="05" />
-        <Contact number="06" />
+        {sections.map(({ id, number }) => {
+          const SectionComponent = SECTION_COMPONENTS[id];
+          return <SectionComponent key={id} number={number} />;
+        })}
       </main>
 
       <Footer />
@@ -126,6 +146,8 @@ export default function App() {
       {settingsOpen && (
         <Settings
           themeId={themeId}
+          prefs={prefs}
+          onTryPrefs={tryPrefs}
           onTry={tryTheme}
           onApply={applyTheme}
           onCancel={cancelTheme}

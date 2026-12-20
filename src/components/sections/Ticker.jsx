@@ -14,7 +14,7 @@ export function Ticker() {
     <div aria-hidden="true" className="group overflow-hidden bg-accent text-on-accent">
       <div className="flex w-max animate-ticker group-hover:[animation-play-state:paused]">
         {[...tools, ...tools].map((tool, i) => (
-          <span key={i} className="py-3.5 font-mono text-[13px] font-semibold tracking-[0.08em] whitespace-nowrap uppercase after:mx-7 after:opacity-60 after:content-['✱']">
+          <span key={i} className="py-3.5 font-mono text-[0.8125rem] font-semibold tracking-[0.08em] whitespace-nowrap uppercase after:mx-7 after:opacity-60 after:content-['✱']">
             {tool}
           </span>
         ))}

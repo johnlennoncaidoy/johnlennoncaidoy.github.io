@@ -13,10 +13,19 @@ export const storage = {
   },
 };
 
-/* True when the visitor asked their device for less motion.
+/* True when the visitor asked for less motion: in their device settings,
+   or with Animations = Reduced in the Themes & preferences window
+   (data-motion="reduce" on <html>, see usePreferences.js).
    We then skip typing, counting and sliding effects. */
 export function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return document.documentElement.dataset.motion === "reduce" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* True in Recruiter mode (see usePreferences.js): auto-playing extras
+   (role cycling, the skills auto-run, typing) stay still. */
+export function isRecruiterMode() {
+  return document.documentElement.dataset.recruiter === "on";
 }
 
 /* Turns "I find the *bug*" into pieces: text, and highlighted text.

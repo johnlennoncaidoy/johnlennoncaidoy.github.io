@@ -14,7 +14,7 @@
    whole list. With "reduce motion" on, it stays on the first title.
    ===================================================================== */
 import { useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "../../lib/browser";
+import { isRecruiterMode, prefersReducedMotion } from "../../lib/browser";
 
 const SWAP_EVERY_MS = 3200;
 
@@ -26,7 +26,12 @@ export function RoleCycler({ roles, className = "" }) {
   // Rotate, unless the list is open
   useEffect(() => {
     if (open || roles.length < 2 || prefersReducedMotion()) return;
-    const timer = setInterval(() => setI((n) => (n + 1) % roles.length), SWAP_EVERY_MS);
+    // Recruiter mode and "Animations: Reduced" can be switched on later,
+    // so the check runs on every tick: the title then simply stays put.
+    const timer = setInterval(() => {
+      if (prefersReducedMotion() || isRecruiterMode()) return;
+      setI((n) => (n + 1) % roles.length);
+    }, SWAP_EVERY_MS);
     return () => clearInterval(timer);
   }, [open, roles.length]);
 
@@ -86,11 +91,11 @@ export function RoleCycler({ roles, className = "" }) {
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <span className="mb-1.5 block font-mono text-[11px] tracking-[0.08em] text-dim uppercase">All my roles, newest first</span>
+        <span className="mb-1.5 block font-mono text-[0.6875rem] tracking-[0.08em] text-dim uppercase">All my roles, newest first</span>
         <span className="grid gap-1">
           {roles.map((role, n) => (
             <span key={role} className={`flex items-baseline gap-2 text-sm ${n === i ? "text-ink" : "text-soft"}`}>
-              <span className={`font-mono text-[11px] ${n === i ? "text-accent" : "text-dim"}`}>0{n + 1}</span>
+              <span className={`font-mono text-[0.6875rem] ${n === i ? "text-accent" : "text-dim"}`}>0{n + 1}</span>
               {role}
             </span>
           ))}

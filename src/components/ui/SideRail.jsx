@@ -25,7 +25,7 @@ export function SideRail({ label, open, onClick }) {
       <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 rotate-180">
         <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span aria-hidden="true" className="font-mono text-[10px] tracking-[0.14em] text-dim uppercase [writing-mode:vertical-rl]">
+      <span aria-hidden="true" className="font-mono text-[0.625rem] tracking-[0.14em] text-dim uppercase [writing-mode:vertical-rl]">
         Details
       </span>
     </button>

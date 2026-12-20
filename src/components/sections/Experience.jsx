@@ -35,7 +35,7 @@ function Meta({ job }) {
   return (
     <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
       {job.current && (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 font-mono text-[11px] tracking-[0.08em] text-on-accent uppercase">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.08em] text-on-accent uppercase">
           <span className="size-1.5 rounded-full bg-on-accent" /> Current role
         </span>
       )}
@@ -52,7 +52,7 @@ function Focus({ job, compact = false }) {
   return (
     <ul aria-label="Key responsibilities" className={`m-0 flex list-none flex-wrap p-0 ${compact ? "mt-3 gap-1" : "mt-4 gap-1.5"}`}>
       {job.focus.map((item) => (
-        <li key={item} className={`rounded-full border font-mono ${compact ? "px-2 text-[11px] leading-5" : "px-2.5 py-0.5 text-xs leading-5"} ${job.current ? "border-accent/50 text-ink" : "border-line text-soft"}`}>
+        <li key={item} className={`rounded-full border font-mono ${compact ? "px-2 text-[0.6875rem] leading-5" : "px-2.5 py-0.5 text-xs leading-5"} ${job.current ? "border-accent/50 text-ink" : "border-line text-soft"}`}>
           {item}
         </li>
       ))}
@@ -79,8 +79,8 @@ export function Stats({ stats, className = "", compact = false }) {
         {stats.map((stat) => (
           <div key={stat.label} className="bg-panel px-2.5 py-2">
             <dt className="sr-only">{stat.label}</dt>
-            <dd className="m-0 font-display text-[20px] leading-none text-accent-2 tabular-nums"><StatValue value={stat.value} /></dd>
-            <dd className="m-0 mt-1 text-[11px] leading-snug text-dim" aria-hidden="true">{stat.label}</dd>
+            <dd className="m-0 font-display text-[1.25rem] leading-none text-accent-2 tabular-nums"><StatValue value={stat.value} /></dd>
+            <dd className="m-0 mt-1 text-[0.6875rem] leading-snug text-dim" aria-hidden="true">{stat.label}</dd>
           </div>
         ))}
       </dl>
@@ -91,7 +91,7 @@ export function Stats({ stats, className = "", compact = false }) {
       {stats.map((stat) => (
         <div key={stat.label} className="flex items-baseline gap-3 bg-panel px-3 py-2.5 sm:block sm:py-3">
           <dt className="sr-only">{stat.label}</dt>
-          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(22px,2.4vw,28px)] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
+          <dd className="m-0 min-w-[3.2em] shrink-0 font-display text-[clamp(1.375rem,2.4vw,1.75rem)] leading-none text-accent-2"><StatValue value={stat.value} /></dd>
           <dd className="m-0 text-xs leading-snug text-dim sm:mt-1.5" aria-hidden="true">{stat.label}</dd>
         </div>
       ))}
@@ -105,7 +105,7 @@ function Highlights({ job, compact = false }) {
   return (
     <ul aria-label="What I do" className={`m-0 grid list-none p-0 ${compact ? "mt-3 gap-2" : "mt-5 gap-3"}`}>
       {job.highlights.map((item) => (
-        <li key={item.title} className={`grid grid-cols-[10px_minmax(0,1fr)] ${compact ? "gap-x-2 text-[14px] leading-snug" : "gap-x-3 text-[15px]"}`}>
+        <li key={item.title} className={`grid grid-cols-[10px_minmax(0,1fr)] ${compact ? "gap-x-2 text-[0.875rem] leading-snug" : "gap-x-3 text-[0.9375rem]"}`}>
           <span aria-hidden="true" className={`${compact ? "mt-[7px]" : "mt-[9px]"} size-1.5 rounded-full bg-accent`} />
           <p className="m-0 text-soft"><b className="font-semibold text-ink">{item.title}.</b> {item.text}</p>
         </li>
@@ -119,7 +119,7 @@ function JobDetails({ job, big = false }) {
   return (
     <>
       <Meta job={job} />
-      <h3 className={big || job.current ? "text-[clamp(26px,3vw,32px)]" : "text-[26px]"}>{job.role}</h3>
+      <h3 className={big || job.current ? "text-[clamp(1.625rem,3vw,2rem)]" : "text-[1.625rem]"}>{job.role}</h3>
       <p className="mt-1 mb-0 font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
       {job.note && <p className="mt-1 mb-0 text-sm text-dim italic">{job.note}</p>}
       <Stats stats={job.stats} className="mt-5" />
@@ -132,7 +132,7 @@ function JobDetails({ job, big = false }) {
 /* Small section label with a line after it, e.g. "WHAT I DO ———" */
 function SheetLabel({ children }) {
   return (
-    <p className="mt-4 mb-0 flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-dim uppercase after:h-px after:flex-1 after:bg-line">
+    <p className="mt-4 mb-0 flex items-center gap-2 font-mono text-[0.625rem] tracking-[0.12em] text-dim uppercase after:h-px after:flex-1 after:bg-line">
       {children}
     </p>
   );
@@ -159,9 +159,9 @@ function PhoneJob({ job }) {
       {/* Heading: tapping it opens the sheet too (keyboard users use the rail button) */}
       <div className={`min-w-0 flex-1 p-4 ${hasMore ? "cursor-pointer" : ""}`} onClick={hasMore ? () => setOpen(true) : undefined}>
         <Meta job={job} />
-        <h3 className={`leading-tight ${job.current ? "text-[24px]" : "text-[21px]"}`}>{job.role}</h3>
-        <p className="mt-0.5 mb-0 text-[15px] font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
-        {job.note && <p className="mt-0.5 mb-0 text-[13px] leading-snug text-dim italic">{job.note}</p>}
+        <h3 className={`leading-tight ${job.current ? "text-[1.5rem]" : "text-[1.3125rem]"}`}>{job.role}</h3>
+        <p className="mt-0.5 mb-0 text-[0.9375rem] font-semibold"><ValueOr value={job.company} hint="Add company" /></p>
+        {job.note && <p className="mt-0.5 mb-0 text-[0.8125rem] leading-snug text-dim italic">{job.note}</p>}
       </div>
 
       {hasMore ? (
@@ -189,7 +189,7 @@ function Marker({ index, lit, current }) {
   return (
     <span
       aria-hidden="true"
-      className={`absolute top-0 -left-10 z-[1] grid size-8 place-items-center rounded-full border font-mono text-[11px] transition-colors duration-500 sm:-left-12 ${
+      className={`absolute top-0 -left-10 z-[1] grid size-8 place-items-center rounded-full border font-mono text-[0.6875rem] transition-colors duration-500 sm:-left-12 ${
         lit ? "border-accent bg-accent text-on-accent" : "border-line bg-bg text-dim"
       } ${current && lit ? "animate-status" : ""}`}
     >
@@ -342,7 +342,7 @@ export function Experience({ number }) {
                 <span className="block font-mono text-xs text-accent">
                   {item.current ? "Now" : item.duration || item.period}
                 </span>
-                <span className="mt-0.5 block font-display text-[22px] leading-tight text-ink">{item.role}</span>
+                <span className="mt-0.5 block font-display text-[1.375rem] leading-tight text-ink">{item.role}</span>
                 <span className="mt-0.5 block text-sm text-dim">{item.company || "Company to add"}</span>
               </button>
             </li>
@@ -357,7 +357,7 @@ export function Experience({ number }) {
               aria-live="polite"
               className={`animate-panel-in max-h-[calc(100vh-12rem)] overflow-y-auto overscroll-contain rounded-xl border p-7 ${job.current ? "border-accent/50 bg-panel" : "border-line bg-panel/60"}`}
             >
-              <p className="mb-4 font-mono text-[11px] tracking-[0.08em] text-dim uppercase">
+              <p className="mb-4 font-mono text-[0.6875rem] tracking-[0.08em] text-dim uppercase">
                 Role {pad(selected + 1)} of {pad(total)}
               </p>
               <JobDetails job={job} big />

@@ -37,7 +37,7 @@ function SignIn({ onSignedIn }) {
 
   return (
     <form onSubmit={submit} className="mx-auto mt-[12vh] grid w-[min(380px,calc(100%-40px))] gap-3">
-      <h1 className="mb-2 text-[40px]">Inbox</h1>
+      <h1 className="mb-2 text-[2.5rem]">Inbox</h1>
       <p className="m-0 mb-2 text-sm text-dim">Sign in with your owner account to read and answer visitor messages.</p>
       <input type="email" required autoComplete="username" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)}
         className="min-h-12 rounded-lg border border-line bg-panel px-3 text-ink placeholder:text-dim" />
@@ -134,7 +134,7 @@ function Conversations({ onSignOut }) {
   return (
     <div className="flex h-svh flex-col">
       <header className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3">
-        <h1 className="m-0 flex-1 text-[26px]">Inbox {totalUnread > 0 && <span className="ml-1 rounded-full bg-accent px-2 py-0.5 align-middle font-sans text-xs text-on-accent">{totalUnread} new</span>}</h1>
+        <h1 className="m-0 flex-1 text-[1.625rem]">Inbox {totalUnread > 0 && <span className="ml-1 rounded-full bg-accent px-2 py-0.5 align-middle font-sans text-xs text-on-accent">{totalUnread} new</span>}</h1>
         {notifyState === "default" && (
           <button type="button" onClick={() => Notification.requestPermission().then(setNotifyState)} className="min-h-10 cursor-pointer rounded-lg border border-line bg-transparent px-3 text-sm text-ink">
             Turn on notifications
@@ -161,8 +161,8 @@ function Conversations({ onSignOut }) {
                     <span className="block truncate text-sm text-dim">{last ? `${last.from_owner ? "You: " : ""}${last.body}` : "No messages"}</span>
                   </span>
                   <span className="flex flex-col items-end gap-1">
-                    <span className="text-[11px] whitespace-nowrap text-dim">{formatTime(c.last_message_at)}</span>
-                    {unread > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-semibold leading-5 text-on-accent">{unread}</span>}
+                    <span className="text-[0.6875rem] whitespace-nowrap text-dim">{formatTime(c.last_message_at)}</span>
+                    {unread > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[0.6875rem] font-semibold leading-5 text-on-accent">{unread}</span>}
                   </span>
                 </button>
               </li>
@@ -188,8 +188,8 @@ function Conversations({ onSignOut }) {
               <ul ref={threadRef} className="m-0 flex flex-1 list-none flex-col gap-3 overflow-y-auto px-5 py-4">
                 {thread.map((m) => (
                   <li key={m.id} className={`flex flex-col ${m.from_owner ? "items-end" : "items-start"}`}>
-                    <p className={`m-0 max-w-[75%] rounded-2xl px-3.5 py-2 text-[14px] whitespace-pre-wrap [overflow-wrap:anywhere] ${m.from_owner ? "rounded-br-md bg-accent text-on-accent" : "rounded-bl-md bg-line/70"}`}>{m.body}</p>
-                    <span className="mt-1 px-1 text-[11px] text-dim">{formatTime(m.created_at)}{m.from_owner && m.read_at && " · Seen"}</span>
+                    <p className={`m-0 max-w-[75%] rounded-2xl px-3.5 py-2 text-[0.875rem] whitespace-pre-wrap [overflow-wrap:anywhere] ${m.from_owner ? "rounded-br-md bg-accent text-on-accent" : "rounded-bl-md bg-line/70"}`}>{m.body}</p>
+                    <span className="mt-1 px-1 text-[0.6875rem] text-dim">{formatTime(m.created_at)}{m.from_owner && m.read_at && " · Seen"}</span>
                   </li>
                 ))}
               </ul>

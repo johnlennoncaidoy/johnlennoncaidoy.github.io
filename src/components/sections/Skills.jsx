@@ -19,7 +19,7 @@
    ===================================================================== */
 import { useEffect, useRef, useState } from "react";
 import { SKILL_GROUPS } from "../../data/content";
-import { prefersReducedMotion } from "../../lib/browser";
+import { isRecruiterMode, prefersReducedMotion } from "../../lib/browser";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { Section } from "../layout/Section";
 import { Reveal } from "../ui/Reveal";
@@ -32,8 +32,8 @@ const STEP_MS = 22;        // delay between chips during a run
 function Count({ group }) {
   const n = group.items.length;
   return group.exploring
-    ? <span className="shrink-0 text-[11px] text-warn">{n} IN PROGRESS</span>
-    : <span className="shrink-0 text-[11px] text-pass">{n}/{n} PASS</span>;
+    ? <span className="shrink-0 text-[0.6875rem] text-warn">{n} IN PROGRESS</span>
+    : <span className="shrink-0 text-[0.6875rem] text-pass">{n}/{n} PASS</span>;
 }
 
 /* A group's skills as chips. run/offset make them tick in during a run. */
@@ -45,11 +45,11 @@ function Chips({ group, run = 0, offset = 0, id }) {
         <li
           key={`${run}-${item}`}
           style={run ? { animationDelay: `${(offset + i) * STEP_MS}ms` } : undefined}
-          className={`${run ? "animate-test" : ""} inline-flex max-w-full items-baseline gap-1.5 rounded-[4px] border px-2 py-1 font-mono text-[12.5px] leading-snug text-soft ${
+          className={`${run ? "animate-test" : ""} inline-flex max-w-full items-baseline gap-1.5 rounded-[4px] border px-2 py-1 font-mono text-[0.78125rem] leading-snug text-soft ${
             learning ? "border-dashed border-line" : "border-line bg-panel"
           }`}
         >
-          <span aria-hidden="true" className={`text-[11px] ${learning ? "text-warn" : "text-pass"}`}>{learning ? "○" : "✓"}</span>
+          <span aria-hidden="true" className={`text-[0.6875rem] ${learning ? "text-warn" : "text-pass"}`}>{learning ? "○" : "✓"}</span>
           {item}
           <span className="sr-only">{learning ? ": in progress" : ": pass"}</span>
         </li>
@@ -64,7 +64,7 @@ function Suite({ group, run, offset }) {
     <div className={group.exploring ? "mt-2 border-t border-dashed border-line pt-4" : "mb-4 break-inside-avoid sm:mb-5"}>
       <p className="m-0 flex items-start justify-between gap-3">
         <span className="min-w-0">
-          <span className="text-[13px] font-semibold text-ink">{group.title}</span>
+          <span className="text-[0.8125rem] font-semibold text-ink">{group.title}</span>
           <span className="mt-0.5 block font-sans text-xs text-dim">{group.note}</span>
         </span>
         <Count group={group} />
@@ -90,12 +90,12 @@ function PhoneSuite({ group, index, run }) {
       {/* Tapping the text opens the sheet too (keyboard users use the rail) */}
       <div className="min-w-0 flex-1 cursor-pointer px-3.5 py-3" onClick={() => setOpen(true)}>
         <p className="m-0 flex items-start justify-between gap-3">
-          <span className="text-[13px] font-semibold text-ink">{group.title}</span>
+          <span className="text-[0.8125rem] font-semibold text-ink">{group.title}</span>
           <Count group={group} />
         </p>
         <p className="m-0 mt-0.5 font-sans text-xs leading-snug text-dim">{group.note}</p>
         {/* One line only: whatever doesn't fit ends in "…" (the sheet has them all) */}
-        <p className="m-0 mt-1.5 truncate text-[12px] text-soft">{group.items.join(" · ")}</p>
+        <p className="m-0 mt-1.5 truncate text-[0.75rem] text-soft">{group.items.join(" · ")}</p>
       </div>
       <SideRail label={`Show all ${group.title} skills`} open={open} onClick={() => setOpen(true)} />
 
@@ -125,7 +125,8 @@ export function Skills({ number }) {
     if (!box || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
-      setRun((r) => (r === 0 ? 1 : r)); // only if nobody pressed "Run tests" yet
+      // Recruiter mode: no auto-play (the Run tests button still works)
+      if (!isRecruiterMode() && !prefersReducedMotion()) setRun((r) => (r === 0 ? 1 : r)); // only if nobody pressed "Run tests" yet
       observer.disconnect();
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     observer.observe(box);
@@ -191,7 +192,7 @@ export function Skills({ number }) {
             </>
           )}
         </div>
-        <p aria-live="polite" className="m-0 border-t border-line px-4 py-2.5 text-[12.5px] text-dim sm:px-5">
+        <p aria-live="polite" className="m-0 border-t border-line px-4 py-2.5 text-[0.78125rem] text-dim sm:px-5">
           {running ? <span>Running {total} tests…</span> : <>
           <span className="text-pass">Tests: {passed} passed</span>, <span className="text-warn">{inProgress} in progress</span>, {passed + inProgress} total
           </>}

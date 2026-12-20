@@ -24,7 +24,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DEFAULT_THEME_ID, THEMES, THEME_KEYS } from "../data/themes";
-import { storage } from "../lib/browser";
+import { prefersReducedMotion, storage } from "../lib/browser";
 
 const THEME_STORAGE_KEY = "portfolio.theme";
 const SERIF = '"Newsreader", Georgia, "Times New Roman", serif'; // same as --font-display in index.css
@@ -108,7 +108,7 @@ export function useTheme() {
   const changeTheme = useCallback((id, { from = null, effect = "ripple" } = {}) => {
     const animate =
       typeof document.startViewTransition === "function" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      !prefersReducedMotion();
 
     // Quick taps: if a ripple is still playing, finish it at once and switch
     // straight away. Waiting for each ripple is what made fast clicking feel slow.

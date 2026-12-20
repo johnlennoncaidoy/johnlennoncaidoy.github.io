@@ -87,7 +87,7 @@ export function ImageDrawer({ project, position, onClose }) {
       role="tab"
       aria-selected={view === id}
       onClick={() => setView(id)}
-      className={`min-h-8 cursor-pointer rounded-full border-0 px-3 font-mono text-[11px] transition-colors ${
+      className={`min-h-8 cursor-pointer rounded-full border-0 px-3 font-mono text-[0.6875rem] transition-colors ${
         view === id ? "bg-accent text-on-accent" : "bg-transparent text-dim hover:text-ink"
       }`}
     >
@@ -116,7 +116,7 @@ export function ImageDrawer({ project, position, onClose }) {
           <button ref={closeRef} type="button" aria-label="Close screenshot" onClick={close}
             className="group/close inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-0 bg-accent py-1.5 pr-1.5 pl-4 text-sm font-semibold text-on-accent shadow-lg transition hover:brightness-110 active:scale-95">
             Close
-            <kbd className="rounded border border-current/30 px-1.5 font-mono text-[10px] font-normal opacity-75 max-md:hidden">Esc</kbd>
+            <kbd className="rounded border border-current/30 px-1.5 font-mono text-[0.625rem] font-normal opacity-75 max-md:hidden">Esc</kbd>
             <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-on-accent/15 transition-transform duration-300 group-hover/close:rotate-90">
               <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </span>
@@ -133,7 +133,7 @@ export function ImageDrawer({ project, position, onClose }) {
               <i className="size-2.5 rounded-full bg-pass" />
             </span>
             {host && (
-              <span className="order-3 flex min-w-0 flex-[1_1_100%] items-center gap-1.5 rounded-full border border-line bg-panel px-3 py-1 font-mono text-[11.5px] text-ink sm:order-none sm:mx-auto sm:max-w-[440px] sm:flex-1">
+              <span className="order-3 flex min-w-0 flex-[1_1_100%] items-center gap-1.5 rounded-full border border-line bg-panel px-3 py-1 font-mono text-[0.71875rem] text-ink sm:order-none sm:mx-auto sm:max-w-[440px] sm:flex-1">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3 shrink-0 text-pass" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
                 <span className="truncate">{host}</span>
               </span>
@@ -176,11 +176,11 @@ export function ImageDrawer({ project, position, onClose }) {
         {/* ---------- Project info strip ---------- */}
         <div className="mt-4 grid items-end gap-4 border-t border-line pt-4 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <h3 className="text-[clamp(20px,2.4vw,26px)]">{project.title}</h3>
+            <h3 className="text-[clamp(1.25rem,2.4vw,1.625rem)]">{project.title}</h3>
             <p className="mt-1 mb-2.5 max-w-[62ch] text-sm text-dim">{project.description}</p>
             <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
               {project.tags.map((tag) => (
-                <li key={tag} className="rounded-[4px] border border-line bg-panel px-2 py-1 font-mono text-[11.5px] leading-none text-soft">{tag}</li>
+                <li key={tag} className="rounded-[4px] border border-line bg-panel px-2 py-1 font-mono text-[0.71875rem] leading-none text-soft">{tag}</li>
               ))}
             </ul>
           </div>

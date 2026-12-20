@@ -106,16 +106,16 @@ export function BottomSheet({ title, subtitle, meta, children, onClose }) {
           <span aria-hidden="true" className="mx-auto mb-3 block h-1 w-10 rounded-full bg-line" />
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
-              <h3 className="text-[21px] leading-tight">{title}</h3>
-              {subtitle && <p className="mt-0.5 mb-0 text-[13px] text-dim">{subtitle}</p>}
-              {meta && <p className="m-0 font-mono text-[11px] text-accent">{meta}</p>}
+              <h3 className="text-[1.3125rem] leading-tight">{title}</h3>
+              {subtitle && <p className="mt-0.5 mb-0 text-[0.8125rem] text-dim">{subtitle}</p>}
+              {meta && <p className="m-0 font-mono text-[0.6875rem] text-accent">{meta}</p>}
             </div>
             <button
               ref={closeRef}
               type="button"
               onClick={close}
               onPointerDown={(e) => e.stopPropagation()} // a tap here isn't a drag
-              className="shrink-0 cursor-pointer rounded-full border border-line bg-transparent px-3 py-1 font-mono text-[11px] text-accent hover:border-accent"
+              className="shrink-0 cursor-pointer rounded-full border border-line bg-transparent px-3 py-1 font-mono text-[0.6875rem] text-accent hover:border-accent"
             >
               Close
             </button>
