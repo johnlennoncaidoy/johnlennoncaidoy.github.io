@@ -55,9 +55,11 @@ function ThemeCard({ theme, selected, focusable, onSelect }) {
       <span className="flex min-h-12 items-center justify-between gap-2 border-t border-line px-3 py-1.5">
         <span className="min-w-0 leading-tight">{theme.short || theme.name}</span>
         {selected ? (
-          <em className="grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[0.6875rem] leading-none font-bold text-on-accent not-italic">
-            <span aria-hidden="true">✓</span>
-            <span className="sr-only">Selected</span>
+          // Just a ✓ in a small circle. Screen readers already hear
+          // "selected" from aria-checked on the card, so no hidden text here
+          // (some browsers showed that hidden "Selected" text inside the badge).
+          <em aria-hidden="true" className="grid size-5 shrink-0 place-items-center overflow-hidden rounded-full bg-accent text-[0.6875rem] leading-none font-bold text-on-accent not-italic">
+            ✓
           </em>
         ) : (
           <em className="shrink-0 text-xs text-dim not-italic">{theme.id === DEFAULT_THEME_ID ? "Default" : ""}</em>
