@@ -1,15 +1,16 @@
 /* =====================================================================
-   Work.jsx  —  SELECTED WORK
+   Work.jsx  —  CASE STUDIES AND PROJECTS
    =====================================================================
-   A numbered list from PROJECTS in src/data/content.js. The first
-   entry is shown larger. Add a link to a project to show
+   1. Three case studies (CASE_STUDIES in src/data/content.js), each
+      told as Situation, Action, Result and Tools.
+   2. A numbered list of other projects (PROJECTS in content.js). Add a link to a project to show
    "View project ↗" instead of "Ask me about it →".
    A project's screenshot shows as a small clickable thumbnail; clicking
    it opens the full-size image in a drawer that slides down from the top
    (overlays/ImageDrawer.jsx).
    ===================================================================== */
 import { useState } from "react";
-import { PROJECTS } from "../../data/content";
+import { CASE_STUDIES, PROJECTS } from "../../data/content";
 import { publicFile } from "../../lib/browser";
 import { Stats } from "./Experience";
 import { Section } from "../layout/Section";
@@ -17,8 +18,41 @@ import { ImageDrawer } from "../overlays/ImageDrawer";
 import { Reveal } from "../ui/Reveal";
 import { TextLink } from "../ui/TextLink";
 
+/* One case study card: title, where/when, then Situation / Action / Result / Tools */
+function CaseStudy({ study, index }) {
+  const id = `case-${index + 1}`;
+  return (
+    <Reveal as="li" delay={index * 70} className="flex">
+      <article aria-labelledby={id} className="flex w-full flex-col rounded-xl border border-line bg-panel p-6 sm:p-7">
+        <p className="m-0 mb-2 font-mono text-[0.71875rem] tracking-[0.06em] text-dim uppercase">
+          Case {String(index + 1).padStart(2, "0")} · {study.context}
+        </p>
+        <h3 id={id} className="m-0 mb-5 text-[1.625rem] leading-[1.2]">{study.title}</h3>
+        <dl className="m-0 grid gap-4 text-[0.9375rem]">
+          {[["Situation", study.situation], ["Action", study.action], ["Result", study.result]].map(([label, text]) => (
+            <div key={label}>
+              <dt className={`mb-1 text-[0.8125rem] font-semibold ${label === "Result" ? "text-accent" : "text-ink"}`}>{label}</dt>
+              <dd className="m-0 text-soft">{text}</dd>
+            </div>
+          ))}
+          <div>
+            <dt className="mb-1 text-[0.8125rem] font-semibold text-ink">Tools</dt>
+            <dd className="m-0">
+              <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                {study.tools.map((tool) => (
+                  <li key={tool} className="rounded-[4px] border border-line px-2 py-0.5 font-mono text-[0.75rem] text-soft">{tool}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </Reveal>
+  );
+}
+
 function ProjectEntry({ project, index, onOpenImage }) {
-  const featured = index === 0;
+  const featured = false; // all projects the same size (the case studies lead now)
   return (
     <Reveal
       as="li"
@@ -30,9 +64,9 @@ function ProjectEntry({ project, index, onOpenImage }) {
       </span>
       <div>
         <p className="mb-1.5 text-[0.8125rem] text-dim">{project.owner}</p>
-        <h3 className={`mb-3 transition-colors group-hover:text-accent ${featured ? "text-[clamp(2rem,3.6vw,2.75rem)]" : "text-[1.625rem] leading-[1.2]"}`}>
+        <h4 className={`mb-3 font-display font-normal tracking-[-0.02em] [text-wrap:balance] transition-colors group-hover:text-accent ${featured ? "text-[clamp(2rem,3.6vw,2.75rem)]" : "text-[1.625rem] leading-[1.2]"}`}>
           {project.title}
-        </h3>
+        </h4>
         {/* Optional big numbers (stats) and screenshot (image) from content.js */}
         <Stats stats={project.stats} className="mb-5 max-w-[40em]" />
         <p className={`mb-4 max-w-[40em] text-soft ${featured ? "text-lg" : ""}`}>{project.description}</p>
@@ -85,9 +119,13 @@ export function Work({ number }) {
     <Section
       id="work"
       number={number}
-      title="Selected work"
-      note="Work projects are anonymized: no internal screens, member data or business logic. Each entry says what my part was. Numbers are approximate."
+      title="Case studies"
+      note="Work stories are anonymized: no internal screens, member data or business logic. Numbers are approximate."
     >
+      <ol className="m-0 mb-[clamp(48px,6vw,80px)] grid list-none gap-4 p-0 lg:grid-cols-3">
+        {CASE_STUDIES.map((study, i) => <CaseStudy key={study.title} study={study} index={i} />)}
+      </ol>
+      <h3 className="mb-6 font-mono text-[0.8125rem] font-normal tracking-[0.08em] text-dim uppercase">Other projects</h3>
       <ol className="m-0 list-none p-0">
         {PROJECTS.map((project, i) => <ProjectEntry key={project.title} project={project} index={i} onOpenImage={setOpenImage} />)}
       </ol>

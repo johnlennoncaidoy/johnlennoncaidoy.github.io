@@ -1,16 +1,18 @@
 /* =====================================================================
    Hero.jsx  —  THE FIRST SCREEN
    =====================================================================
-   Name, pitch, intro, buttons and photo, then the quick facts row and
+   Name and positioning, pitch, value statement, buttons (CV, contact,
+   email, LinkedIn, GitHub) and photo, then four achievement cards and
    the typing terminal. All text comes from src/data/content.js.
+
+   Headings: the <h1> is your FULL NAME + positioning (what search
+   engines and screen readers read first). The giant "Lennon." is
+   decoration only, so it's hidden from screen readers.
    ===================================================================== */
-import { PROFILE, QUICK_FACTS } from "../../data/content";
+import { ACHIEVEMENTS, PROFILE } from "../../data/content";
 import { publicFile, splitStars } from "../../lib/browser";
 import { Button } from "../ui/Button";
-import { CountUp } from "../ui/CountUp";
-import { RoleCycler } from "../ui/RoleCycler";
 import { Reveal } from "../ui/Reveal";
-import { TextLink } from "../ui/TextLink";
 import { Terminal } from "../fun/Terminal";
 import { QuickView } from "../overlays/QuickView";
 import { useCallback, useState } from "react";
@@ -68,20 +70,21 @@ function MiniPortrait() {
   );
 }
 
-/* One quick fact. If countTo is set, that number counts up. */
-function QuickFact({ fact }) {
-  let value = fact.value;
-  if (fact.countTo) {
-    const [before, after] = fact.value.split(String(fact.countTo));
-    value = <>{before}<CountUp to={fact.countTo} />{after}</>;
-  }
+/* One achievement card: a big number and what it counts */
+function Achievement({ item }) {
   return (
-    <div className="border-line py-5 pr-3 max-lg:[&:nth-child(n+3)]:border-t lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0 max-lg:even:border-l max-lg:even:pl-4">
-      <dt className="font-mono text-[0.71875rem] tracking-[0.06em] text-dim uppercase">{fact.label}</dt>
-      <dd className="m-0 mt-1.5 font-display text-[clamp(1.25rem,2.2vw,1.625rem)] leading-tight">{value}</dd>
-    </div>
+    <li className="flex flex-col rounded-lg border border-line bg-panel p-5">
+      <p className="m-0 font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-none text-ink">{item.value}</p>
+      <p className="m-0 mt-2 text-[0.9375rem] leading-snug text-soft">{item.label}</p>
+      <p className="m-0 mt-auto pt-3 font-mono text-[0.6875rem] tracking-[0.06em] text-dim uppercase">{item.source}</p>
+    </li>
   );
 }
+
+/* A small outlined button (Email, LinkedIn, GitHub) */
+const PILL =
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-[0.875rem] font-medium text-ink " +
+  "no-underline transition-colors hover:border-accent hover:text-accent";
 
 export function Hero({ welcomeOpen }) {
   const [quickOpen, setQuickOpen] = useState(false); // the "60-second summary" window
@@ -99,38 +102,64 @@ export function Hero({ welcomeOpen }) {
                 {PROFILE.availability}
               </p>
             )}
-            <p className="relative z-[5] mb-3 flex flex-wrap items-baseline gap-x-2.5 text-[0.9375rem]">
+            {/* The real page heading: full name + positioning */}
+            <h1 className="relative z-[5] mb-3 flex flex-wrap items-baseline gap-x-2.5 font-sans text-[0.9375rem] leading-normal font-normal tracking-normal">
               <span className="font-medium text-ink">{PROFILE.fullName}</span>
               <span aria-hidden="true" className="text-line max-sm:hidden">/</span>
-              <RoleCycler roles={PROFILE.roles} className="text-dim max-sm:basis-full" />
-            </p>
-            <h1 className="text-[clamp(4rem,12vw,9.75rem)] leading-[0.9] tracking-[-0.035em] [animation-delay:60ms]">
-              {PROFILE.name}<span className="text-accent">.</span>
+              <span className="text-dim max-sm:basis-full">{PROFILE.title}</span>
             </h1>
+            {/* The giant nickname: decoration (the name is already in the h1) */}
+            <p aria-hidden="true" className="m-0 font-display text-[clamp(4rem,12vw,9.75rem)] leading-[0.9] tracking-[-0.035em] [animation-delay:60ms]">
+              {PROFILE.name}<span className="text-accent">.</span>
+            </p>
             <p className="my-5 max-w-[18em] font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.2] italic [animation-delay:120ms]">
               {splitStars(PROFILE.pitch).map((part, i) =>
                 part.mark ? <mark key={i} className="highlight text-inherit">{part.text}</mark> : part.text
               )}
             </p>
-            <p className="max-w-[32em] text-lg text-soft [animation-delay:180ms]">{PROFILE.headline}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 [animation-delay:180ms]">
-              <Button href="#work" className="max-[400px]:w-full">See my work</Button>
-              <TextLink href="#contact">Get in touch</TextLink>
+            {/* Positioning (bold) + value statement */}
+            <p className="mb-3 max-w-[32em] text-[1.1875rem] leading-snug font-semibold text-ink [animation-delay:150ms]">{PROFILE.positioning}</p>
+            <p className="max-w-[34em] text-lg text-soft [animation-delay:180ms]">{PROFILE.headline}</p>
+            {/* Main actions: CV first, then a clear call to action */}
+            <div className="mt-7 flex flex-wrap items-center gap-3 [animation-delay:180ms]">
               {PROFILE.cvFile && (
-                <TextLink href={publicFile(PROFILE.cvFile)} download arrow="↓">Download CV</TextLink>
+                <Button href={publicFile(PROFILE.cvFile)} download className="max-[400px]:w-full">
+                  Download CV <span aria-hidden="true" className="ml-2">↓</span>
+                </Button>
               )}
-              {/* Opens a compact one-screen summary (QuickView.jsx) */}
-              <button type="button" onClick={() => setQuickOpen(true)} aria-haspopup="dialog"
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono text-[0.8125rem] text-dim transition-colors hover:text-ink">
-                <span aria-hidden="true" className="text-accent">⏱</span> 60-second summary
-              </button>
+              <a href="#contact" className="inline-flex min-h-12 items-center justify-center rounded-[4px] border border-ink px-6 text-[0.9375rem] font-semibold text-ink no-underline transition-colors hover:border-accent hover:text-accent max-[400px]:w-full">
+                Contact me
+              </a>
             </div>
+            {/* Direct links: no chat needed */}
+            <ul aria-label="Contact links" className="m-0 mt-4 flex list-none flex-wrap items-center gap-2 p-0 [animation-delay:200ms]">
+              <li><a className={PILL} href={`mailto:${PROFILE.email}`}><span aria-hidden="true">✉</span> Email</a></li>
+              <li>
+                <a className={PILL} href={PROFILE.linkedinUrl} target="_blank" rel="noopener">
+                  <span aria-hidden="true" className="font-semibold">in</span> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a className={PILL} href={PROFILE.githubUrl} target="_blank" rel="noopener">
+                  <span aria-hidden="true">⌥</span> GitHub<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                {/* Opens a compact one-screen summary (QuickView.jsx) */}
+                <button type="button" onClick={() => setQuickOpen(true)} aria-haspopup="dialog"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-0 bg-transparent px-2 font-mono text-[0.8125rem] text-dim transition-colors hover:text-ink">
+                  <span aria-hidden="true" className="text-accent">⏱</span> 60-second summary
+                </button>
+              </li>
+            </ul>
           </div>
           <Portrait />
         </div>
 
-        <Reveal as="dl" className="mt-[clamp(48px,6vw,80px)] mb-0 grid grid-cols-2 border-y border-line lg:grid-cols-4">
-          {QUICK_FACTS.map((fact) => <QuickFact key={fact.label} fact={fact} />)}
+        {/* Key achievements: four cards (ACHIEVEMENTS in content.js) */}
+        <h2 className="sr-only">Key achievements</h2>
+        <Reveal as="ul" className="mt-[clamp(40px,5vw,64px)] mb-0 grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4">
+          {ACHIEVEMENTS.map((item) => <Achievement key={item.label} item={item} />)}
         </Reveal>
 
         <Terminal paused={welcomeOpen} />

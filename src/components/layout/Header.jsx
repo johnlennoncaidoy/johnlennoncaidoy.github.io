@@ -21,7 +21,7 @@ export function Header({ recruiter = false, onToggleRecruiter }) {
             </span>
           </a>
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[0.6875rem] tracking-[0.08em] text-dim uppercase max-sm:hidden">{PROFILE.roles[0]}</span>
+            <span className="font-mono text-[0.6875rem] tracking-[0.08em] text-dim uppercase max-sm:hidden">{PROFILE.title}</span>
             {onToggleRecruiter && (
               <button
                 type="button"

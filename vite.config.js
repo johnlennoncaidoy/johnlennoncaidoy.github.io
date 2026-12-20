@@ -7,15 +7,19 @@
                     for example https://<you>.github.io/portfolio/
    - two pages      index.html (the portfolio) and inbox.html (your
                     private chat inbox) are both built
+   - staticFallback writes the core content into index.html as plain
+                    HTML for visitors without JavaScript, plus search
+                    engine data (scripts/static-fallback.js)
    ===================================================================== */
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
+import { staticFallback } from "./scripts/static-fallback.js";
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), staticFallback({ siteUrl: "https://johnlennoncaidoy.github.io/" })],
   build: {
     rolldownOptions: {
       input: {

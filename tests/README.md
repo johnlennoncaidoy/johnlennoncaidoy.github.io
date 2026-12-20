@@ -9,7 +9,7 @@ test, so no test messages reach your inbox or email.
 3. In another terminal, from this folder:
    - `node chat-negative.cjs`  chat form validation, server errors, XSS
    - `node site-negative.cjs`  navigation, storage, links, pop-ups, inbox
-   - `node fixes-and-sweep.cjs 3 11 12 13 4 6 8 2`  welcome screen, counter,
+   - `node fixes-and-sweep.cjs 3 11 12 13 4 6 8 2`  welcome stays closed, counter,
      focus, and every theme at 6 screen sizes
 
 The scripts point Playwright at the browser installed on the test

@@ -1,13 +1,11 @@
 const {chromium}=require('/opt/node22/lib/node_modules/playwright');
 const URL='http://localhost:8767/';
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const R=[];const log=(k,v)=>R.push(k+': '+(typeof v==='string'?v:JSON.stringify(v)));
-// welcome: Esc + Skip, focus trap
-for (const how of ['esc','skip']){const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.route('**/*supabase.co/**',r=>r.abort());
+// welcome: no longer opens by itself (12-20: recruiters land straight on the hero)
+{const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.route('**/*supabase.co/**',r=>r.abort());
  await p.goto(URL);await p.waitForTimeout(1200);
- if(how==='esc'){for(let i=0;i<30;i++)await p.keyboard.press('Tab');log('welcome trap after 30 tabs',await p.evaluate(()=>!!document.activeElement.closest('[aria-labelledby=welcome-title]')));await p.keyboard.press('Escape');}
- else await p.getByRole('button',{name:/Skip intro/}).click();
- await p.waitForTimeout(600);log('welcome closed by '+how,await p.locator('[aria-labelledby=welcome-title]').count()===0);
- await p.reload();await p.waitForTimeout(1000);log('welcome stays closed after reload ('+how+')',await p.locator('[aria-labelledby=welcome-title]').count()===0);log('errors',errs);await p.close();}
+ log('welcome not shown on first visit',await p.locator('[aria-labelledby=welcome-title]').count()===0);
+ log('page scrollable on first visit',await p.evaluate(()=>!document.body.classList.contains('no-scroll')));log('errors',errs);await p.close();}
 // counter
 {const p=await b.newPage({viewport:{width:1280,height:900}});await p.route('**/*supabase.co/**',r=>r.request().url().includes('/auth/v1/signup')?r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({access_token:'a.eyJzdWIiOiJ1MSJ9.b',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,refresh_token:'r',user:{id:'u1',aud:'authenticated',role:'authenticated',is_anonymous:true,app_metadata:{},user_metadata:{},created_at:new Date().toISOString()}})}):r.request().url().includes('/rest/v1/conversations')?r.fulfill({status:200,contentType:'application/json',body:''}):r.abort());
  await p.addInitScript(()=>localStorage.setItem('portfolio.welcomed','1'));await p.goto(URL);await p.waitForTimeout(800);await p.click('button[aria-label^="Open chat"]');await p.waitForTimeout(1200);

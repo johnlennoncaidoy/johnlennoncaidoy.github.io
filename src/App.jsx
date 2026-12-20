@@ -16,7 +16,6 @@
    Keyboard: press T anywhere (outside text boxes) to cycle themes.
    ===================================================================== */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PROFILE } from "./data/content";
 import { findTheme, useTheme } from "./hooks/useTheme";
 import { THEMES } from "./data/themes";
 import { storage } from "./lib/browser";
@@ -40,6 +39,7 @@ import { ThemeToast } from "./components/overlays/ThemeToast";
 import { ChatWidget } from "./components/chat/ChatWidget";
 
 const WELCOME_STORAGE_KEY = "portfolio.welcomed";
+const SHOW_WELCOME_ON_FIRST_VISIT = false; // see welcomeOpen below
 
 // Which component draws each section id (see data/sections.js)
 const SECTION_COMPONENTS = { work: Work, about: About, skills: Skills, experience: Experience, playbook: Playbook, contact: Contact };
@@ -78,7 +78,10 @@ export default function App() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [switchTheme]);
-  const [welcomeOpen, setWelcomeOpen] = useState(() => !storage.get(WELCOME_STORAGE_KEY));
+  // The welcome window used to cover the whole site on a first visit. It's
+  // off now, so recruiters land straight on your name and achievements.
+  // Set SHOW_WELCOME_ON_FIRST_VISIT (top of this file) to true to bring it back.
+  const [welcomeOpen, setWelcomeOpen] = useState(() => SHOW_WELCOME_ON_FIRST_VISIT && !storage.get(WELCOME_STORAGE_KEY));
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Stop the page behind from scrolling while a window is open
@@ -93,10 +96,7 @@ export default function App() {
     window.scrollTo(0, 0);
   }
 
-  // Browser tab title uses your full name
-  useEffect(() => {
-    document.title = `${PROFILE.fullName} · ${PROFILE.roles[0]}`;
-  }, []);
+  // The browser tab title is set in index.html (same text search engines see)
 
   // Themes window: try a theme (live, with the ripple), Apply keeps it and
   // shows the PASS note, Cancel puts back the theme from before (no animation).

@@ -35,9 +35,14 @@ export const PROFILE = {
     "Data Production Associate",
     "Data Encoder",
   ],
+  // Your positioning: the one-line answer to "what do you do?". Shown under
+  // your name, in the browser tab, in search results and link previews.
+  title: "Production Support & QA Analyst",
+  positioning: "Production Support & QA Analyst specializing in Java, Spring Boot, and application troubleshooting.",
+  // The value statement under the positioning line: what you bring, in plain words
   headline:
-    "Production Support and Quality Analyst at iCare, with three years of Java development at Fujitsu behind me. " +
-    "I test, support and improve enterprise systems, working between users, business needs and code. Next, I'm building toward AI engineering.",
+    "I keep enterprise applications healthy: testing releases before they go live, investigating production issues, " +
+    "and coordinating fixes with technical teams. Backed by three years of Java and Spring Boot development at Fujitsu.",
   // A short, bold one-liner shown under your name
   pitch: "I find the *bug* before your users do.", // words between *stars* get a marker highlight
   // Your photo (put files in the public folder). webp is smaller; jpg is the backup for old browsers.
@@ -48,6 +53,8 @@ export const PROFILE = {
   photoAlt: "Portrait of Lennon in a dark suit",
   // The small green-dot badge on your photo. Leave "" to hide it.
   availability: "", // e.g. "Open to new roles". Empty = no badge above your name (removed per Lennon)
+  email: "johnlennon.caidoy8@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/john-lennon-caidoy-719990271",
   githubUrl: "https://github.com/johnlennoncaidoy",
   githubLabel: "github.com/johnlennoncaidoy",
 };
@@ -107,8 +114,67 @@ export const QUICK_VIEW = {
 export const QUICK_FACTS = [
   { label: "Current role",     value: "Support & QA Analyst, iCare" },
   { label: "Java development", value: "3 years at Fujitsu", countTo: 3 },
-  { label: "Strengths",        value: "Process improvement, problem solving" },
-  { label: "Heading toward",   value: "AI engineering" },
+];
+
+/* ---------------------------------------------------------------------
+   3b. ACHIEVEMENTS  —  the four cards under the hero
+   value: the big number. label: what it counts. source: where it's from.
+   Keep every number one you can explain in an interview.
+   --------------------------------------------------------------------- */
+export const ACHIEVEMENTS = [
+  { value: "4",    label: "enterprise applications supported in production", source: "iCare" },
+  { value: "800+", label: "testing and implementation tickets raised",        source: "iCare" },
+  { value: "~180", label: "of 300+ go-live tickets handled in the first month", source: "iCare" },
+  { value: "3 yrs", label: "Java and Spring Boot development",                 source: "Fujitsu" },
+];
+
+
+/* ---------------------------------------------------------------------
+   3c. CASE STUDIES  —  three short stories: Situation, Action, Result, Tools
+   Generic on purpose: no internal system names, screens, member data or
+   business rules. Only facts you have confirmed.
+   --------------------------------------------------------------------- */
+export const CASE_STUDIES = [
+  {
+    title: "Production support for a new enterprise system",
+    context: "iCare · 2026 – present",
+    situation:
+      "A new internal core system and three client-facing companion apps were going live, and issues had to be " +
+      "validated and routed quickly for several departments.",
+    action:
+      "Tested the system for about two months of SIT before go-live, then supported go-live and post-launch: " +
+      "creating, validating and investigating tickets, coordinating fixes with technical teams and verifying them.",
+    result:
+      "Raised 800+ tickets across testing and implementation and handled about 180 of the 300+ tickets in the first " +
+      "go-live month. Now supporting four applications in production.",
+    tools: ["SIT", "UAT", "Regression testing", "Ticketing system", "Datadog"],
+  },
+  {
+    title: "MAP application support",
+    context: "iCare · Member Portal Association (MAP)",
+    situation:
+      "MAP is one of three client-facing companion apps used outside the company, so problems reach clients " +
+      "directly and need a clear owner.",
+    action:
+      "Supported MAP through SIT, go-live and post-launch, then recently took the lead on its production support: " +
+      "validating reported issues, investigating them and coordinating fixes with the technical team.",
+    result:
+      "One clear point of contact for MAP production issues, from first report to verified fix.",
+    tools: ["Production support", "Issue investigation", "Ticketing system", "Datadog"],
+  },
+  {
+    title: "Java and Spring Boot enhancements",
+    context: "Fujitsu · Mar 2022 – Aug 2025",
+    situation:
+      "A client in the bakery industry needed its enterprise system enhanced and maintained to its own " +
+      "requirements and quality standards.",
+    action:
+      "Developed and maintained application features in Java, Spring Boot and PL/SQL, used GitLab for source control, " +
+      "handled deployments manually and documented system functionality for handover.",
+    result:
+      "More than three years of enhancement and maintenance work on a live enterprise system, delivered to the client's requirements and quality standards.",
+    tools: ["Java", "Spring Boot", "PL/SQL", "GitLab", "Technical documentation"],
+  },
 ];
 
 
@@ -120,22 +186,6 @@ export const QUICK_FACTS = [
    --------------------------------------------------------------------- */
 export const PROJECTS = [
   {
-    title: "Go-live and production support for four applications",
-    owner: "Work project · iCare · 2026",
-    description:
-      "SIT, go-live and post-launch production support for iCare's internal core system and three client-facing apps: " +
-      "HR Portal, Member Portal Association (MAP) and iCare Mobile App. Screens aren't shown because the systems are internal.",
-    // stats: big numbers shown above the description. Keep them true and approximate where needed.
-    stats: [
-      { value: "800+",  label: "tickets raised across testing and implementation" },
-      { value: "~180",  label: "of 300+ tickets in the first month of go-live" },
-      { value: "≤1 day", label: "turnaround on dependent enrollment" },
-    ],
-    tags: ["SIT", "UAT", "Power testing", "Ticket management", "Production support", "Datadog"],
-    myPart: "Production support and power testing: raised and validated issues, coordinated fixes with technical teams and verified them for multiple departments. Recently leading production support for MAP.",
-    link: "",
-  },
-  {
     title: "Workflow improvements and wireframes",
     owner: "Work project · iCare · 2026 – present",
     description:
@@ -146,20 +196,10 @@ export const PROJECTS = [
     link: "",
   },
   {
-    title: "Enterprise system enhancement for the bakery industry",
-    owner: "Work project · Fujitsu · Mar 2022 – Aug 2025",
-    description:
-      "Enhancement and maintenance of a Java enterprise system for a client in the bakery industry, " +
-      "following the client's requirements and quality standards.",
-    tags: ["Java", "Spring Boot", "PL/SQL", "GitLab"],
-    myPart: "Application Systems Engineer: development, maintenance and technical documentation.",
-    link: "",
-  },
-  {
     title: "This portfolio",
     owner: "Personal project · 2026",
     description:
-      "A React site with 8 themes, a scroll-aware sidebar and a real-time chat backed by Supabase, where row-level " +
+      "A React site with 16 themes, visitor preferences (text size, motion, recruiter mode), a scroll-aware sidebar and a real-time chat backed by Supabase, where row-level " +
       "security keeps each visitor's conversation private. Deployed automatically with GitHub Actions.",
     // image: a screenshot in the public folder. imageAlt describes it for screen readers.
     image: "projects/portfolio.webp",
@@ -257,17 +297,17 @@ export const FOCUS = {
    exploring: true  = shown with dashed chips, meaning "learning, not yet professional".
    --------------------------------------------------------------------- */
 export const SKILL_GROUPS = [
-  { title: "Development",          note: "Fujitsu and my studies",
-    items: ["Java", "PL/SQL", "Spring Boot", "Spring MVC", "Maven", "JavaScript", "HTML", "CSS", "Tailwind CSS", "PHP", "Laravel", "C++", "OOP", "MVC", "Reusable components"] },
+  { title: "Production support",   note: "Live systems at iCare",
+    items: ["Production troubleshooting", "Issue investigation", "Initial issue validation", "Ticket management", "Incident investigation", "Application monitoring", "Multi-department support", "Client-facing issue resolution", "Application maintenance"] },
   { title: "Quality assurance",    note: "Testing at iCare",
-    items: ["System integration testing (SIT)", "UAT", "Functional testing", "Regression testing", "Power testing", "Defect reporting", "Fix verification"] },
-  { title: "Production support",   note: "Live systems",
-    items: ["Issue investigation", "Initial issue validation", "Ticket management", "Incident investigation", "Application monitoring", "Multi-department support", "Client-facing issue resolution", "Application maintenance", "System enhancements"] },
-  { title: "Business analysis",    note: "Requirements and workflows",
-    items: ["Requirements analysis", "Enhancement requests", "Workflow analysis", "Process improvement", "Wireframing", "Stakeholder communication", "Technical documentation"] },
-  { title: "Tools and data",       note: "Daily workflow",
-    items: ["Git", "GitHub", "GitLab", "Ticketing systems", "Datadog (dashboards, RUM, Bits AI)", "Oracle SQL Developer", "VS Code", "Eclipse", "AI-assisted development (Claude Code)", "Microsoft Excel", "Statistical data analysis", "Data interpretation"] },
-  { title: "Learning now", exploring: true,
+    items: ["System integration testing (SIT)", "UAT", "Functional testing", "Regression testing", "Power testing", "Defect investigation", "Defect reporting", "Fix verification"] },
+  { title: "Development",          note: "Fujitsu and my studies",
+    items: ["Java", "Spring Boot", "Spring MVC", "PL/SQL", "Maven", "JavaScript", "HTML", "CSS", "Tailwind CSS", "PHP", "Laravel", "C++", "OOP", "MVC"] },
+  { title: "Tools and monitoring", note: "Daily workflow",
+    items: ["Datadog (dashboards, RUM, Bits AI)", "Oracle SQL Developer", "GitLab", "GitHub", "Git", "Ticketing systems", "VS Code", "Eclipse", "AI-assisted development (Claude Code)", "Microsoft Excel"] },
+  { title: "Process improvement",  note: "Requirements and workflows",
+    items: ["Enhancement requests", "Requirements analysis", "Workflow analysis", "Workflow redesign", "Wireframing", "Stakeholder communication", "Technical documentation", "System enhancements", "Data interpretation"] },
+  { title: "Currently learning", exploring: true,
     note: "Where I'm heading. Learning, not yet professional experience",
     items: ["AI engineering", "Machine learning", "Generative AI", "Workflow automation", "Continuous testing", "React"] },
 ];
@@ -570,13 +610,16 @@ export const INCIDENTS = [
 export const CONTACT = {
   heading: "Let's talk.",
   text:
-    "Have a question or want to work together? Send me a message in the chat, or reach me by email.",
+    "The quickest way to reach me is email or LinkedIn. My CV has the full details. " +
+    "If you prefer, you can also leave a message in the chat on this site.",
+  // Order matters: the first three are the main ways to reach you.
+  // type "chat" is shown last, as a secondary option.
   links: [
-    { label: "Chat",     type: "chat",  value: "open", text: "Chat with me on this site" },
-    { label: "GitHub",   type: "link",  value: "https://github.com/johnlennoncaidoy", text: "github.com/johnlennoncaidoy" },
     { label: "Email",    type: "email", value: "johnlennon.caidoy8@gmail.com" },
     { label: "LinkedIn", type: "link",  value: "https://www.linkedin.com/in/john-lennon-caidoy-719990271", text: "linkedin.com/in/john-lennon-caidoy" },
     { label: "CV",       type: "file",  value: "John-Lennon-Caidoy-CV.pdf", text: "Download CV (PDF)" },
+    { label: "GitHub",   type: "link",  value: "https://github.com/johnlennoncaidoy", text: "github.com/johnlennoncaidoy" },
+    { label: "Chat",     type: "chat",  value: "open", text: "Leave a message on this site" },
   ],
 };
 
