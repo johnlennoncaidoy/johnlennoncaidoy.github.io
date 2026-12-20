@@ -28,7 +28,7 @@ export function RecruiterBar() {
   }, []);
 
   const [role, java] = QUICK_FACTS; // "Current role" and "Java development"
-  const button = "inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-semibold no-underline";
+  const button = "inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-semibold no-underline max-sm:px-3 max-sm:text-[0.8125rem]";
 
   return (
     <>
@@ -42,12 +42,12 @@ export function RecruiterBar() {
       >
         <div className="page-x">
           <div className="mx-auto flex min-h-14 max-w-[1360px] items-center justify-between gap-3">
-            <p className="m-0 min-w-0 truncate text-sm text-soft">
-              <b className="font-semibold text-ink">{PROFILE.fullName}</b>
+            <p className="m-0 min-w-0 flex-1 truncate text-sm text-soft">
+              <b className="font-semibold text-ink"><span className="max-sm:hidden">{PROFILE.fullName}</span><span className="sm:hidden">{PROFILE.name}</span></b>
               <span className="text-dim"> · </span>{role.value}
               <span className="max-md:hidden"><span className="text-dim"> · </span>{java.label}: {java.value}</span>
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2 max-sm:gap-1.5">
               <button type="button" onClick={() => setQuickOpen(true)} aria-haspopup="dialog"
                 className={`${button} border border-line bg-transparent text-ink hover:border-dim`}>
                 <span className="max-sm:hidden">60-second summary</span>
