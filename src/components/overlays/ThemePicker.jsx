@@ -9,18 +9,21 @@
      same 1px border + 2px ring and the same label row height, so long names
      (like "Graphite and coral") look the same as short ones.
    - Arrow keys move between themes (it's a radio group).
+   - Below the classic themes: the "Liquid Glass" group. Its 4 cards are
+     the variations; the Dark / Light switch next to its title picks the
+     mode (and, if a glass theme is on, switches it straight away).
    ===================================================================== */
-import { useRef } from "react";
-import { DEFAULT_THEME_ID, THEMES } from "../../data/themes";
+import { useRef, useState } from "react";
+import { DEFAULT_THEME_ID, GLASS_VARIANTS, THEMES, findGlassTheme } from "../../data/themes";
 import { themeVars } from "../../hooks/useTheme";
 
-function ThemeCard({ theme, selected, onSelect }) {
+function ThemeCard({ theme, selected, focusable, onSelect }) {
   return (
     <button
       type="button"
       role="radio"
       aria-checked={selected}
-      tabIndex={selected ? 0 : -1}
+      tabIndex={focusable ? 0 : -1}
       data-id={theme.id}
       onClick={(e) => onSelect(theme.id, e.currentTarget)}
       className={`group block w-full cursor-pointer overflow-hidden rounded-md border bg-panel p-0 text-left text-sm font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5 ${
@@ -31,7 +34,8 @@ function ThemeCard({ theme, selected, onSelect }) {
           box, bg-bg / text-ink / bg-accent ... use the card's theme. */}
       <span
         style={themeVars(theme)}
-        className={`flex aspect-[16/10] flex-col bg-bg px-3 py-2.5 text-ink tex-${theme.texture || "none"}`}
+        data-glass-art={theme.glass ? `${theme.glass}-${theme.mode}` : undefined}
+        className={`flex aspect-[16/10] flex-col bg-bg px-3 py-2.5 text-ink tex-${theme.texture || "none"} ${theme.glass ? "glass-preview" : ""}`}
       >
         <span className="h-1.5 w-full rounded-[2px] border border-line bg-panel" />
         <span className="mt-2 font-display text-[22px] leading-none tracking-[-0.03em]">
@@ -49,7 +53,7 @@ function ThemeCard({ theme, selected, onSelect }) {
       {/* Label row: same height on every card (room for a name on 2 lines on
           small phones), and centred so the badge never stretches */}
       <span className="flex min-h-12 items-center justify-between gap-2 border-t border-line px-3 py-1.5">
-        <span className="min-w-0 leading-tight">{theme.name}</span>
+        <span className="min-w-0 leading-tight">{theme.short || theme.name}</span>
         {selected ? (
           <em className="grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[11px] leading-none font-bold text-on-accent not-italic">
             <span aria-hidden="true">✓</span>
@@ -63,32 +67,75 @@ function ThemeCard({ theme, selected, onSelect }) {
   );
 }
 
+const CLASSIC = THEMES.filter((t) => !t.glass);
+
 export function ThemePicker({ themeId, onChange }) {
   const gridRef = useRef(null);
+  const current = THEMES.find((t) => t.id === themeId);
+  // Which mode the Liquid Glass cards show: the current glass theme's mode,
+  // otherwise dark. The visitor can flip it with the switch.
+  const [glassMode, setGlassMode] = useState(current?.glass ? current.mode : "dark");
+  const glassCards = GLASS_VARIANTS.map((v) => findGlassTheme(v.key, glassMode));
+  const cards = [...CLASSIC, ...glassCards]; // the order arrow keys follow
+
+  // Dark / Light switch: if a glass theme is on, switch it to the same
+  // variation in the other mode right away.
+  function pickMode(mode, button) {
+    setGlassMode(mode);
+    if (current?.glass && current.mode !== mode) onChange(findGlassTheme(current.glass, mode).id, button);
+  }
 
   // Arrow keys move to the next / previous theme
   function onKeyDown(event) {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-    if (!step) return;
+    if (!step || event.target.getAttribute("role") !== "radio") return;
     event.preventDefault();
-    const index = THEMES.findIndex((t) => t.id === themeId);
-    const next = THEMES[(index + step + THEMES.length) % THEMES.length];
+    const index = cards.findIndex((t) => t.id === themeId);
+    const next = cards[(index + step + cards.length) % cards.length];
     const card = gridRef.current.querySelector(`[data-id="${next.id}"]`);
     onChange(next.id, card);
     card?.focus();
   }
 
+  // If the current theme isn't among the visible cards (e.g. a glass theme
+  // in the other mode), the first card takes keyboard focus instead.
+  const focusId = cards.some((t) => t.id === themeId) ? themeId : cards[0].id;
+
   return (
-    <div
-      ref={gridRef}
-      role="radiogroup"
-      aria-label="Theme"
-      onKeyDown={onKeyDown}
-      className="grid grid-cols-2 gap-3 lg:grid-cols-4"
-    >
-      {THEMES.map((theme) => (
-        <ThemeCard key={theme.id} theme={theme} selected={theme.id === themeId} onSelect={onChange} />
-      ))}
+    <div ref={gridRef} role="radiogroup" aria-label="Theme" onKeyDown={onKeyDown}>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {CLASSIC.map((theme) => (
+          <ThemeCard key={theme.id} theme={theme} selected={theme.id === themeId} focusable={theme.id === focusId} onSelect={onChange} />
+        ))}
+      </div>
+
+      {/* ---------- Liquid Glass group ---------- */}
+      <div className="mt-6 mb-3 flex flex-wrap items-end justify-between gap-3 border-t border-line pt-5">
+        <div>
+          <h3 className="m-0 text-[22px]">Liquid Glass</h3>
+          <p className="m-0 text-sm text-dim">Frosted, see-through panels in slate and coral. Four variations.</p>
+        </div>
+        <div role="group" aria-label="Liquid Glass mode" className="inline-flex rounded-full border border-line p-0.5">
+          {["dark", "light"].map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={glassMode === mode}
+              onClick={(e) => pickMode(mode, e.currentTarget)}
+              className={`min-h-9 cursor-pointer rounded-full border-0 px-3.5 text-sm font-medium capitalize transition-colors ${
+                glassMode === mode ? "bg-accent text-on-accent" : "bg-transparent text-dim hover:text-ink"
+              }`}
+            >
+              {mode}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {glassCards.map((theme) => (
+          <ThemeCard key={theme.id} theme={theme} selected={theme.id === themeId} focusable={theme.id === focusId} onSelect={onChange} />
+        ))}
+      </div>
     </div>
   );
 }

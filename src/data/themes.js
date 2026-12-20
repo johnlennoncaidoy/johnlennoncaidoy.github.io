@@ -12,6 +12,13 @@
                 "marker" (highlighter, the default), "pen" (red-pen circle)
                 or "block" (terminal-style selection)
      font:      "mono" makes the big headings use the code font
+     glass:     makes it a Liquid Glass theme: "apple", "neon", "tech" or
+                "premium" (see GLASS_VARIANTS below). The 10 colours are
+                then the SOLID fallback (old browsers, and people who turn
+                on "reduce transparency"); glassPanel / glassPlate /
+                glassLine are the see-through versions used everywhere else.
+                Background art and blur strength live in index.css
+                (section "Liquid Glass").
 
    Every colour pair is checked for readability (WCAG AA, 4.5:1 or more).
 
@@ -55,7 +62,47 @@ export const THEMES = [
     colors: ["#0e0e10", "#ffffff", "#d0d0d4", "#8e8e96", "#ff6b4a", "#7dd3fc", "#18181b", "#2a2a2f", "#0e0e10", "#0a0a0c"] },
   { id: 2,  name: "Clean white",        mode: "light", highlight: "marker",
     colors: ["#ffffff", "#111827", "#374151", "#626a77", "#2457d6", "#c2410c", "#f3f5f9", "#e2e6ee", "#ffffff", "#eef2fb"] },
+
+  /* ---------- Liquid Glass: 4 variations, each in dark and light ----------
+     Slate and coral throughout. Shown in the Themes window as their own
+     "Liquid Glass" group with a Dark / Light switch. Each one has its own
+     id, so the exact choice (variation + mode) is remembered. */
+  { id: 21, name: "Liquid Glass: Apple-inspired", short: "Apple-inspired", glass: "apple", mode: "dark", highlight: "marker",
+    colors: ["#10131a", "#f6f7f9", "#cfd4dc", "#a3abb8", "#ff6b4a", "#ffb199", "#1a1e27", "#333a47", "#1a0904", "#0c0f14"],
+    glassPanel: "rgba(255, 255, 255, 0.07)", glassPlate: "rgba(10, 12, 18, 0.55)", glassLine: "rgba(255, 255, 255, 0.15)" },
+  { id: 22, name: "Liquid Glass: Apple-inspired", short: "Apple-inspired", glass: "apple", mode: "light", highlight: "marker",
+    colors: ["#eef1f6", "#101521", "#364152", "#556072", "#c2401f", "#a3361a", "#ffffff", "#d5dbe5", "#ffffff", "#f4f6fa"],
+    glassPanel: "rgba(255, 255, 255, 0.62)", glassPlate: "rgba(255, 255, 255, 0.55)", glassLine: "rgba(15, 23, 42, 0.10)" },
+  { id: 23, name: "Liquid Glass: Dark neon", short: "Dark neon", glass: "neon", mode: "dark", highlight: "marker",
+    colors: ["#07080b", "#f4f4f6", "#c9c9d0", "#a6a6b0", "#ff6b4a", "#ff9a82", "#121318", "#3a2420", "#140603", "#050608"],
+    glassPanel: "rgba(20, 20, 26, 0.58)", glassPlate: "rgba(6, 6, 9, 0.6)", glassLine: "rgba(255, 107, 74, 0.28)" },
+  { id: 24, name: "Liquid Glass: Dark neon", short: "Dark neon", glass: "neon", mode: "light", highlight: "marker",
+    colors: ["#e9ecf1", "#121826", "#3b4456", "#4f596c", "#b8391b", "#a3361a", "#f8f9fb", "#e6c4ba", "#ffffff", "#f1f3f6"],
+    glassPanel: "rgba(255, 255, 255, 0.6)", glassPlate: "rgba(255, 255, 255, 0.55)", glassLine: "rgba(184, 57, 27, 0.26)" },
+  { id: 25, name: "Liquid Glass: Technical", short: "Technical glass", glass: "tech", mode: "dark", highlight: "block", texture: "grid",
+    colors: ["#0c0f14", "#eef1f5", "#c2c9d3", "#a1aab7", "#ff6b4a", "#7dd3fc", "#141922", "#2b3442", "#160704", "#090c10"],
+    glassPanel: "rgba(16, 21, 30, 0.6)", glassPlate: "rgba(8, 11, 15, 0.6)", glassLine: "rgba(148, 163, 184, 0.28)" },
+  { id: 26, name: "Liquid Glass: Technical", short: "Technical glass", glass: "tech", mode: "light", highlight: "block", texture: "grid",
+    colors: ["#eef2f7", "#0f1726", "#334055", "#556175", "#c2401f", "#0369a1", "#fbfcfe", "#cbd3df", "#ffffff", "#f3f6fa"],
+    glassPanel: "rgba(255, 255, 255, 0.6)", glassPlate: "rgba(255, 255, 255, 0.55)", glassLine: "rgba(51, 65, 85, 0.22)" },
+  { id: 27, name: "Liquid Glass: Premium gradient", short: "Premium gradient", glass: "premium", mode: "dark", highlight: "marker",
+    colors: ["#0d1017", "#f7f7f9", "#d3d6dd", "#9aa0ac", "#ff7a5c", "#ffc2b0", "#1a1e28", "#343a48", "#1a0804", "#0a0d13"],
+    glassPanel: "rgba(255, 255, 255, 0.08)", glassPlate: "rgba(10, 13, 19, 0.5)", glassLine: "rgba(255, 255, 255, 0.14)" },
+  { id: 28, name: "Liquid Glass: Premium gradient", short: "Premium gradient", glass: "premium", mode: "light", highlight: "marker",
+    colors: ["#f3f0ee", "#151a24", "#3d4556", "#525b6b", "#c2401f", "#9a3412", "#fffaf8", "#e3d9d4", "#ffffff", "#f8f4f2"],
+    glassPanel: "rgba(255, 255, 255, 0.6)", glassPlate: "rgba(255, 255, 255, 0.55)", glassLine: "rgba(120, 60, 40, 0.14)" },
 ];
+
+/* The 4 Liquid Glass variations, in the order the Themes window shows them */
+export const GLASS_VARIANTS = [
+  { key: "apple",   name: "Apple-inspired" },
+  { key: "neon",    name: "Dark neon" },
+  { key: "tech",    name: "Technical glass" },
+  { key: "premium", name: "Premium gradient" },
+];
+
+/* The theme for a glass variation in a mode, e.g. findGlassTheme("neon", "light") */
+export const findGlassTheme = (key, mode) => THEMES.find((t) => t.glass === key && t.mode === mode);
 
 /* A theme's name as a command-line word, e.g. "Bug report" -> "bug-report".
    Used in the "$ theme apply ..." toast. */

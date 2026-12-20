@@ -248,6 +248,133 @@ html.vt-wipe::view-transition-new(root)   { animation: vt-wipe 380ms cubic-bezie
 
 
 /* ---------------------------------------------------------------------
+   4c. LIQUID GLASS THEMES  (themes with glass: "apple" | "neon" | "tech" | "premium")
+   ---------------------------------------------------------------------
+   How it works, in three layers:
+     1. Background art: a soft, fixed picture behind the whole page
+        (coral / slate light, or a grid + hexagons for Technical). It's
+        drawn once and never animates, so scrolling stays smooth.
+     2. See-through panels: every card, box and bar that uses bg-panel or
+        bg-plate gets the theme's translucent colour plus a blur, so the
+        art shows through softly ("frosted glass").
+     3. A small signature touch per variation (a light edge, a coral glow
+        on main buttons, hexagons...). Kept deliberately small.
+
+   Fallbacks (readability first):
+     - Browsers without backdrop-filter keep the SOLID colours from
+       themes.js (the @supports check below simply doesn't apply).
+     - "Reduce transparency" (an accessibility setting on Mac, iPhone and
+       Windows) turns the glass off and puts the solid colours back.
+   --------------------------------------------------------------------- */
+
+/* 1. Background art, per variation and mode. The same art also paints the
+      small preview cards in the Themes window (.glass-preview). */
+[data-glass-art="apple-dark"] {
+  --glass-art:
+    radial-gradient(40% 45% at 12% 8%, rgb(255 107 74 / 0.30), transparent 70%),
+    radial-gradient(45% 50% at 92% 30%, rgb(125 211 252 / 0.20), transparent 70%),
+    radial-gradient(55% 50% at 50% 100%, rgb(100 116 139 / 0.35), transparent 70%);
+}
+[data-glass-art="apple-light"] {
+  --glass-art:
+    radial-gradient(40% 45% at 12% 8%, rgb(255 107 74 / 0.20), transparent 70%),
+    radial-gradient(45% 50% at 92% 30%, rgb(125 211 252 / 0.28), transparent 70%),
+    radial-gradient(55% 50% at 50% 100%, rgb(148 163 184 / 0.35), transparent 70%);
+}
+[data-glass-art="neon-dark"] {
+  --glass-art:
+    radial-gradient(35% 40% at 85% 6%, rgb(255 107 74 / 0.20), transparent 70%),
+    radial-gradient(30% 35% at 6% 95%, rgb(255 107 74 / 0.12), transparent 70%);
+}
+[data-glass-art="neon-light"] {
+  --glass-art: radial-gradient(35% 40% at 85% 6%, rgb(255 107 74 / 0.16), transparent 70%);
+}
+[data-glass-art="tech-dark"], [data-glass-art="tech-light"] {
+  /* hexagon outlines (a tiny SVG tile) + a coral light in one corner;
+     the square grid comes from the theme's "grid" texture */
+  --glass-art:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%2394a3b8' stroke-opacity='.13'/%3E%3C/svg%3E"),
+    radial-gradient(40% 45% at 90% 8%, rgb(255 107 74 / 0.16), transparent 70%);
+}
+[data-glass-art="premium-dark"] {
+  --glass-art:
+    radial-gradient(60% 65% at 100% 0%, rgb(255 122 92 / 0.34), transparent 62%),
+    radial-gradient(55% 60% at 0% 100%, rgb(71 85 105 / 0.55), transparent 66%),
+    radial-gradient(40% 40% at 60% 60%, rgb(125 211 252 / 0.10), transparent 70%);
+}
+[data-glass-art="premium-light"] {
+  --glass-art:
+    radial-gradient(60% 65% at 100% 0%, rgb(255 138 110 / 0.30), transparent 62%),
+    radial-gradient(55% 60% at 0% 100%, rgb(148 163 184 / 0.40), transparent 66%);
+}
+/* The art sits behind everything and stays put while the page scrolls */
+html[data-glass-art] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--glass-art);
+}
+.glass-preview { background-image: var(--glass-art); }
+
+/* Blur strength per variation */
+html[data-glass="apple"]   { --glass-blur: 22px; }
+html[data-glass="neon"]    { --glass-blur: 14px; }
+html[data-glass="tech"]    { --glass-blur: 10px; }
+html[data-glass="premium"] { --glass-blur: 18px; }
+
+/* 2. See-through panels: only where the browser can blur */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* Swap the solid panel colours for the translucent ones. Set on <body>
+     (not <html>) so they win over the solid colours the theme puts on <html>. */
+  html[data-glass] body {
+    --panel: var(--glass-panel);
+    --plate: var(--glass-plate);
+    --line: var(--glass-line);
+  }
+  /* Blur behind boxes and bars. Left out on purpose (performance):
+     whole-width sections and tiny bits like chips, pills and dots. */
+  html[data-glass] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark) {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  }
+
+  /* 3. Signature touches (small on purpose) */
+  /* Apple-inspired: a thin bright top edge, like light catching glass */
+  html[data-glass="apple"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 10px 30px -12px rgb(0 0 0 / 0.30);
+  }
+  /* Dark neon: a soft coral glow on the main buttons only (dark mode) */
+  html[data-glass-art="neon-dark"] :is(a, button).bg-accent {
+    box-shadow: 0 0 18px rgb(255 107 74 / 0.45);
+  }
+  /* Premium gradient: deeper, softer shadows that lift the layers */
+  html[data-glass="premium"] :is([class*="bg-panel"], [class*="bg-plate"]):not(section, li, span, i, em, kbd, dd, mark) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 18px 40px -16px rgb(0 0 0 / 0.40);
+  }
+  /* Technical: square corners read more "engineered" */
+  html[data-glass="tech"] :is(.rounded-lg, .rounded-xl):is([class*="bg-panel"], [class*="bg-plate"]) {
+    border-radius: 6px;
+  }
+}
+
+/* "Reduce transparency" is on: solid panels again, no blur, no art */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-glass] body {
+    --panel: inherit;
+    --plate: inherit;
+    --line: inherit;
+  }
+  html[data-glass] * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html[data-glass-art] body::before { display: none; }
+}
+
+
+/* ---------------------------------------------------------------------
    5. REDUCE MOTION
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

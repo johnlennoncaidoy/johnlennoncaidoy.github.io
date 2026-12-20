@@ -51,6 +51,19 @@ function applyTheme(theme) {
   root.style.colorScheme = theme.mode;
   root.dataset.texture = theme.texture || "none";
   root.dataset.highlight = theme.highlight || "marker";
+  // Liquid Glass: which variation, plus its see-through colours. Other
+  // themes remove these, so the page goes back to solid panels.
+  if (theme.glass) {
+    root.dataset.glass = theme.glass;
+    root.dataset.glassArt = `${theme.glass}-${theme.mode}`; // background art, see index.css
+    root.style.setProperty("--glass-panel", theme.glassPanel);
+    root.style.setProperty("--glass-plate", theme.glassPlate);
+    root.style.setProperty("--glass-line", theme.glassLine);
+  } else {
+    delete root.dataset.glass;
+    delete root.dataset.glassArt;
+    ["--glass-panel", "--glass-plate", "--glass-line"].forEach((key) => root.style.removeProperty(key));
+  }
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme.colors[0]);
 }
 
