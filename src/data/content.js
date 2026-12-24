@@ -37,8 +37,8 @@ export const PROFILE = {
   ],
   // Your job title. On the page it appears once, beside your full name.
   // "positioning" is the full sentence for search engines and the no-JavaScript page.
-  title: "Production Support & QA Analyst",
-  positioning: "Production Support & QA Analyst specializing in Java, Spring Boot, and application troubleshooting.",
+  title: "Production Support & Quality Analyst",
+  positioning: "Production Support & Quality Analyst specializing in Java, Spring Boot, and application troubleshooting.",
   // The bold line in the hero. It leaves out the title, which is already beside your name.
   specialty: "Specializing in Java, Spring Boot, and application troubleshooting.",
   // The value statement under the specialty line: what you bring, in plain words
@@ -114,7 +114,7 @@ export const QUICK_VIEW = {
 };
 
 export const QUICK_FACTS = [
-  { label: "Current role",     value: "Support & QA Analyst, iCare" },
+  { label: "Current role",     value: "Support & Quality Analyst, iCare" },
   { label: "Java development", value: "3 years at Fujitsu", countTo: 3 },
 ];
 
