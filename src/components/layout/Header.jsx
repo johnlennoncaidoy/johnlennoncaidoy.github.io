@@ -1,7 +1,6 @@
 /* Header: a friendly greeting at the very top.
    (Navigation lives in SideNav.jsx, floating on the right.)
    The hand waves twice when the page opens, and again on hover. */
-import { PROFILE } from "../../data/content";
 
 /* recruiter / onToggleRecruiter: the "Recruiter mode" pill on the right.
    Same setting as the switch in the Themes & preferences window; tapping
@@ -21,14 +20,13 @@ export function Header({ recruiter = false, onToggleRecruiter }) {
             </span>
           </a>
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[0.6875rem] tracking-[0.08em] text-dim uppercase max-sm:hidden">{PROFILE.title}</span>
             {onToggleRecruiter && (
               <button
                 type="button"
                 aria-pressed={recruiter}
                 onClick={onToggleRecruiter}
                 title={recruiter ? "Back to the normal layout" : "Experience, skills and CV first, fewer moving parts"}
-                // Same small mono caps as the job title beside it. Active: the
+                // Small mono caps. Active: the
                 // dot turns accent and the outline and text get stronger.
                 // The ::after keeps a 44px tap area around the small pill.
                 className={`relative inline-flex min-h-8 cursor-pointer items-center gap-2 rounded-full border bg-transparent px-3 font-mono text-[0.6875rem] tracking-[0.08em] uppercase transition-colors after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[""] ${

@@ -35,11 +35,13 @@ export const PROFILE = {
     "Data Production Associate",
     "Data Encoder",
   ],
-  // Your positioning: the one-line answer to "what do you do?". Shown under
-  // your name, in the browser tab, in search results and link previews.
+  // Your job title. On the page it appears once, beside your full name.
+  // "positioning" is the full sentence for search engines and the no-JavaScript page.
   title: "Production Support & QA Analyst",
   positioning: "Production Support & QA Analyst specializing in Java, Spring Boot, and application troubleshooting.",
-  // The value statement under the positioning line: what you bring, in plain words
+  // The bold line in the hero. It leaves out the title, which is already beside your name.
+  specialty: "Specializing in Java, Spring Boot, and application troubleshooting.",
+  // The value statement under the specialty line: what you bring, in plain words
   headline:
     "I keep enterprise applications healthy: testing releases before they go live, investigating production issues, " +
     "and coordinating fixes with technical teams. Backed by three years of Java and Spring Boot development at Fujitsu.",

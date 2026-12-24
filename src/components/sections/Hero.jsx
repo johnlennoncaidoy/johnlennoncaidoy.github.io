@@ -1,11 +1,11 @@
 /* =====================================================================
    Hero.jsx  —  THE FIRST SCREEN
    =====================================================================
-   Name and positioning, pitch, value statement, buttons (CV, contact,
+   Name and job title, pitch, specialty, value statement, buttons (CV, contact,
    email, LinkedIn, GitHub) and photo, then four achievement cards and
    the typing terminal. All text comes from src/data/content.js.
 
-   Headings: the <h1> is your FULL NAME + positioning (what search
+   Headings: the <h1> is your FULL NAME + job title (what search
    engines and screen readers read first). The giant "Lennon." is
    decoration only, so it's hidden from screen readers.
    ===================================================================== */
@@ -102,7 +102,7 @@ export function Hero({ welcomeOpen }) {
                 {PROFILE.availability}
               </p>
             )}
-            {/* The real page heading: full name + positioning */}
+            {/* The real page heading: full name + job title */}
             <h1 className="relative z-[5] mb-3 flex flex-wrap items-baseline gap-x-2.5 font-sans text-[0.9375rem] leading-normal font-normal tracking-normal">
               <span className="font-medium text-ink">{PROFILE.fullName}</span>
               <span aria-hidden="true" className="text-line max-sm:hidden">/</span>
@@ -117,8 +117,8 @@ export function Hero({ welcomeOpen }) {
                 part.mark ? <mark key={i} className="highlight text-inherit">{part.text}</mark> : part.text
               )}
             </p>
-            {/* Positioning (bold) + value statement */}
-            <p className="mb-3 max-w-[32em] text-[1.1875rem] leading-snug font-semibold text-ink [animation-delay:150ms]">{PROFILE.positioning}</p>
+            {/* Specialty (bold) + value statement. The job title is only in the h1 above. */}
+            <p className="mb-3 max-w-[32em] text-[1.1875rem] leading-snug font-semibold text-ink [animation-delay:150ms]">{PROFILE.specialty}</p>
             <p className="max-w-[34em] text-lg text-soft [animation-delay:180ms]">{PROFILE.headline}</p>
             {/* Main actions: CV first, then a clear call to action */}
             <div className="mt-7 flex flex-wrap items-center gap-3 [animation-delay:180ms]">
