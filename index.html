@@ -1,0 +1,111 @@
+<!doctype html>
+<!--
+  index.html  —  THE PAGE SHELL
+  React draws the whole site inside <div id="root">. You rarely need to
+  edit this file: content lives in src/data/content.js.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e0e10" />
+    <title>John Lennon D. Caidoy · Production Support &amp; Quality Analyst (Java, Spring Boot)</title>
+    <meta name="description" content="John Lennon D. Caidoy: Production Support &amp; Quality Analyst specializing in production support, system testing, troubleshooting, business analysis, workflow design, and wireframing, with a background as an Application Systems Engineer. 800+ tickets raised in testing and implementation, 4 enterprise applications supported, 3 years of Java development." />
+    <meta name="author" content="John Lennon D. Caidoy" />
+    <link rel="canonical" href="https://johnlennoncaidoy.github.io/" />
+    <!-- Link previews (LinkedIn, Facebook, Messenger, Slack, X...).
+         The picture is public/og-image.png (1200 × 630). -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="John Lennon D. Caidoy" />
+    <meta property="og:title" content="John Lennon D. Caidoy · Production Support &amp; Quality Analyst" />
+    <meta property="og:description" content="Production Support &amp; Quality Analyst specializing in production support, system testing, troubleshooting, business analysis, workflow design, and wireframing, with a background as an Application Systems Engineer." />
+    <meta property="og:url" content="https://johnlennoncaidoy.github.io/" />
+    <meta property="og:image" content="https://johnlennoncaidoy.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The name Lennon handwritten in coral, with a photo of John Lennon D. Caidoy, Production Support and Quality Analyst" />
+    <meta property="profile:first_name" content="John Lennon" />
+    <meta property="profile:last_name" content="Caidoy" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="John Lennon D. Caidoy · Production Support &amp; Quality Analyst" />
+    <meta name="twitter:description" content="Production Support &amp; Quality Analyst specializing in production support, system testing, troubleshooting, business analysis, workflow design, and wireframing, with a background as an Application Systems Engineer." />
+    <meta name="twitter:image" content="https://johnlennoncaidoy.github.io/og-image.png" />
+    <!-- Structured data for search engines, written at build time from content.js -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"John Lennon D. Caidoy","alternateName":"Lennon","jobTitle":"Production Support & Quality Analyst","description":"Production Support & Quality Analyst specializing in production support, system testing, troubleshooting, business analysis, workflow design, and wireframing, with a background as an Application Systems Engineer.","url":"https://johnlennoncaidoy.github.io/","image":"https://johnlennoncaidoy.github.io/lennon.jpg","email":"mailto:johnlennon.caidoy8@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Manila","addressCountry":"PH"},"sameAs":["https://www.linkedin.com/in/john-lennon-caidoy-719990271","https://github.com/johnlennoncaidoy"],"knowsAbout":["Production troubleshooting","Issue investigation","Initial issue validation","Ticket management","Incident investigation","Application monitoring","Multi-department support","Client-facing issue resolution","Application maintenance","System integration testing (SIT)","UAT","Functional testing","Regression testing","Power testing","Defect investigation","Defect reporting","Fix verification","Java","Spring Boot","Spring MVC","PL/SQL","Maven","JavaScript","HTML","CSS"],"worksFor":{"@type":"Organization","name":"iCare (Insular Health Care, Inc.)"}}</script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- The photo of the first screen, asked for before the code has loaded -->
+    <link rel="preload" as="image" href="./lennon-cutout.webp" type="image/webp" />
+    <!-- Asks early for what you changed with "Edit my site" (src/lib/siteEdits.js) -->
+    <script>
+      window.siteAsked = "https://khgjyrtkygkfhjbegiww.supabase.co".startsWith("https")
+        ? fetch("https://khgjyrtkygkfhjbegiww.supabase.co/rest/v1/rpc/get_site?apikey=sb_publishable_auEBcCWVcQDnvpmB-6CRuw_y-X8qsUk").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        : null;
+    </script>
+    <!-- Fonts: Newsreader (headings), Inter (text), JetBrains Mono (code bits) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/main-CKxXRiEh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-DYNCsy7H.js">
+    <link rel="stylesheet" crossorigin href="./assets/errors-BMe846xK.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-CNmLSuWJ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Shown only when JavaScript is turned off. The content is written
+         here at BUILD time from src/data/content.js
+         (scripts/static-fallback.js), so it always matches the site. -->
+    <noscript>
+<div class="nojs">
+  <header>
+    <h1>John Lennon D. Caidoy</h1>
+    <p class="lead">Production Support &amp; Quality Analyst specializing in production support, system testing, troubleshooting, business analysis, workflow design, and wireframing, with a background as an Application Systems Engineer.</p>
+    <p>I keep enterprise applications healthy: testing releases before they go live, investigating production issues, and coordinating fixes with technical teams. Backed by three years of Java and Spring Boot development at Fujitsu.</p>
+    <ul class="links"><li>Email: <a href="mailto:johnlennon.caidoy8@gmail.com">johnlennon.caidoy8@gmail.com</a></li><li>LinkedIn: <a href="https://www.linkedin.com/in/john-lennon-caidoy-719990271">linkedin.com/in/john-lennon-caidoy</a></li><li><a href="./John-Lennon-Caidoy-CV.pdf" download>My CV (PDF)</a></li><li>GitHub: <a href="https://github.com/johnlennoncaidoy">github.com/johnlennoncaidoy</a></li></ul>
+  </header>
+  <main>
+    <section><h2>Key achievements</h2>
+      <ul><li><strong>4</strong> enterprise applications supported in production (iCare)</li><li><strong>800+</strong> testing and implementation tickets raised (iCare)</li><li><strong>~180</strong> of 300+ tickets raised in the first go-live month (iCare)</li><li><strong>3 yrs</strong> Java and Spring Boot development (Fujitsu)</li></ul>
+    </section>
+    <section><h2>Case studies</h2>
+      <article><h3>Production support for a new enterprise system</h3><p class="meta">iCare · 2026 – present</p>
+        <dl><dt>Situation</dt><dd>A new internal core system and three client-facing companion apps were going live, and issues had to be validated and routed quickly for several departments.</dd><dt>Action</dt><dd>Tested the system for about two months of SIT before go-live, then supported go-live and post-launch: creating, validating and investigating tickets, coordinating fixes with technical teams and verifying them.</dd>
+        <dt>Result</dt><dd>Raised 800+ tickets across testing and implementation, and approximately 180 of the 300+ tickets in the first go-live month. Now supporting four applications in production.</dd><dt>Tools</dt><dd>SIT, UAT, Regression testing, Ticketing system, Datadog</dd></dl></article><article><h3>MAP application support</h3><p class="meta">iCare · Member Portal Association (MAP)</p>
+        <dl><dt>Situation</dt><dd>MAP is one of three client-facing companion apps used outside the company, so problems reach clients directly and need a clear owner.</dd><dt>Action</dt><dd>Supported MAP through SIT, go-live and post-launch, then recently took the lead on its production support: validating reported issues, investigating them and coordinating fixes with the technical team.</dd>
+        <dt>Result</dt><dd>One clear point of contact for MAP production issues, from first report to verified fix.</dd><dt>Tools</dt><dd>Production support, Issue investigation, Ticketing system, Datadog</dd></dl></article><article><h3>Java and Spring Boot enhancements</h3><p class="meta">Fujitsu · Mar 2022 – Aug 2025</p>
+        <dl><dt>Situation</dt><dd>A client in the bakery industry needed its enterprise system enhanced and maintained to its own requirements and quality standards.</dd><dt>Action</dt><dd>Developed and maintained application features in Java, Spring Boot and PL/SQL, used GitLab for source control, handled deployments manually and documented system functionality for handover.</dd>
+        <dt>Result</dt><dd>Three years and five months of enhancement and maintenance work on a live enterprise system (March 2022 to August 2025), delivered to the client&#39;s requirements and quality standards.</dd><dt>Tools</dt><dd>Java, Spring Boot, PL/SQL, GitLab, Technical documentation</dd></dl></article>
+    </section>
+    <section><h2>Projects</h2>
+      <article><h3>Workflow improvements and wireframes</h3><p class="meta">Work project · iCare · 2026 – present</p><p>Turning enhancement requests and day-to-day pain points into clearer workflows: reviewing how a process runs today, sketching the improved screens and steps, and cutting manual work that invites human error.</p>
+        </article><article><h3>This portfolio</h3><p class="meta">Personal project · 2026</p><p>A React site with colour themes, visitor preferences (text size, motion, recruiter mode), a scroll-aware sidebar and a real-time chat backed by Supabase, where row-level security keeps each visitor&#39;s conversation private. Hosted on GitHub Pages.</p>
+        </article>
+    </section>
+    <section><h2>Skills</h2>
+      <h3>Production support</h3><ul><li>Production troubleshooting</li><li>Issue investigation</li><li>Initial issue validation</li><li>Ticket management</li><li>Incident investigation</li><li>Application monitoring</li><li>Multi-department support</li><li>Client-facing issue resolution</li><li>Application maintenance</li></ul><h3>Quality assurance</h3><ul><li>System integration testing (SIT)</li><li>UAT</li><li>Functional testing</li><li>Regression testing</li><li>Power testing</li><li>Defect investigation</li><li>Defect reporting</li><li>Fix verification</li></ul><h3>Development</h3><ul><li>Java</li><li>Spring Boot</li><li>Spring MVC</li><li>PL/SQL</li><li>Maven</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li><li>PHP</li><li>Laravel</li><li>C++</li><li>OOP</li><li>MVC</li></ul><h3>Tools and monitoring</h3><ul><li>Datadog (dashboards, RUM, Bits AI)</li><li>Oracle SQL Developer</li><li>GitLab</li><li>GitHub</li><li>Git</li><li>Ticketing systems</li><li>VS Code</li><li>Eclipse</li><li>AI-assisted development (Claude Code)</li><li>Microsoft Excel</li></ul><h3>Process improvement</h3><ul><li>Enhancement requests</li><li>Requirements analysis</li><li>Workflow analysis</li><li>Workflow redesign</li><li>Wireframing</li><li>Stakeholder communication</li><li>Technical documentation</li><li>System enhancements</li><li>Data interpretation</li></ul><h3>Currently learning</h3><ul><li>AI engineering</li><li>Machine learning</li><li>Generative AI</li><li>Workflow automation</li><li>Continuous testing</li><li>React</li></ul>
+    </section>
+    <section><h2>Experience</h2>
+      <article><h3>Production Support &amp; Quality Analyst, iCare (Insular Health Care, Inc.)</h3><p class="meta">March 2026 – Present</p>
+        <p>Production support for four applications, from SIT through go-live and beyond.</p><ul><li>Production support: Support four applications in production: the internal core system and three client-facing companion apps, HR Portal, Member Portal Association (MAP) and the iCare Mobile App.</li><li>Issue management: Own production issues end to end: ticket creation, initial validation, investigation and coordination with technical teams.</li><li>Monitoring with Datadog: Use Datadog to monitor applications and track performance: check dashboards, analyze user behavior with RUM and use Bits AI to support incident investigation.</li><li>Dependent enrollment: Support dependent enrollment operations with a turnaround of one business day or less.</li><li>SIT to post-launch: Took part in SIT, go-live and post-launch support across all four applications, so I can quickly identify and validate reported issues.</li><li>Power testing: Validate the systems end to end, find defects, check enhancements and verify fixes.</li><li>Business analysis: Take enhancement requests, review existing workflows and recommend changes that are easier to use and less prone to human error.</li><li>Workflow design: Design wireframes, streamline manual processes and turn operational needs into practical system changes.</li><li>Cross-functional coordination: Work with users, departments and technical teams to clarify issues and requirements and keep everyone updated.</li><li>MAP production support lead: Recently took the lead on production support for the Member Portal Association (MAP) app.</li></ul></article><article><h3>Application Systems Engineer, Fujitsu</h3><p class="meta">Mar 2022 – Oct 2025</p>
+        <p>Enterprise system enhancement for a client in the bakery industry.</p><ul><li>Feature development: Developed and maintained application features in Java, Spring Boot and PL/SQL, to client requirements and quality standards.</li><li>System enhancements: Worked on an enterprise system enhancement project for a client in the bakery industry, from March 2022 to August 2025.</li><li>Source control and deployment: Used GitLab for source control and handled deployments manually.</li><li>Documentation: Documented system functionality for handover and future maintenance.</li></ul></article><article><h3>Data Production Associate, Kantar Group Media Company</h3><p class="meta">Feb 2021 – Oct 2021</p>
+        <ul><li>Data processing: Processed data and supported day-to-day production operations.</li><li>Statistical reports: Analyzed data and prepared statistical reports.</li><li>Teamwork: Worked with cross-functional teams across data production.</li></ul></article><article><h3>Data Encoder, PT&amp;T (Philippine Telegraph and Telephone Corporation)</h3><p class="meta">Dec 2019 – Jan 2020</p>
+        <p>First professional job.</p><ul><li>Data encoding: Encoded data accurately and consistently.</li><li>Database maintenance: Maintained database records and kept them up to date.</li><li>Accuracy checks: Checked entries against source documents to catch errors.</li></ul></article>
+    </section>
+  </main>
+  <footer><p>&copy; John Lennon D. Caidoy</p></footer>
+</div>
+<style>
+  body{background:#0e0e10;color:#e8eaed;margin:0}
+  .nojs{max-width:760px;margin:0 auto;padding:48px 24px;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .nojs h1{font:400 44px/1.1 Georgia,serif;margin:0 0 12px}
+  .nojs h2{font:400 28px/1.2 Georgia,serif;margin:48px 0 12px;border-top:1px solid #333842;padding-top:24px}
+  .nojs h3{font-size:18px;margin:24px 0 4px}
+  .nojs .lead{font-size:20px;font-weight:600;margin:0 0 8px}
+  .nojs .meta{color:#a9aeb6;margin:0 0 8px;font-size:14px}
+  .nojs dt{font-weight:600;margin-top:8px}.nojs dd{margin:0;color:#c9ccd1}
+  .nojs a{color:#4fd1c5}.nojs a:focus-visible{outline:2px solid #4fd1c5;outline-offset:3px}
+  .nojs .links{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px}
+</style></noscript>
+  </body>
+</html>

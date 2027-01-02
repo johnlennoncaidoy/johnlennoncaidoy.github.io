@@ -1,0 +1,7 @@
+# Search engines may read the whole portfolio.
+# (The private chat inbox page also tells them not to index it.)
+User-agent: *
+Allow: /
+Disallow: /inbox.html
+
+Sitemap: https://johnlennoncaidoy.github.io/sitemap.xml
